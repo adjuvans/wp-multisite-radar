@@ -260,6 +260,21 @@
 	min-width: auto;
 }
 
+// Comptes : DataViews donne au moins 15ch à chaque cellule et interdit le
+// retour à la ligne. Avec toutes les colonnes, la
+// dernière (« Contenus publiés ») passait sous « Actions » : ses chiffres
+// semblaient absents (recette de la rc.4).
+.msradar-users .dataviews-view-table tbody .dataviews-view-table__cell-content-wrapper:not(.dataviews-view-table__cell-align-end) {
+	min-width: auto;
+	white-space: normal;
+}
+
+.msradar-users .dataviews-view-table thead .dataviews-view-table-header-button {
+	height: auto;
+	white-space: normal;
+	text-align: start;
+}
+
 .msradar-pager {
 	display: flex;
 	align-items: center;

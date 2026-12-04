@@ -81,3 +81,62 @@ test( 'with every Sites column shown, no column stays under the Actions column',
 		} );
 	}
 } );
+
+test( 'with every Users column shown, the table fits from 1280 px and published content stays visible (rc.4 recette)', async ( {
+	admin,
+	page,
+	requestUtils,
+} ) => {
+	await requestUtils.rest( {
+		method: 'POST',
+		path: '/multisite-radar/v1/preferences',
+		data: {
+			users: {
+				fields: [
+					'display_name',
+					'email',
+					'full_name',
+					'roles',
+					'super_admin',
+					'sites_count',
+					'registered_gmt',
+					'published',
+				],
+			},
+		},
+	} );
+	try {
+		// Les largeurs d'écran courantes d'un portable à un écran de bureau.
+		for ( const width of [ 1280, 1366, 1440 ] ) {
+			await page.setViewportSize( { width, height: 900 } );
+			await admin.visitAdminPage(
+				'network/admin.php',
+				'page=multisite-radar-users'
+			);
+			const table = page.locator( '#msradar-app .dataviews-view-table' );
+			await expect( table.locator( 'tbody tr' ).first() ).toBeVisible();
+
+			const overflow = await page.evaluate( () => {
+				const container = document.querySelector(
+					'#msradar-app .dataviews-layout__container'
+				);
+				return container.scrollWidth - container.clientWidth;
+			} );
+			expect( overflow, `overflow at ${ width } px` ).toBeLessThanOrEqual(
+				0
+			);
+
+			const headers = table.locator( 'thead th' );
+			const count = await headers.count();
+			const actions = await headers.nth( count - 1 ).boundingBox();
+			const last = await headers.nth( count - 2 ).boundingBox();
+			expect( last.x + last.width ).toBeLessThanOrEqual( actions.x + 1 );
+		}
+	} finally {
+		await requestUtils.rest( {
+			method: 'POST',
+			path: '/multisite-radar/v1/preferences',
+			data: { users: { fields: [] } },
+		} );
+	}
+} );
