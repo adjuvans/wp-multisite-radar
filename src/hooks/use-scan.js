@@ -22,8 +22,9 @@ function wait( ms ) {
 
 /**
  * Analyse pilotée par l'interface : POST /scan marque les sites, puis POST /scan/batch traite des lots bornés
- * jusqu'à ce qu'il n'en reste plus. Un lot sans progrès (le cron détient le verrou) fait attendre puis réessayer ;
- * après maxWaits essais sans progrès, l'interface s'arrête et annonce que l'analyse continue en arrière-plan.
+ * jusqu'à ce qu'il n'en reste plus. Quand le cron détient le verrou, un lot ne traite rien : l'interface attend,
+ * réessaie et compte les sites que le cron a analysés entre-temps (le reste baisse). Après maxWaits essais sans
+ * aucun progrès, elle s'arrête et annonce que l'analyse continue en arrière-plan.
  * Une analyse ciblée ({ scope: 'ids', ids }) passe ses ids à chaque lot : seuls ces sites sont traités et comptés,
  * l'arriéré du réseau reste au cron. Une seule analyse à la fois : start() pendant qu'elle tourne renvoie sa promesse
  * et l'annonce par un avis, car DataViews 19.1 laisse « Analyse again » cliquable pendant une analyse.
@@ -81,11 +82,18 @@ export function useScan( { waitMs = 3000, maxWaits = 20 } = {} ) {
 						method: 'POST',
 						...( ids ? { data: { ids } } : {} ),
 					} );
-					processed += batch.processed;
+					// Pendant que le cron détient le verrou, les lots ne traitent rien mais le reste baisse : ce
+					// sont des sites analysés en arrière-plan, comptés eux aussi.
+					const advanced =
+						batch.processed > 0 || batch.remaining < remaining;
 					remaining = batch.remaining;
+					processed = Math.max(
+						processed + batch.processed,
+						total - remaining
+					);
 					total = Math.max( total, processed + remaining );
 					update( { processed, total, remaining } );
-					if ( batch.processed > 0 ) {
+					if ( advanced ) {
 						waits = 0;
 					} else {
 						waits += 1;

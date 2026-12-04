@@ -105,6 +105,78 @@ test( 'gives up after repeated batches without progress (the cron holds the lock
 	);
 } );
 
+test( 'counts the sites the background analysis completes while it holds the lock, and keeps waiting while they decrease', async () => {
+	// Recette de la rc.4 : le compteur restait à 0 sur 14, puis l'analyse finissait d'un coup.
+	const remaining = [ 10, 6, 2, 0 ];
+	route( {
+		'/scan': async () => ( { remaining: 14, total: 14 } ),
+		'/scan/batch': async () => ( {
+			processed: 0,
+			remaining: remaining.shift(),
+			locked: true,
+		} ),
+	} );
+	const { registry, hook } = setup();
+
+	await act( async () => {
+		await hook.result.current.start( { scope: 'dirty' } );
+	} );
+
+	// Quatre lots sans progrès propre, au-delà de maxWaits (2) : l'interface n'abandonne pas tant que le reste baisse.
+	expect( batchCalls() ).toHaveLength( 4 );
+	expect( hook.result.current ).toMatchObject( {
+		running: false,
+		processed: 14,
+		total: 14,
+		remaining: 0,
+		deferred: false,
+	} );
+	expect( messages( registry ) ).toContain( 'Analysis complete.' );
+} );
+
+test( 'shows the progress of the background analysis between two batches', async () => {
+	let release;
+	const remaining = [ 10, 0 ];
+	route( {
+		'/scan': async () => ( { remaining: 14, total: 14 } ),
+		'/scan/batch': () =>
+			remaining.length === 1
+				? new Promise( ( resolve ) => {
+						release = () =>
+							resolve( {
+								processed: 0,
+								remaining: remaining.shift(),
+								locked: true,
+							} );
+					} )
+				: Promise.resolve( {
+						processed: 0,
+						remaining: remaining.shift(),
+						locked: true,
+					} ),
+	} );
+	const { hook } = setup();
+
+	let running;
+	await act( async () => {
+		running = hook.result.current.start( { scope: 'dirty' } );
+		await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
+	} );
+
+	expect( hook.result.current ).toMatchObject( {
+		running: true,
+		processed: 4,
+		total: 14,
+		remaining: 10,
+	} );
+
+	await act( async () => {
+		release();
+		await running;
+	} );
+	expect( hook.result.current.processed ).toBe( 14 );
+} );
+
 test( 'reports a refused request', async () => {
 	route( {
 		'/scan': async () => {

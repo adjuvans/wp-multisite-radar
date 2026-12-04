@@ -16,7 +16,9 @@ defined( 'ABSPATH' ) || exit;
 
 final class ScanController extends Controller {
 
-	private const BATCH_BUDGET = 8.0;
+	// Lots courts : l'interface met son compteur à jour après chaque lot (recette de la rc.4 : avec 8 s, un petit
+	// réseau était analysé en un seul lot et le compteur passait de 0 au total d'un coup).
+	private const BATCH_BUDGET = 3.0;
 
 	/**
 	 * @var string
