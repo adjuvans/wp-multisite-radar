@@ -37,7 +37,18 @@ if [ -s "$PREVIOUS_POT" ] && [ "$(without_date "$PREVIOUS_POT")" = "$(without_da
 	cp "$PREVIOUS_POT" "$POT"
 fi
 
+# WP-CLI 3 réécrit la date de révision de chaque .po : même règle que pour le catalogue.
+PREVIOUS_PO="$(mktemp -d)"
+trap 'rm -rf "$JS_POT" "$PREVIOUS_POT" "$PREVIOUS_PO"' EXIT
+cp languages/multisite-radar-*.po "$PREVIOUS_PO/" 2>/dev/null || true
 wp_cli i18n update-po "$POT" languages/ --quiet
+without_revision() { grep -v '^"PO-Revision-Date: ' "$1" || true; }
+for po in languages/multisite-radar-*.po; do
+	previous="$PREVIOUS_PO/$(basename "$po")"
+	if [ -f "$previous" ] && [ "$(without_revision "$previous")" = "$(without_revision "$po")" ]; then
+		cp "$previous" "$po"
+	fi
+done
 
 # Une chaîne sans traduction a un msgstr vide qui n'est pas suivi d'une ligne de continuation.
 missing=0
@@ -60,5 +71,6 @@ done
 rm -f languages/*.mo languages/*.l10n.php languages/*.json
 wp_cli i18n make-mo languages/ --quiet
 wp_cli i18n make-php languages/ --quiet
-wp_cli i18n make-json languages/ --no-purge --quiet
+# WP-CLI 3 ne retire plus les chaînes JS du .po (son option --no-purge a disparu).
+wp_cli i18n make-json languages/ --quiet
 echo "Traductions compilées dans languages/ : $(find languages -name '*.json' | wc -l | tr -d ' ') fichiers JSON, $(find languages -name '*.mo' | wc -l | tr -d ' ') .mo."
