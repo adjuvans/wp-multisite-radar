@@ -4,7 +4,7 @@ Tags: multisite, network, audit, inventory, admin
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0-rc.3
+Stable tag: 2.0.0-rc.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -113,6 +113,10 @@ Deleting the plugin in Network Admin > Plugins removes its tables, its network o
 7. Settings: switch an alert rule off, change its severity or its threshold.
 
 == Changelog ==
+
+= 2.0.0-rc.4 =
+* A "Check for updates" button next to the version badge, on every screen of the plugin, shows the result in place.
+* Users: a capability granted to an account alone is no longer shown as a role.
 
 = 2.0.0-rc.3 =
 * The packages distributed by ADJUVANS update themselves from repo.adjuvans.fr, like any plugin: Network Admin > Updates, one-click and automatic updates, "View details" with the changelog.

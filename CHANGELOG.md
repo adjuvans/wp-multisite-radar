@@ -1,6 +1,6 @@
 # Changelog — Multisite Radar
 
-## [Unreleased]
+## [2.0.0-rc.4] - 2026-12-04
 
 ### Interface
 - Bouton « Rechercher les mises à jour » à côté de la pastille de version, sur tous les écrans du plugin (paquet ADJUVANS, droit `update_plugins`) : le résultat s'affiche à côté (« À jour », « 2.0.0 disponible » avec un lien vers l'écran des mises à jour, ou « Échec de la vérification » avec la raison au survol). Une version plus récente déjà connue s'annonce sans clic.
