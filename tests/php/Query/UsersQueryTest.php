@@ -418,22 +418,30 @@ final class UsersQueryTest extends TestCase {
 		$this->assertNull( $this->query()->get( 999999, true ) );
 	}
 
-	public function test_the_detail_total_adds_only_the_sites_of_the_account(): void {
+	public function test_the_detail_total_matches_the_list_and_names_the_content_published_outside_the_sites_of_the_account(): void {
 		global $wpdb;
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', \MultisiteRadar\Install\Schema::authors_table() ) );
-		$this->assertNull( $this->query()->get( $this->multi, false )['published'], 'Nothing counted yet.' );
+		$empty = $this->query()->get( $this->multi, false );
+		$this->assertNull( $empty['published'], 'Nothing counted yet.' );
+		$this->assertNull( $empty['published_elsewhere'] );
 
 		$elsewhere = self::factory()->blog->create();
 		$this->plugin()->authors()->replace_for_site( $this->site_a, [ $this->multi => 2 ] );
 		$this->plugin()->authors()->replace_for_site( $this->site_b, [ $this->multi => 3 ] );
-		// Un super-admin peut publier sur un site dont il n'est pas membre : la fiche ne liste pas ce site.
+		// Un super-admin peut publier sur un site dont il n'est pas membre : la fiche ne liste pas ce site, mais son
+		// total, comme la colonne de la liste, compte tout (choix C de la recette de la rc.4).
 		$this->plugin()->authors()->replace_for_site( $elsewhere, [ $this->multi => 4 ] );
 
 		$detail = $this->query()->get( $this->multi, false );
 
 		$this->assertNotContains( $elsewhere, array_column( $detail['sites'], 'id' ) );
-		$this->assertSame( 5, $detail['published'] );
-		$this->assertSame( $detail['published'], array_sum( array_column( $detail['sites'], 'published' ) ) );
+		$this->assertSame( 4, $detail['published_elsewhere'] );
+		$this->assertSame( 9, $detail['published'] );
+		$this->assertSame( $detail['published'], array_sum( array_column( $detail['sites'], 'published' ) ) + $detail['published_elsewhere'] );
+		$this->assertSame( $detail['published'], $this->find( 'radar_multi' )['published'] );
+
+		$this->plugin()->authors()->replace_for_site( $elsewhere, [] );
+		$this->assertSame( 0, $this->query()->get( $this->multi, false )['published_elsewhere'] );
 	}
 
 	public function test_the_detail_lists_a_bounded_number_of_sites_and_counts_them_all(): void {

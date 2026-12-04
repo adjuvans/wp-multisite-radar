@@ -115,6 +115,24 @@ export default function UserPanel( { userId, title, onClose } ) {
 							) ) }
 						</ul>
 					) }
+					{ data.published_elsewhere > 0 && (
+						<p>
+							{ __(
+								'On other sites (not a member)',
+								'multisite-radar'
+							) }
+							{ ` · ${ sprintf(
+								/* translators: %s: number of published posts. */
+								_n(
+									'%s published',
+									'%s published',
+									data.published_elsewhere,
+									'multisite-radar'
+								),
+								formatNumber( data.published_elsewhere )
+							) }` }
+						</p>
+					) }
 					{ more > 0 && (
 						<p>
 							{ sprintf(

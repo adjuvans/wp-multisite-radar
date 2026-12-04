@@ -179,7 +179,7 @@ final class Schemas {
 	public static function user_detail(): array {
 		$detail = self::user();
 		unset( $detail['properties']['roles'], $detail['properties']['sites_count'] );
-		$detail['properties']['sites']       = self::list_of(
+		$detail['properties']['sites']               = self::list_of(
 			self::object(
 				[
 					'id'        => self::type( 'integer' ),
@@ -197,7 +197,8 @@ final class Schemas {
 				]
 			)
 		);
-		$detail['properties']['sites_total'] = self::type( 'integer' );
+		$detail['properties']['sites_total']         = self::type( 'integer' );
+		$detail['properties']['published_elsewhere'] = self::type( [ 'integer', 'null' ] );
 		return $detail;
 	}
 

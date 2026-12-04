@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: French (France)\n"
 "Last-Translator: ADJUVANS <contact@adjuvans.fr>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T15:11:51+00:00\n"
+"PO-Revision-Date: 2026-12-04T19:37:56+00:00\n"
 "POT-Creation-Date: 2026-10-02T11:24:13+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Multisite Radar 2.0.0-beta.1\n"
@@ -763,7 +763,7 @@ msgstr[1] "%1$s, dont %2$s administrateurs"
 #: build/admin/sites.js:23
 #: build/admin/sites.js:26
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 #: includes/Export/SitesColumns.php:24
 msgid "Published content"
 msgstr "Contenus publiés"
@@ -819,26 +819,26 @@ msgstr "Aucun compte n’est rattaché à ce site."
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Login"
 msgstr "Identifiant"
 
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Roles"
 msgstr "Rôles"
 
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Super admin"
 msgstr "Super-admin"
 
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Loading users…"
 msgstr "Chargement des comptes…"
 
@@ -1888,7 +1888,7 @@ msgstr "Analyser tous les sites"
 #: build/admin/reports.js:6
 #: build/admin/themes.js:5
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 #: build/blocks/sites-list/index.js:1
 #: includes/Admin/Menu.php:45
 #: includes/Export/PluginsExport.php:23
@@ -2483,7 +2483,7 @@ msgid "Loading themes…"
 msgstr "Chargement des thèmes…"
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Edit the account"
 msgstr "Modifier le compte"
 
@@ -2492,35 +2492,40 @@ msgid "Loading the account…"
 msgstr "Chargement du compte…"
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "First and last name"
 msgstr "Prénom et nom"
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Email"
 msgstr "E-mail"
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Registered"
 msgstr "Inscription"
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "No site"
 msgstr "Aucun site"
 
 #. translators: %s: number of published posts.
 #: build/admin/users.js:3
+#: build/admin/users.js:4
 #, js-format
 msgid "%s published"
 msgid_plural "%s published"
 msgstr[0] "%s publié"
 msgstr[1] "%s publiés"
 
+#: build/admin/users.js:3
+msgid "On other sites (not a member)"
+msgstr "Sur d’autres sites (non membre)"
+
 #. translators: %d: number of sites not listed.
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 #, js-format
 msgid "And %d more site."
 msgid_plural "And %d more sites."
@@ -2528,38 +2533,38 @@ msgstr[0] "Et %d autre site."
 msgstr[1] "Et %d autres sites."
 
 #. translators: 1: role name, 2: number of sites.
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 #, js-format
 msgid "%1$s on %2$d site"
 msgid_plural "%1$s on %2$d sites"
 msgstr[0] "%1$s sur %2$d site"
 msgstr[1] "%1$s sur %2$d sites"
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Several sites"
 msgstr "Plusieurs sites"
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Public name"
 msgstr "Nom public"
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Super admins only"
 msgstr "Super-admins uniquement"
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "View the account"
 msgstr "Voir le compte"
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Search users"
 msgstr "Rechercher des comptes"
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "No user matches this view."
 msgstr "Aucun compte ne correspond à cette vue."
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Account"
 msgstr "Compte"
 
@@ -3314,7 +3319,7 @@ msgstr "Votre compte n’a pas d’adresse e-mail valide."
 msgid "The e-mail could not be sent. Check the e-mail settings of the server."
 msgstr "L’e-mail n’a pas pu être envoyé. Vérifiez les réglages e-mail du serveur."
 
-#: includes/Rest/ScanController.php:166
+#: includes/Rest/ScanController.php:168
 msgid "None of the requested sites belongs to this network."
 msgstr "Aucun des sites demandés n’appartient à ce réseau."
 

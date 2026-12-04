@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T15:11:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T19:37:56+00:00\n"
 "Project-Id-Version: Multisite Radar 2.0.0-rc.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/multisite-radar\n"
 "X-Domain: multisite-radar\n"
@@ -763,7 +763,7 @@ msgstr[1] ""
 #: build/admin/sites.js:23
 #: build/admin/sites.js:26
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 #: includes/Export/SitesColumns.php:24
 msgid "Published content"
 msgstr ""
@@ -819,26 +819,26 @@ msgstr ""
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Login"
 msgstr ""
 
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Roles"
 msgstr ""
 
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Super admin"
 msgstr ""
 
 #: build/admin/alerts.js:24
 #: build/admin/sites.js:24
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Loading users…"
 msgstr ""
 
@@ -1888,7 +1888,7 @@ msgstr ""
 #: build/admin/reports.js:6
 #: build/admin/themes.js:5
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 #: build/blocks/sites-list/index.js:1
 #: includes/Admin/Menu.php:45
 #: includes/Export/PluginsExport.php:23
@@ -2483,7 +2483,7 @@ msgid "Loading themes…"
 msgstr ""
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Edit the account"
 msgstr ""
 
@@ -2492,35 +2492,40 @@ msgid "Loading the account…"
 msgstr ""
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "First and last name"
 msgstr ""
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Email"
 msgstr ""
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Registered"
 msgstr ""
 
 #: build/admin/users.js:2
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "No site"
 msgstr ""
 
 #. translators: %s: number of published posts.
 #: build/admin/users.js:3
+#: build/admin/users.js:4
 #, js-format
 msgid "%s published"
 msgid_plural "%s published"
 msgstr[0] ""
 msgstr[1] ""
 
+#: build/admin/users.js:3
+msgid "On other sites (not a member)"
+msgstr ""
+
 #. translators: %d: number of sites not listed.
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 #, js-format
 msgid "And %d more site."
 msgid_plural "And %d more sites."
@@ -2528,38 +2533,38 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: role name, 2: number of sites.
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 #, js-format
 msgid "%1$s on %2$d site"
 msgid_plural "%1$s on %2$d sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Several sites"
 msgstr ""
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Public name"
 msgstr ""
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Super admins only"
 msgstr ""
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "View the account"
 msgstr ""
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Search users"
 msgstr ""
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "No user matches this view."
 msgstr ""
 
-#: build/admin/users.js:5
+#: build/admin/users.js:6
 msgid "Account"
 msgstr ""
 
@@ -3314,7 +3319,7 @@ msgstr ""
 msgid "The e-mail could not be sent. Check the e-mail settings of the server."
 msgstr ""
 
-#: includes/Rest/ScanController.php:166
+#: includes/Rest/ScanController.php:168
 msgid "None of the requested sites belongs to this network."
 msgstr ""
 

@@ -131,10 +131,12 @@ final class UsersQuery {
 		$analysed = $counted ? $this->authors->analysed_among( array_column( $sites, 'site_id' ) ) : [];
 		$labels   = self::role_labels();
 
-		// Le total ne compte que les sites dont le compte est membre, ceux que la fiche liste : un super-admin peut
-		// publier sur un site sans en être membre.
+		// Un super-admin peut publier sur un site sans en être membre : ces contenus ne sont sur aucun site listé, la
+		// fiche les donne à part (published_elsewhere) et son total les compte, comme la colonne de la liste.
 		$items     = [];
 		$published = 0;
+		$members   = array_fill_keys( array_column( $sites, 'site_id' ), true );
+		$elsewhere = array_sum( array_diff_key( $by_site, $members ) );
 		foreach ( $sites as $site ) {
 			$on_site    = isset( $analysed[ $site['site_id'] ] ) ? ( $by_site[ $site['site_id'] ] ?? 0 ) : null;
 			$published += (int) $on_site;
@@ -161,17 +163,18 @@ final class UsersQuery {
 		);
 
 		$detail = [
-			'id'             => $user['id'],
-			'login'          => $user['login'],
-			'display_name'   => $user['display_name'],
-			'first_name'     => $names['first_name'],
-			'last_name'      => $names['last_name'],
-			'super_admin'    => in_array( $user['login'], self::super_admins(), true ),
-			'registered_gmt' => self::registered( $user['registered'] ),
-			'edit_url'       => network_admin_url( 'user-edit.php?user_id=' . $user['id'] ),
-			'published'      => $counted ? $published : null,
-			'sites'          => array_slice( $items, 0, max( 1, $limit ) ),
-			'sites_total'    => count( $items ),
+			'id'                  => $user['id'],
+			'login'               => $user['login'],
+			'display_name'        => $user['display_name'],
+			'first_name'          => $names['first_name'],
+			'last_name'           => $names['last_name'],
+			'super_admin'         => in_array( $user['login'], self::super_admins(), true ),
+			'registered_gmt'      => self::registered( $user['registered'] ),
+			'edit_url'            => network_admin_url( 'user-edit.php?user_id=' . $user['id'] ),
+			'published'           => $counted ? $published + $elsewhere : null,
+			'published_elsewhere' => $counted ? $elsewhere : null,
+			'sites'               => array_slice( $items, 0, max( 1, $limit ) ),
+			'sites_total'         => count( $items ),
 		];
 		if ( $with_email ) {
 			$detail['email'] = $user['email'];

@@ -1,5 +1,12 @@
 # Changelog — Multisite Radar
 
+## [Unreleased]
+
+### Corrections de la recette de la rc.4
+- Comptes : avec toutes les colonnes affichées, le tableau tient dans l'écran dès 1280 px. La colonne « Contenus publiés » passait sous la colonne fixe « Actions » et ses chiffres semblaient absents.
+- Analyse : le compteur avance aussi quand l'analyse tourne en arrière-plan (il restait à 0 jusqu'à la fin), et l'interface n'annonce plus « L'analyse continue en arrière-plan » tant que des sites sont analysés. Lots de l'interface ramenés de 8 à 3 secondes.
+- Panneau d'un compte : une ligne « Sur d'autres sites (non membre) » compte les contenus publiés sur des sites dont le compte n'est pas membre, et le total du panneau est désormais celui de la liste. REST : `published_elsewhere` dans `GET /users/{id}`.
+
 ## [2.0.0-rc.4] - 2026-12-04
 
 ### Interface

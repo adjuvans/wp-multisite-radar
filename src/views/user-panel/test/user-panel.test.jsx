@@ -36,6 +36,7 @@ const ACCOUNT = {
 	registered_gmt: '2026-01-01T10:00:00',
 	edit_url: 'https://example.test/wp-admin/network/user-edit.php?user_id=7',
 	published: 5,
+	published_elsewhere: 0,
 	sites: [
 		{
 			id: 2,
@@ -71,6 +72,21 @@ test( 'the account panel shows the identity, the sites with their role and how m
 	expect(
 		screen.getByRole( 'link', { name: 'Edit the account' } )
 	).toHaveAttribute( 'href', ACCOUNT.edit_url );
+} );
+
+test( 'content published on sites the account is not a member of gets its own line, so the total matches the list (choice C)', () => {
+	renderPanel( { ...ACCOUNT, published: 9, published_elsewhere: 4 } );
+
+	expect(
+		screen.getByText( 'On other sites (not a member) · 4 published' )
+	).toBeInTheDocument();
+	expect( screen.getByText( '9' ) ).toBeInTheDocument();
+} );
+
+test( 'no line for other sites when the account published nothing there', () => {
+	renderPanel( ACCOUNT );
+
+	expect( screen.queryByText( /On other sites/ ) ).not.toBeInTheDocument();
 } );
 
 test( 'without the e-mail the panel shows no e-mail row', () => {
