@@ -29,7 +29,7 @@ Le ZIP contient un seul dossier, `multisite-radar/`. WordPress installe et met �
    - `REPO_PATH` est relatif à la racine du compte. Il désigne le dossier que sert `https://repo.adjuvans.fr/wp-multisite-radar/`. On écrit `/` si le compte s'ouvre directement dessus.
    - En sftp, `REPO_PASS` peut rester vide (agent SSH ou `~/.ssh/config`).
    - Un mot de passe avec `$`, une espace, `#`, `"` ou `'` s'écrit entre apostrophes.
-   - En ftps, `REPO_VERIFY_CERT=no` si le certificat ne correspond pas au nom d'hôte.
+   - repo.adjuvans.fr est chez o2switch : `REPO_PROTOCOL=ftps` et `REPO_HOST=saga.o2switch.net`, le nom du certificat (`ftp.decy8378.odns.fr` ne figure pas dedans). Le serveur n'envoie pas l'intermédiaire Let's Encrypt, d'où `REPO_CA_FILE=bin/certs/lets-encrypt-yr1.pem` (valable jusqu'en 2028). Le compte `wp-multisite-radar@repo.adjuvans.fr` s'ouvre directement sur le dossier du dépôt : `REPO_PATH=/`.
 3. Dossier du dépôt : `make release-init DRY=1`, puis `make release-init` (demande « oui »).
    - La cible crée `REPO_PATH`, dont le parent doit exister.
    - Elle y pose `bin/repo.htaccess` sous le nom `.htaccess` : pas de listing, seuls les ZIP, JSON, images et sha256 sont servis.
@@ -88,7 +88,7 @@ Il n'y a pas de dépublication : on publie une version plus récente qui corrige
 | `Publication refusée : HEAD ne porte pas le tag` | tag absent ou posé sur un autre commit |
 | `Échec du transfert` dès `cd` | `REPO_PATH` inexistant (`make release-init`) ou chemin absolu au lieu de relatif |
 | `Login failed` / `Access failed` | utilisateur ou mot de passe faux, clé SSH absente de l'agent |
-| `Certificate verification` | en ftps, certificat d'un autre nom : `REPO_VERIFY_CERT=no` |
+| `Certificate verification` / `issuer is unknown` | `REPO_HOST` différent du nom du certificat, ou intermédiaire non envoyé par le serveur : `REPO_CA_FILE` (télécharger l'intermédiaire depuis l'URL « CA Issuers » du certificat) |
 | `Le .env ne se lit pas comme un script shell` | mot de passe à caractères spéciaux sans apostrophes |
 | `releases.json annonce « … » au lieu de …` après l'envoi | `REPO_PATH` n'est pas le dossier servi par l'URL publique, ou un cache intermédiaire : vérifier l'URL dans un navigateur |
 | Un site ne voit pas la nouvelle version | réponse en cache (12 h) : « Rechercher les mises à jour maintenant » ; sinon l'erreur affichée par la carte « Mises à jour » |

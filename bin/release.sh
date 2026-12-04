@@ -13,7 +13,8 @@
 # doivent jamais voir annoncée une version dont le ZIP n'est pas en ligne.
 #
 # Accès lus dans .env : REPO_PROTOCOL, REPO_HOST, REPO_USER, REPO_PASS,
-# REPO_PORT, REPO_PATH, REPO_VERIFY_CERT (voir .env.example et docs/release.md).
+# REPO_PORT, REPO_PATH, REPO_VERIFY_CERT, REPO_CA_FILE (voir .env.example et
+# docs/release.md).
 # MSRADAR_RELEASE_ENV désigne un autre fichier que .env, et une
 # MSRADAR_RELEASE_PUBLIC_URL vide saute le contrôle HTTP final (tests).
 #
@@ -66,6 +67,7 @@ PASS="${REPO_PASS:-}"
 PORT="${REPO_PORT:-}"
 RPATH="${REPO_PATH:-}"
 VERIFY_CERT="${REPO_VERIFY_CERT:-yes}"
+CA_FILE="${REPO_CA_FILE:-}"
 
 case "$PROTOCOL" in
 	sftp | ftps | ftp) ;;
@@ -81,13 +83,15 @@ fi
 [[ -n "$PORT" ]] || { [[ "$PROTOCOL" == sftp ]] && PORT=22 || PORT=21; }
 [[ "$PORT" =~ ^[0-9]+$ ]] || die "REPO_PORT non numérique : « $PORT »."
 case "$VERIFY_CERT" in yes | no) ;; *) die "REPO_VERIFY_CERT doit valoir yes ou no." ;; esac
+# Chemin relatif à la racine du dépôt Git, ou absolu.
+[[ -z "$CA_FILE" || "$CA_FILE" == /* ]] || CA_FILE="$ROOT/$CA_FILE"
+[[ -z "$CA_FILE" || -f "$CA_FILE" ]] || die "REPO_CA_FILE introuvable : $CA_FILE."
 
 # Chemin relatif à la racine du compte, sans barre oblique de tête ni de fin ;
 # « / » ou « . » : la racine du compte.
 RPATH="${RPATH#"${RPATH%%[!/]*}"}"
 RPATH="${RPATH%"${RPATH##*[!/]}"}"
 [[ -n "$RPATH" ]] || RPATH="."
-[[ "$ACTION" != init || "$RPATH" != . ]] || die "--init crée le dossier REPO_PATH : il ne peut pas être la racine du compte."
 
 # ftps désigne le TLS explicite (AUTH TLS sur le port 21, celui des hébergeurs
 # mutualisés) : lftp l'obtient par une URL ftp:// et ftp:ssl-force. Une URL
@@ -150,7 +154,8 @@ case "$PROTOCOL" in
 	sftp) SETTINGS="set sftp:auto-confirm yes" ;;
 	ftps) SETTINGS="set ftp:ssl-force true
 set ftp:ssl-protect-data true
-set ssl:verify-certificate $VERIFY_CERT" ;;
+set ssl:verify-certificate $VERIFY_CERT${CA_FILE:+
+set ssl:ca-file \"$CA_FILE\"}" ;;
 	ftp) SETTINGS="set ftp:ssl-allow no" ;;
 esac
 AUTH=(-u "$LOGIN,")
@@ -179,22 +184,26 @@ confirm() {
 	[[ "$answer" == oui ]] || die "Annulé."
 }
 
-TRANSFER_HINT="Pistes : REPO_PATH « $RPATH » inexistant (créez-le avec make release-init) ; accès refusé (utilisateur, mot de passe, clé SSH) ; hôte ou port injoignable ; certificat qui ne correspond pas à l'hôte (REPO_VERIFY_CERT=no)."
+TRANSFER_HINT="Pistes : REPO_PATH « $RPATH » inexistant (créez-le avec make release-init) ; accès refusé (utilisateur, mot de passe, clé SSH) ; hôte ou port injoignable ; certificat qui ne se vérifie pas (REPO_HOST au nom du certificat, REPO_CA_FILE pour un intermédiaire que le serveur n'envoie pas)."
 
 # ------------------------------------------------------------------------------
 # Création du dépôt
 # ------------------------------------------------------------------------------
+# REPO_PATH à la racine du compte (compte FTP dédié) : le dossier existe, seul
+# le .htaccess est posé.
 if [[ "$ACTION" == init ]]; then
-	confirm "Création de $RPATH/ sur $HOST"
+	MKDIR=""
+	[[ "$RPATH" == . ]] || MKDIR="mkdir \"$RPATH\""
+	confirm "Préparation de $RPATH/ sur $HOST"
 	if (( DRY )); then
-		step "Lecture du dossier parent"
-		ftp_run <<< "cls -1d \"$RPATH\"" || true
-		ok "Simulation : $RPATH/ serait créé (son parent doit exister) et recevrait bin/repo.htaccess sous le nom .htaccess."
+		step "Lecture du dossier"
+		ftp_run <<< "cls -1ad \"$RPATH\"" || true
+		ok "Simulation : ${MKDIR:+$RPATH/ serait créé (son parent doit exister) et }$RPATH/ recevrait bin/repo.htaccess sous le nom .htaccess."
 		exit 0
 	fi
-	step "Création de $RPATH/"
-	ftp_run <<EOF || die "Création impossible. $TRANSFER_HINT"
-mkdir "$RPATH"
+	step "Préparation de $RPATH/"
+	ftp_run <<EOF || die "Préparation impossible. $TRANSFER_HINT"
+$MKDIR
 put "$ROOT/bin/repo.htaccess" -o "$RPATH/.htaccess"
 cls -1a "$RPATH"
 EOF
