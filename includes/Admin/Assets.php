@@ -138,11 +138,12 @@ final class Assets {
 			'exportUrl'    => admin_url( 'admin-post.php' ),
 			'exportNonce'  => wp_create_nonce( ExportHandler::ACTION ),
 			'preload'      => Preload::run( Preload::paths( $view, $query, $this->preferences->get( get_current_user_id() ) ) ),
+			// Carte « Mises à jour » des réglages et bouton à côté de la pastille de version, sur toutes les vues.
+			'updates'      => null !== $this->updater && current_user_can( 'update_plugins' ) ? $this->updater->status() : null,
 		];
 		if ( 'settings' === $view ) {
 			$config['postTypes'] = self::post_types();
 			$config['plugins']   = self::plugins();
-			$config['updates']   = null !== $this->updater && current_user_can( 'update_plugins' ) ? $this->updater->status() : null;
 		}
 		return $config;
 	}

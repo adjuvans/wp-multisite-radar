@@ -172,17 +172,19 @@ final class AssetsTest extends RestTestCase {
 		$this->assertArrayNotHasKey( 'postTypes', $this->assets()->config( 'sites' ) );
 	}
 
-	public function test_the_settings_view_receives_the_update_status_only_with_an_updater(): void {
+	public function test_every_view_receives_the_update_status_only_with_an_updater(): void {
 		$this->login_as_super_admin();
 
 		$this->assertNull( $this->assets()->config( 'settings' )['updates'], 'WordPress.org package: no updates card.' );
+		$this->assertNull( $this->assets()->config( 'sites' )['updates'], 'WordPress.org package: no check next to the version badge.' );
 
 		$updater = new Updater( new ReleaseFeed( ReleaseFeed::URL ) );
 		$assets  = new Assets( new Menu(), $this->plugin()->preferences(), dirname( __DIR__ ) . '/fixtures/build/', 'https://example.test/build/', $updater );
 		$this->assertSame( MSRADAR_VERSION, $assets->config( 'settings' )['updates']['installed'] );
-		$this->assertArrayNotHasKey( 'updates', $assets->config( 'sites' ) );
+		$this->assertSame( MSRADAR_VERSION, $assets->config( 'sites' )['updates']['installed'], 'The version badge check is on every view.' );
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
 		$this->assertNull( $assets->config( 'settings' )['updates'], 'Only those who can update plugins see the card.' );
+		$this->assertNull( $assets->config( 'overview' )['updates'], 'Only those who can update plugins see the check.' );
 	}
 }

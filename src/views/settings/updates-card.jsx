@@ -1,4 +1,3 @@
-import apiFetch from '@wordpress/api-fetch';
 import {
 	Button,
 	Card,
@@ -9,9 +8,7 @@ import {
 import { dateI18n, getSettings } from '@wordpress/date';
 import { useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
-import { buildPath } from '../../store/paths';
-
-const CHECK_PATH = buildPath( '/updates/check' );
+import { checkForUpdates } from '../../utils/updates';
 
 function formatCheckedAt( timestamp ) {
 	return timestamp
@@ -74,7 +71,7 @@ export default function UpdatesCard( { initial } ) {
 		setChecking( true );
 		setFailure( null );
 		try {
-			setStatus( await apiFetch( { path: CHECK_PATH, method: 'POST' } ) );
+			setStatus( await checkForUpdates() );
 		} catch ( error ) {
 			setFailure(
 				error?.message ||

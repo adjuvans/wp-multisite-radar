@@ -60,7 +60,7 @@ final class MenuTest extends TestCase {
 
 		$this->assertStringContainsString( '<div id="msradar-app" class="msradar-app" data-view="alerts"></div>', $html );
 		$this->assertStringContainsString( '<h1 class="wp-heading-inline">Alerts</h1>', $html );
-		$this->assertStringContainsString( Menu::version_badge( MSRADAR_VERSION ), $html );
+		$this->assertStringContainsString( Menu::version_badge( MSRADAR_VERSION ) . '<span id="msradar-version-check" class="msradar-version-check"></span>', $html );
 		$this->assertStringContainsString( '<hr class="wp-header-end">', $html );
 		$this->assertStringContainsString( '<noscript>', $html );
 	}

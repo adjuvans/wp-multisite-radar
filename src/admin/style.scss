@@ -64,6 +64,39 @@
 	}
 }
 
+// Bouton « Rechercher les mises à jour » et son résultat, après la pastille
+// (src/components/version-check.jsx).
+.msradar-version-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin-inline-start: 2px;
+	height: 24px;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 24px;
+	vertical-align: -2px;
+
+	&:empty {
+		display: none;
+	}
+
+	.msradar-version-check__button.is-busy svg {
+		animation: msradar-version-check-spin 1s linear infinite;
+
+		@media (prefers-reduced-motion: reduce) {
+			animation: none;
+		}
+	}
+}
+
+@keyframes msradar-version-check-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
 // En bas à gauche, à droite du menu d'administration,
 // comme les notices de l'éditeur.
 .msradar-snackbars {

@@ -81,7 +81,7 @@ final class Menu {
 		$view  = self::current_view();
 		$title = 'overview' === $view ? __( 'Multisite Radar', 'multisite-radar' ) : self::titles()[ $view ];
 		printf(
-			'<div class="wrap msradar-wrap"><h1 class="wp-heading-inline">%1$s</h1>%2$s<hr class="wp-header-end"><div id="msradar-app" class="msradar-app" data-view="%3$s"></div><noscript><div class="notice notice-error"><p>%4$s</p></div></noscript></div>',
+			'<div class="wrap msradar-wrap"><h1 class="wp-heading-inline">%1$s</h1>%2$s<span id="msradar-version-check" class="msradar-version-check"></span><hr class="wp-header-end"><div id="msradar-app" class="msradar-app" data-view="%3$s"></div><noscript><div class="notice notice-error"><p>%4$s</p></div></noscript></div>',
 			esc_html( $title ),
 			self::version_badge( MSRADAR_VERSION ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by version_badge().
 			esc_attr( $view ),

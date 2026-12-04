@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T10:24:51+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:26:08+00:00\n"
 "Project-Id-Version: Multisite Radar 2.0.0-rc.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/multisite-radar\n"
 "X-Domain: multisite-radar\n"
@@ -51,7 +51,7 @@ msgstr ""
 #: build/admin/sites.js:1
 #: build/admin/themes.js:1
 #: build/admin/users.js:1
-msgid "The request failed. Check your connection and try again."
+msgid "Checking…"
 msgstr ""
 
 #: build/admin/alerts.js:1
@@ -62,173 +62,243 @@ msgstr ""
 #: build/admin/sites.js:1
 #: build/admin/themes.js:1
 #: build/admin/users.js:1
-msgid "This page could not be displayed. Reload it; if the problem persists, check the browser console."
+msgid "Check failed"
 msgstr ""
 
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:1
-#: build/admin/plugins.js:1
-#: build/admin/reports.js:1
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
-#: build/admin/themes.js:1
-#: build/admin/users.js:1
-msgid "Retry"
-msgstr ""
-
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:1
+#. translators: %s: version number.
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
 #: build/admin/plugins.js:2
 #: build/admin/reports.js:2
 #: build/admin/settings.js:2
-#: build/admin/sites.js:1
+#: build/admin/sites.js:2
 #: build/admin/themes.js:2
-#: build/admin/users.js:1
+#: build/admin/users.js:2
+#, js-format
+msgid "%s available"
+msgstr ""
+
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
+#: build/admin/users.js:2
+msgid "Up to date"
+msgstr ""
+
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
+#: build/admin/users.js:2
+#: includes/Updates/Updater.php:154
+msgid "Check for updates"
+msgstr ""
+
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/settings.js:2
+#: build/admin/settings.js:9
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
+#: build/admin/users.js:2
+msgid "The check for updates could not run."
+msgstr ""
+
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
+#: build/admin/users.js:2
+msgid "The request failed. Check your connection and try again."
+msgstr ""
+
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
+#: build/admin/users.js:2
+msgid "This page could not be displayed. Reload it; if the problem persists, check the browser console."
+msgstr ""
+
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
+#: build/admin/users.js:2
+msgid "Retry"
+msgstr ""
+
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:3
+#: build/admin/reports.js:3
+#: build/admin/settings.js:3
+#: build/admin/sites.js:2
+#: build/admin/themes.js:3
+#: build/admin/users.js:2
 msgid "Loading…"
 msgstr ""
 
-#: build/admin/alerts.js:1
+#: build/admin/alerts.js:2
 #: build/admin/dataviews.js:29
 #: build/admin/dataviews.js:32
 #: build/admin/dataviews.js:200
-#: build/admin/plugins.js:2
-#: build/admin/sites.js:1
-#: build/admin/themes.js:2
-#: build/admin/users.js:1
+#: build/admin/plugins.js:3
+#: build/admin/sites.js:2
+#: build/admin/themes.js:3
+#: build/admin/users.js:2
 msgid "Close"
 msgstr ""
 
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:4
+#: build/admin/alerts.js:2
 #: build/admin/overview.js:5
-#: build/admin/reports.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
+#: build/admin/overview.js:6
+#: build/admin/reports.js:6
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
 #: includes/Reports/DashboardWidget.php:102
 msgid "Error"
 msgstr ""
 
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:4
+#: build/admin/alerts.js:2
 #: build/admin/overview.js:5
-#: build/admin/reports.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
+#: build/admin/overview.js:6
+#: build/admin/reports.js:6
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
 #: includes/Reports/DashboardWidget.php:103
 msgid "Warning"
 msgstr ""
 
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:6
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
 #: includes/Reports/DashboardWidget.php:104
 msgid "Info"
 msgstr ""
 
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:6
+#: build/admin/settings.js:2
+#: build/admin/sites.js:2
 msgid "No alert"
 msgstr ""
 
 #. translators: 1: severity label, 2: number of alerts.
-#: build/admin/alerts.js:2
-#: build/admin/overview.js:6
-#: build/admin/sites.js:2
+#: build/admin/alerts.js:3
+#: build/admin/overview.js:7
+#: build/admin/sites.js:3
 #, js-format
 msgid "%1$s · %2$d alert"
 msgid_plural "%1$s · %2$d alerts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/alerts.js:2
-#: build/admin/sites.js:2
+#: build/admin/alerts.js:3
+#: build/admin/sites.js:3
 msgid "Not verified"
 msgstr ""
 
-#: build/admin/alerts.js:2
-#: build/admin/sites.js:2
+#: build/admin/alerts.js:3
+#: build/admin/sites.js:3
 msgid "No alert for this site."
 msgstr ""
 
 #. translators: %s: size in bytes.
-#: build/admin/alerts.js:3
-#: build/admin/sites.js:3
+#: build/admin/alerts.js:4
+#: build/admin/sites.js:4
 #, js-format
 msgid "%s B"
 msgstr ""
 
 #. translators: %s: size in kilobytes.
-#: build/admin/alerts.js:4
-#: build/admin/sites.js:4
+#: build/admin/alerts.js:5
+#: build/admin/sites.js:5
 #, js-format
 msgid "%s KB"
 msgstr ""
 
 #. translators: %s: size in megabytes.
-#: build/admin/alerts.js:5
-#: build/admin/sites.js:5
+#: build/admin/alerts.js:6
+#: build/admin/sites.js:6
 #, js-format
 msgid "%s MB"
 msgstr ""
 
 #. translators: %s: size in gigabytes.
-#: build/admin/alerts.js:6
-#: build/admin/sites.js:6
+#: build/admin/alerts.js:7
+#: build/admin/sites.js:7
 #, js-format
 msgid "%s GB"
 msgstr ""
 
 #. translators: %s: size in terabytes.
-#: build/admin/alerts.js:7
-#: build/admin/sites.js:7
+#: build/admin/alerts.js:8
+#: build/admin/sites.js:8
 #, js-format
 msgid "%s TB"
 msgstr ""
 
-#: build/admin/alerts.js:7
-#: build/admin/sites.js:7
+#: build/admin/alerts.js:8
+#: build/admin/sites.js:8
 #, js-format
 msgid "at least %s"
 msgstr ""
 
-#: build/admin/alerts.js:8
-#: build/admin/sites.js:8
+#: build/admin/alerts.js:9
+#: build/admin/sites.js:9
 msgid "WordPress"
 msgstr ""
 
 #. translators: %s: plugin folder name.
-#: build/admin/alerts.js:10
-#: build/admin/sites.js:10
+#: build/admin/alerts.js:11
+#: build/admin/sites.js:11
 #, js-format
 msgid "Plugin: %s"
 msgstr ""
 
 #. translators: %s: must-use plugin name.
-#: build/admin/alerts.js:11
-#: build/admin/sites.js:11
+#: build/admin/alerts.js:12
+#: build/admin/sites.js:12
 #, js-format
 msgid "Must-use plugin: %s"
 msgstr ""
 
 #. translators: %s: theme folder name.
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
 #, js-format
 msgid "Theme: %s"
 msgstr ""
 
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
 msgid "Unknown"
 msgstr ""
 
-#: build/admin/alerts.js:13
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:13
-#: build/admin/sites.js:23
+#: build/admin/alerts.js:14
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:14
+#: build/admin/sites.js:24
 #: build/blocks/sites-list/index.js:1
 #: includes/Export/PluginsExport.php:18
 #: includes/Export/SitesColumns.php:17
@@ -236,444 +306,444 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
 msgid "Origin"
 msgstr ""
 
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
 msgid "Total"
 msgstr ""
 
 #. translators: %s: "Content types" or "Taxonomies".
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
 #, js-format
 msgid "%s: none."
 msgstr ""
 
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
+#: build/admin/sites.js:26
 msgid "Content types"
 msgstr ""
 
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
 msgid "Published"
 msgstr ""
 
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
 msgid "Taxonomies"
 msgstr ""
 
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
 msgid "Terms"
 msgstr ""
 
-#: build/admin/alerts.js:14
-#: build/admin/plugins.js:4
-#: build/admin/sites.js:14
-#: build/admin/themes.js:5
+#: build/admin/alerts.js:15
+#: build/admin/plugins.js:5
+#: build/admin/sites.js:15
+#: build/admin/themes.js:6
 msgid "Not installed"
 msgstr ""
 
-#: build/admin/alerts.js:14
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:14
-#: build/admin/sites.js:21
-#: build/admin/sites.js:25
-#: build/admin/themes.js:5
+#: build/admin/alerts.js:15
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:15
+#: build/admin/sites.js:22
+#: build/admin/sites.js:26
+#: build/admin/themes.js:6
 #: includes/Export/SitesColumns.php:21
 msgid "Theme"
 msgstr ""
 
 #. translators: %s: parent theme folder name.
-#: build/admin/alerts.js:15
-#: build/admin/sites.js:15
+#: build/admin/alerts.js:16
+#: build/admin/sites.js:16
 #, js-format
 msgid "child theme of %s"
 msgstr ""
 
-#: build/admin/alerts.js:15
-#: build/admin/sites.js:15
+#: build/admin/alerts.js:16
+#: build/admin/sites.js:16
 msgid "Plugins active on this site only"
 msgstr ""
 
-#: build/admin/alerts.js:15
-#: build/admin/sites.js:15
+#: build/admin/alerts.js:16
+#: build/admin/sites.js:16
 msgid "None."
 msgstr ""
 
 #. translators: %d: number of network-activated plugins.
-#: build/admin/alerts.js:16
-#: build/admin/sites.js:16
+#: build/admin/alerts.js:17
+#: build/admin/sites.js:17
 #, js-format
 msgid "%d plugin is active on the whole network."
 msgid_plural "%d plugins are active on the whole network."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/alerts.js:16
-#: build/admin/overview.js:1
-#: build/admin/plugins.js:1
-#: build/admin/reports.js:1
-#: build/admin/sites.js:16
-#: build/admin/themes.js:1
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+#: build/admin/themes.js:2
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages.
 #. translators: 1: current page number. 2: total number of pages.
-#: build/admin/alerts.js:17
+#: build/admin/alerts.js:18
 #: build/admin/dataviews.js:56
-#: build/admin/overview.js:2
-#: build/admin/plugins.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-#: build/admin/themes.js:2
+#: build/admin/overview.js:3
+#: build/admin/plugins.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
+#: build/admin/themes.js:3
 #, js-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/plugins.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-#: build/admin/themes.js:2
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/plugins.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
+#: build/admin/themes.js:3
 msgid "Next"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Whole network"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Kind of change"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "All changes"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Sites created"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Sites deleted"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Plugins activated"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Plugins deactivated"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Themes switched"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "New alerts"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Resolved alerts"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "No change of this kind recorded yet."
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "No change recorded yet."
 msgstr ""
 
-#: build/admin/alerts.js:17
+#: build/admin/alerts.js:18
 #: build/admin/dataviews.js:194
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Date"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/alerts.js:24
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:18
+#: build/admin/alerts.js:25
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
+#: build/admin/sites.js:26
 msgid "Site"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Change"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Loading the changes…"
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "Not enough history yet: the chart appears after two daily snapshots."
 msgstr ""
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
+#: build/admin/alerts.js:18
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
 msgid "No figures for this period."
 msgstr ""
 
 #. translators: 1: series name, 2: value.
 #. translators: 1: The label of the field e.g. "Date". 2: The value of the field, e.g.: "May 2022".
 #. translators: 1: label, 2: number.
-#: build/admin/alerts.js:18
+#: build/admin/alerts.js:19
 #: build/admin/dataviews.js:62
 #: build/admin/dataviews.js:65
 #: build/admin/dataviews.js:68
 #: build/admin/dataviews.js:71
 #: build/admin/dataviews.js:74
 #: build/admin/dataviews.js:77
-#: build/admin/overview.js:3
-#: build/admin/reports.js:3
-#: build/admin/sites.js:18
+#: build/admin/overview.js:4
+#: build/admin/reports.js:4
+#: build/admin/sites.js:19
 #: includes/Reports/Digest.php:238
 #, js-format,php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: chart title, 2: first day, 3: last day, 4: latest values.
-#: build/admin/alerts.js:19
-#: build/admin/overview.js:4
-#: build/admin/reports.js:4
-#: build/admin/sites.js:19
+#: build/admin/alerts.js:20
+#: build/admin/overview.js:5
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
 #, js-format
 msgid "%1$s, from %2$s to %3$s. Latest: %4$s."
 msgstr ""
 
-#: build/admin/alerts.js:19
-#: build/admin/overview.js:4
-#: build/admin/reports.js:4
-#: build/admin/sites.js:19
+#: build/admin/alerts.js:20
+#: build/admin/overview.js:5
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
 msgid "Show the data"
 msgstr ""
 
-#: build/admin/alerts.js:19
-#: build/admin/overview.js:4
-#: build/admin/reports.js:4
-#: build/admin/sites.js:19
+#: build/admin/alerts.js:20
+#: build/admin/overview.js:5
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
 msgid "Day"
 msgstr ""
 
 #. translators: period as in the character '.'
-#: build/admin/alerts.js:19
+#: build/admin/alerts.js:20
 #: build/admin/dataviews.js:5
-#: build/admin/reports.js:4
-#: build/admin/sites.js:19
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
 msgid "Period"
 msgstr ""
 
 #. translators: %d: number of days.
-#: build/admin/alerts.js:20
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
+#: build/admin/alerts.js:21
+#: build/admin/reports.js:6
+#: build/admin/sites.js:21
 #, js-format
 msgid "Last %d day"
 msgid_plural "Last %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/alerts.js:20
-#: build/admin/overview.js:4
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
+#: build/admin/alerts.js:21
+#: build/admin/overview.js:5
+#: build/admin/reports.js:6
+#: build/admin/sites.js:21
 msgid "Loading the trends…"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
+#: build/admin/alerts.js:21
+#: build/admin/reports.js:6
+#: build/admin/sites.js:21
 msgid "Content and media"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:24
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:21
+#: build/admin/alerts.js:25
+#: build/admin/reports.js:6
+#: build/admin/sites.js:21
+#: build/admin/sites.js:25
 msgid "Content"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:22
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:21
+#: build/admin/alerts.js:23
+#: build/admin/reports.js:6
+#: build/admin/sites.js:21
+#: build/admin/sites.js:23
+#: build/admin/sites.js:26
 #: includes/Export/SitesColumns.php:25
 msgid "Media"
 msgstr ""
 
-#: build/admin/alerts.js:20
 #: build/admin/alerts.js:21
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:20
+#: build/admin/alerts.js:22
+#: build/admin/alerts.js:25
 #: build/admin/sites.js:21
-#: build/admin/sites.js:24
+#: build/admin/sites.js:22
 #: build/admin/sites.js:25
+#: build/admin/sites.js:26
 #: includes/Admin/Menu.php:48
 #: includes/Export/SitesColumns.php:22
 msgid "Users"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:20
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:21
 msgid "Disk and database"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:20
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:21
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:21
+#: build/admin/sites.js:23
+#: build/admin/sites.js:26
 msgid "Disk"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:20
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:21
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:21
+#: build/admin/sites.js:23
+#: build/admin/sites.js:26
 msgid "Database"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:20
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:21
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:21
 #: build/admin/sites.js:25
+#: build/admin/sites.js:26
 #: includes/Admin/Menu.php:49
 #: includes/Export/SitesColumns.php:32
 msgid "Alerts"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:20
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:21
 msgid "Changes"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:9
 msgid "Public"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:9
 msgid "Private"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:9
 msgid "Archived"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:9
 msgid "Spam"
 msgstr ""
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:9
 msgid "Deleted"
 msgstr ""
 
 #. translators: 1: date of the failed analysis, 2: error message.
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
 #, js-format
 msgid "The last analysis failed on %1$s: %2$s"
 msgstr ""
 
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
 msgid "The content types of this site have not yet been read in its own context, so their labels and origins are not verified. Run \"wp multisite-radar scan --probe\" to read them now."
 msgstr ""
 
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
 msgid "Address"
 msgstr ""
 
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
 msgid "Administration"
 msgstr ""
 
-#: build/admin/alerts.js:21
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:21
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:22
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:22
+#: build/admin/sites.js:26
 msgid "Site dashboard"
 msgstr ""
 
-#: build/admin/alerts.js:21
-#: build/admin/plugins.js:4
-#: build/admin/sites.js:21
-#: build/admin/sites.js:25
-#: build/admin/themes.js:5
+#: build/admin/alerts.js:22
+#: build/admin/plugins.js:5
+#: build/admin/sites.js:22
+#: build/admin/sites.js:26
+#: build/admin/themes.js:6
 #: includes/Export/PluginsExport.php:21
 #: includes/Export/SitesColumns.php:20
 #: includes/Export/ThemesExport.php:23
@@ -681,100 +751,100 @@ msgid "Status"
 msgstr ""
 
 #. translators: 1: number of users, 2: number of administrators.
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
 #, js-format
 msgid "%1$s, including %2$s administrator"
 msgid_plural "%1$s, including %2$s administrators"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/sites.js:26
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 #: includes/Export/SitesColumns.php:24
 msgid "Published content"
 msgstr ""
 
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
 msgid "Autoloaded options"
 msgstr ""
 
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
 msgid "Scheduled tasks"
 msgstr ""
 
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
 msgid "None overdue"
 msgstr ""
 
 #. translators: 1: number of overdue scheduled tasks, 2: date the oldest one was due.
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
 #, js-format
 msgid "%1$s overdue at the last analysis, due since %2$s"
 msgid_plural "%1$s overdue at the last analysis, the oldest due since %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: build/admin/sites.js:26
 msgid "Last activity"
 msgstr ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: build/admin/sites.js:26
 msgid "Analysed"
 msgstr ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: build/admin/sites.js:26
 msgid "Pending"
 msgstr ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
 #: includes/Alerts/Rules/NoUsersRule.php:49
 msgid "No user is attached to this site."
 msgstr ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 msgid "Login"
 msgstr ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:4
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: build/admin/users.js:5
 msgid "Roles"
 msgstr ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 msgid "Super admin"
 msgstr ""
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:4
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: build/admin/users.js:5
 msgid "Loading users…"
 msgstr ""
 
 #. translators: %d: site ID.
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:25
 #: includes/Query/EventsQuery.php:145
 #: includes/Query/SitesQuery.php:169
 #: includes/SitesMenu/Renderer.php:56
@@ -782,64 +852,64 @@ msgstr ""
 msgid "Site #%d"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:25
 msgid "Previous site"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:25
 msgid "Next site"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:25
 msgid "Loading the site…"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:25
 msgid "Summary"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:25
 msgid "Extensions"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/settings.js:8
-#: build/admin/sites.js:24
+#: build/admin/alerts.js:25
+#: build/admin/settings.js:9
+#: build/admin/sites.js:25
 msgid "History"
 msgstr ""
 
-#: build/admin/alerts.js:24
+#: build/admin/alerts.js:25
 msgid "Rule"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/settings.js:1
+#: build/admin/alerts.js:25
+#: build/admin/settings.js:2
 msgid "Severity"
 msgstr ""
 
-#: build/admin/alerts.js:24
+#: build/admin/alerts.js:25
 msgid "Details"
 msgstr ""
 
-#: build/admin/alerts.js:24
+#: build/admin/alerts.js:25
 msgid "View the site"
 msgstr ""
 
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:25
+#: build/admin/alerts.js:25
+#: build/admin/sites.js:26
 msgid "Search sites"
 msgstr ""
 
-#: build/admin/alerts.js:24
+#: build/admin/alerts.js:25
 msgid "Loading alerts…"
 msgstr ""
 
-#: build/admin/alerts.js:24
+#: build/admin/alerts.js:25
 msgid "No alert matches this view."
 msgstr ""
 
@@ -1751,74 +1821,74 @@ msgstr[1] ""
 msgid "More details"
 msgstr ""
 
-#: build/admin/overview.js:4
+#: build/admin/overview.js:5
 #: includes/Abilities/RecentChangesAbility.php:26
 msgid "Recent changes"
 msgstr ""
 
-#: build/admin/overview.js:4
+#: build/admin/overview.js:5
 msgid "See all changes"
 msgstr ""
 
-#: build/admin/overview.js:4
+#: build/admin/overview.js:5
 msgid "Alerts, last 30 days"
 msgstr ""
 
-#: build/admin/overview.js:4
-#: build/admin/reports.js:5
+#: build/admin/overview.js:5
+#: build/admin/reports.js:6
 msgid "Sites by highest alert"
 msgstr ""
 
-#: build/admin/overview.js:4
-#: build/admin/reports.js:5
+#: build/admin/overview.js:5
+#: build/admin/reports.js:6
 msgid "Information"
 msgstr ""
 
-#: build/admin/overview.js:4
+#: build/admin/overview.js:5
 msgid "Analysis progress"
 msgstr ""
 
 #. translators: 1: number of sites analysed, 2: number of sites to analyse.
-#: build/admin/overview.js:5
+#: build/admin/overview.js:6
 #, js-format
 msgid "%1$d of %2$d sites analysed"
 msgstr ""
 
-#: build/admin/overview.js:5
-#: build/admin/settings.js:8
+#: build/admin/overview.js:6
+#: build/admin/settings.js:9
 msgid "Analysis"
 msgstr ""
 
-#: build/admin/overview.js:5
+#: build/admin/overview.js:6
 msgid "Last full analysis"
 msgstr ""
 
-#: build/admin/overview.js:5
+#: build/admin/overview.js:6
 msgid "Never"
 msgstr ""
 
-#: build/admin/overview.js:5
+#: build/admin/overview.js:6
 msgid "Sites to refresh"
 msgstr ""
 
-#: build/admin/overview.js:5
+#: build/admin/overview.js:6
 msgid "Next background run"
 msgstr ""
 
-#: build/admin/overview.js:5
+#: build/admin/overview.js:6
 msgid "Not scheduled"
 msgstr ""
 
-#: build/admin/overview.js:5
+#: build/admin/overview.js:6
 msgid "Analyse all sites"
 msgstr ""
 
-#: build/admin/overview.js:6
-#: build/admin/plugins.js:4
-#: build/admin/reports.js:5
-#: build/admin/themes.js:4
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/overview.js:7
+#: build/admin/plugins.js:5
+#: build/admin/reports.js:6
+#: build/admin/themes.js:5
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 #: build/blocks/sites-list/index.js:1
 #: includes/Admin/Menu.php:45
 #: includes/Export/PluginsExport.php:23
@@ -1829,59 +1899,59 @@ msgid "Sites"
 msgstr ""
 
 #. translators: %d: number of sites not analysed yet.
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 #, js-format
 msgid "%d awaiting analysis"
 msgid_plural "%d awaiting analysis"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 msgid "All analysed"
 msgstr ""
 
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 msgid "Sites with errors"
 msgstr ""
 
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 msgid "Sites with warnings"
 msgstr ""
 
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 msgid "Sites with information"
 msgstr ""
 
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 #: includes/Reports/DashboardWidget.php:84
 msgid "Unused plugins"
 msgstr ""
 
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 msgid "Unused themes"
 msgstr ""
 
-#: build/admin/overview.js:7
+#: build/admin/overview.js:8
 msgid "Updates available"
 msgstr ""
 
 #. translators: 1: number of plugins with an update, 2: number of themes with an update.
-#: build/admin/overview.js:8
+#: build/admin/overview.js:9
 #, js-format
 msgid "Plugins: %1$d · Themes: %2$d"
 msgstr ""
 
-#: build/admin/overview.js:8
+#: build/admin/overview.js:9
 msgid "To review"
 msgstr ""
 
-#: build/admin/overview.js:8
+#: build/admin/overview.js:9
 #: includes/Reports/DashboardWidget.php:99
 msgid "No alert on the network."
 msgstr ""
 
 #. translators: %d: number of sites.
-#: build/admin/overview.js:9
+#: build/admin/overview.js:10
 #, js-format
 msgid "%d site"
 msgid_plural "%d sites"
@@ -1889,564 +1959,560 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of sites in the network.
-#: build/admin/overview.js:10
+#: build/admin/overview.js:11
 #, js-format
 msgid "Multisite Radar has not analysed your %d site yet. The analysis runs in the background; you can also start it now."
 msgid_plural "Multisite Radar has not analysed your %d sites yet. The analysis runs in the background; you can also start it now."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/overview.js:10
+#: build/admin/overview.js:11
 msgid "Start the analysis"
 msgstr ""
 
-#: build/admin/overview.js:10
-#: build/admin/sites.js:24
+#: build/admin/overview.js:11
+#: build/admin/sites.js:25
 msgid "Analysis started."
 msgstr ""
 
 #. translators: 1: number of sites analysed, 2: number of sites to analyse.
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
+#: build/admin/overview.js:12
+#: build/admin/sites.js:26
 #, js-format
 msgid "%1$d of %2$d sites analysed."
 msgstr ""
 
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
+#: build/admin/overview.js:12
+#: build/admin/sites.js:26
 msgid "The analysis continues in the background."
 msgstr ""
 
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
+#: build/admin/overview.js:12
+#: build/admin/sites.js:26
 msgid "Analysis complete."
 msgstr ""
 
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
+#: build/admin/overview.js:12
+#: build/admin/sites.js:26
 msgid "The analysis could not be run."
 msgstr ""
 
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
+#: build/admin/overview.js:12
+#: build/admin/sites.js:26
 msgid "An analysis is already running. Select the sites again once it is complete."
 msgstr ""
 
-#: build/admin/overview.js:11
+#: build/admin/overview.js:12
 msgid "Loading the overview…"
 msgstr ""
 
-#: build/admin/plugins.js:1
-#: build/admin/sites.js:1
-#: build/admin/themes.js:1
+#: build/admin/plugins.js:2
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
 msgid "Export"
 msgstr ""
 
-#: build/admin/plugins.js:1
-#: build/admin/sites.js:1
-#: build/admin/sites.js:25
-#: build/admin/themes.js:1
+#: build/admin/plugins.js:2
+#: build/admin/sites.js:2
+#: build/admin/sites.js:26
+#: build/admin/themes.js:2
 msgid "Export as CSV"
 msgstr ""
 
-#: build/admin/plugins.js:1
-#: build/admin/sites.js:1
-#: build/admin/themes.js:1
+#: build/admin/plugins.js:2
+#: build/admin/sites.js:2
+#: build/admin/themes.js:2
 msgid "Export as JSON"
 msgstr ""
 
-#: build/admin/plugins.js:2
-#: build/admin/sites.js:25
-#: build/admin/themes.js:2
+#: build/admin/plugins.js:3
+#: build/admin/sites.js:26
+#: build/admin/themes.js:3
 msgid "Loading sites…"
 msgstr ""
 
-#: build/admin/plugins.js:2
-#: build/admin/themes.js:2
+#: build/admin/plugins.js:3
+#: build/admin/themes.js:3
 msgid "No analysed site uses it."
 msgstr ""
 
 #. translators: %s: number of sites.
-#: build/admin/plugins.js:3
-#: build/admin/themes.js:3
+#: build/admin/plugins.js:4
+#: build/admin/themes.js:4
 #, js-format
 msgid "%s site"
 msgid_plural "%s sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/plugins.js:3
-#: build/admin/themes.js:3
+#: build/admin/plugins.js:4
+#: build/admin/themes.js:4
 msgid "Show the sites"
 msgstr ""
 
 #. translators: %d: number of sites not analysed yet.
-#: build/admin/plugins.js:4
-#: build/admin/themes.js:4
+#: build/admin/plugins.js:5
+#: build/admin/themes.js:5
 #, js-format
 msgid "%d site has not been analysed yet: what it uses is not counted below."
 msgid_plural "%d sites have not been analysed yet: what they use is not counted below."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/plugins.js:4
-#: build/admin/themes.js:4
+#: build/admin/plugins.js:5
+#: build/admin/themes.js:5
 msgid "This installation has several networks. Plugin and theme files are shared by all of them: what is unused on this network may be used on another one."
 msgstr ""
 
-#: build/admin/plugins.js:4
+#: build/admin/plugins.js:5
 msgid "Network activated: every site of the network loads this plugin."
 msgstr ""
 
-#: build/admin/plugins.js:4
+#: build/admin/plugins.js:5
 msgid "Plugin"
 msgstr ""
 
-#: build/admin/plugins.js:4
-#: build/admin/themes.js:5
+#: build/admin/plugins.js:5
+#: build/admin/themes.js:6
 #: includes/Export/PluginsExport.php:20
 #: includes/Export/ThemesExport.php:20
 msgid "Version"
 msgstr ""
 
-#: build/admin/plugins.js:4
+#: build/admin/plugins.js:5
 #: includes/Export/PluginsExport.php:22
 msgid "Network activated"
 msgstr ""
 
-#: build/admin/plugins.js:4
+#: build/admin/plugins.js:5
 msgid "Active on some sites"
 msgstr ""
 
-#: build/admin/plugins.js:4
+#: build/admin/plugins.js:5
 msgctxt "plugin status"
 msgid "Unused"
 msgstr ""
 
-#: build/admin/plugins.js:4
-#: build/admin/themes.js:6
+#: build/admin/plugins.js:5
+#: build/admin/themes.js:7
 msgid "Update"
 msgstr ""
 
-#: build/admin/plugins.js:4
-#: build/admin/themes.js:6
+#: build/admin/plugins.js:5
+#: build/admin/themes.js:7
 #: includes/Export/PluginsExport.php:24
 #: includes/Export/ThemesExport.php:27
 msgid "Update available"
 msgstr ""
 
 #. translators: %s: version number.
-#: build/admin/plugins.js:5
-#: build/admin/themes.js:7
+#: build/admin/plugins.js:6
+#: build/admin/themes.js:8
 #, js-format
 msgid "Version %s available"
 msgstr ""
 
-#: build/admin/plugins.js:5
+#: build/admin/plugins.js:6
 msgid "Search plugins"
 msgstr ""
 
-#: build/admin/plugins.js:5
+#: build/admin/plugins.js:6
 msgid "No plugin matches this view."
 msgstr ""
 
-#: build/admin/plugins.js:5
+#: build/admin/plugins.js:6
 msgid "Loading plugins…"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Send a weekly summary by e-mail"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "New and resolved alerts and the other changes of the last seven days, with a link to Multisite Radar."
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Day of the week"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Sunday"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Monday"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Tuesday"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Wednesday"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Thursday"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Friday"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Saturday"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Recipients"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "All super admins"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "The addresses below"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "E-mail addresses"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Used when the recipients are the addresses below. Each address receives its own e-mail."
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Enter valid e-mail addresses."
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Weekly summary"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Loading the settings…"
 msgstr ""
 
-#: build/admin/reports.js:4
-#: build/admin/settings.js:8
+#: build/admin/reports.js:5
+#: build/admin/settings.js:9
 msgid "Settings saved."
 msgstr ""
 
-#: build/admin/reports.js:4
-#: build/admin/settings.js:8
+#: build/admin/reports.js:5
+#: build/admin/settings.js:9
 msgid "The settings could not be saved."
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Save"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "The test e-mail was sent to your address."
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "The test e-mail could not be sent."
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Send a test e-mail to me"
 msgstr ""
 
-#: build/admin/reports.js:4
+#: build/admin/reports.js:5
 msgid "Trends"
 msgstr ""
 
-#: build/admin/reports.js:5
+#: build/admin/reports.js:6
 msgid "What's new"
 msgstr ""
 
-#: build/admin/settings.js:1
+#: build/admin/settings.js:2
 msgid "Enabled"
 msgstr ""
 
 #. translators: %s: default severity of the rule, such as "Warning".
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 #, js-format
 msgid "Default (%s)"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Content types that count as activity"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Publishing or updating one of these types counts as activity (last activity, inactivity alert). Other keys can be typed in."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Use content type keys: lowercase letters, digits, \"-\" and \"_\", 20 characters at most."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Only list the content types of these plugins"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Leave empty to list the content types of every plugin."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Measure the disk space used by each site"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Size of the uploads folder of each site. A measure that takes more than two seconds stops there and is shown as a minimum."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Full analysis every (days)"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Every site is analysed again at this interval, to catch changes made directly in the database."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Enable the network sites menu (block, shortcode and menu items)"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Let AI assistants read the audit through MCP"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Offers the read-only abilities of Multisite Radar (network summary, sites, plugin and theme usage, alerts, recent changes) to AI assistants connected with the MCP Adapter plugin. They act as the connected user, who needs the same rights as for these pages."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Keep the changes for (days)"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Older changes are deleted every day. While the weekly e-mail summary is on, the changes of its last 7 days are always kept."
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Keep the daily figures for (days)"
 msgstr ""
 
-#: build/admin/settings.js:2
+#: build/admin/settings.js:3
 msgid "Older daily figures, used by the trends, are deleted every day."
 msgstr ""
 
 #. translators: %s: name of an alert rule.
-#: build/admin/settings.js:3
+#: build/admin/settings.js:4
 #, js-format
 msgid "%s (disabled)"
 msgstr ""
 
-#: build/admin/settings.js:3
+#: build/admin/settings.js:4
 #: includes/Export/SitesColumns.php:33
 msgid "Alert rules"
 msgstr ""
 
-#: build/admin/settings.js:3
+#: build/admin/settings.js:4
 msgid "Saving recomputes the alerts of every site in the background, from the data of their last analysis."
 msgstr ""
 
-#: build/admin/settings.js:3
+#: build/admin/settings.js:4
 msgid "Loading alert rules…"
 msgstr ""
 
 #. translators: %s: error message.
-#: build/admin/settings.js:4
+#: build/admin/settings.js:5
 #, js-format
 msgid "The last check failed: %s"
 msgstr ""
 
 #. translators: %s: version number.
-#: build/admin/settings.js:5
+#: build/admin/settings.js:6
 #, js-format
 msgid "Version %s is available."
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings.js:6
 msgid "Go to the updates screen"
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings.js:6
 #: includes/Updates/Updater.php:190
 msgid "Multisite Radar is up to date."
 msgstr ""
 
-#: build/admin/settings.js:5
+#: build/admin/settings.js:6
 msgid "Updates"
 msgstr ""
 
 #. translators: %s: version number.
-#: build/admin/settings.js:6
+#: build/admin/settings.js:7
 #, js-format
 msgid "Installed version: %s"
 msgstr ""
 
 #. translators: %s: version number, or "unknown".
-#: build/admin/settings.js:7
+#: build/admin/settings.js:8
 #, js-format
 msgid "Latest published version: %s"
 msgstr ""
 
-#: build/admin/settings.js:7
+#: build/admin/settings.js:8
 msgid "unknown"
 msgstr ""
 
 #. translators: %s: date and time, or "never".
-#: build/admin/settings.js:8
+#: build/admin/settings.js:9
 #, js-format
 msgid "Last check: %s"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings.js:9
 msgid "never"
 msgstr ""
 
-#: build/admin/settings.js:8
-msgid "The check for updates could not run."
-msgstr ""
-
-#: build/admin/settings.js:8
+#: build/admin/settings.js:9
 msgid "Check for updates now"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings.js:9
 msgid "Network sites menu"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings.js:9
 msgid "Integrations"
 msgstr ""
 
-#: build/admin/settings.js:8
+#: build/admin/settings.js:9
 msgid "Save settings"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "Verified"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "Outdated"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "Never read"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "Alert rule"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "View details"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "Visit site"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "Analyse again"
 msgstr ""
 
-#: build/admin/sites.js:25
+#: build/admin/sites.js:26
 msgid "No site matches this view."
 msgstr ""
 
 #. translators: 1: number of sites analysed, 2: number of sites to analyse.
-#: build/admin/sites.js:26
+#: build/admin/sites.js:27
 #, js-format
 msgid "Analysing: %1$d of %2$d sites…"
 msgstr ""
 
 #. translators: %s: folder of the active child theme.
-#: build/admin/themes.js:5
+#: build/admin/themes.js:6
 #, js-format
 msgid "Parent of the active theme %s"
 msgstr ""
 
-#: build/admin/themes.js:5
+#: build/admin/themes.js:6
 #: includes/Export/ThemesExport.php:21
 msgid "Parent theme"
 msgstr ""
 
-#: build/admin/themes.js:5
+#: build/admin/themes.js:6
 #: includes/Export/ThemesExport.php:22
 msgid "Network enabled"
 msgstr ""
 
-#: build/admin/themes.js:5
-#: build/admin/users.js:1
+#: build/admin/themes.js:6
+#: build/admin/users.js:2
 msgid "Yes"
 msgstr ""
 
-#: build/admin/themes.js:5
-#: build/admin/users.js:1
+#: build/admin/themes.js:6
+#: build/admin/users.js:2
 msgid "No"
 msgstr ""
 
-#: build/admin/themes.js:5
+#: build/admin/themes.js:6
 msgctxt "theme status"
 msgid "Used"
 msgstr ""
 
-#: build/admin/themes.js:5
+#: build/admin/themes.js:6
 msgctxt "theme status"
 msgid "Unused"
 msgstr ""
 
 #. translators: 1: number of sites, 2: number of those sites where the theme is the parent of the active theme.
-#: build/admin/themes.js:6
+#: build/admin/themes.js:7
 #, js-format
 msgid "%1$s (%2$s as parent)"
 msgstr ""
 
-#: build/admin/themes.js:7
+#: build/admin/themes.js:8
 msgid "Search themes"
 msgstr ""
 
-#: build/admin/themes.js:7
+#: build/admin/themes.js:8
 msgid "No theme matches this view."
 msgstr ""
 
-#: build/admin/themes.js:7
+#: build/admin/themes.js:8
 msgid "Loading themes…"
 msgstr ""
 
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 msgid "Edit the account"
 msgstr ""
 
-#: build/admin/users.js:1
+#: build/admin/users.js:2
 msgid "Loading the account…"
 msgstr ""
 
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 msgid "First and last name"
 msgstr ""
 
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 msgid "Email"
 msgstr ""
 
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 msgid "Registered"
 msgstr ""
 
-#: build/admin/users.js:1
-#: build/admin/users.js:4
+#: build/admin/users.js:2
+#: build/admin/users.js:5
 msgid "No site"
 msgstr ""
 
 #. translators: %s: number of published posts.
-#: build/admin/users.js:2
+#: build/admin/users.js:3
 #, js-format
 msgid "%s published"
 msgid_plural "%s published"
@@ -2454,7 +2520,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of sites not listed.
-#: build/admin/users.js:3
+#: build/admin/users.js:4
 #, js-format
 msgid "And %d more site."
 msgid_plural "And %d more sites."
@@ -2462,38 +2528,38 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: role name, 2: number of sites.
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 #, js-format
 msgid "%1$s on %2$d site"
 msgid_plural "%1$s on %2$d sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 msgid "Several sites"
 msgstr ""
 
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 msgid "Public name"
 msgstr ""
 
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 msgid "Super admins only"
 msgstr ""
 
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 msgid "View the account"
 msgstr ""
 
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 msgid "Search users"
 msgstr ""
 
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 msgid "No user matches this view."
 msgstr ""
 
-#: build/admin/users.js:4
+#: build/admin/users.js:5
 msgid "Account"
 msgstr ""
 
@@ -3319,10 +3385,6 @@ msgstr ""
 
 #: includes/Updates/ReleaseFeed.php:124
 msgid "The update server announced a package hosted outside of its release folder."
-msgstr ""
-
-#: includes/Updates/Updater.php:154
-msgid "Check for updates"
 msgstr ""
 
 #: includes/Updates/Updater.php:160

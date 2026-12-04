@@ -1,5 +1,11 @@
 # Changelog — Multisite Radar
 
+## [Unreleased]
+
+### Interface
+- Bouton « Rechercher les mises à jour » à côté de la pastille de version, sur tous les écrans du plugin (paquet ADJUVANS, droit `update_plugins`) : le résultat s'affiche à côté (« À jour », « 2.0.0 disponible » avec un lien vers l'écran des mises à jour, ou « Échec de la vérification » avec la raison au survol). Une version plus récente déjà connue s'annonce sans clic.
+- Comptes : une capacité donnée à un compte seul (`edit_posts`…) ne s'affiche plus comme un rôle ; les rôles propres à un sous-site restent affichés.
+
 ## [2.0.0-rc.3] - 2026-12-04
 
 ### Distribution par le dépôt ADJUVANS
