@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: French (France)\n"
 "Last-Translator: ADJUVANS <contact@adjuvans.fr>\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-04T13:26:09+00:00\n"
+"PO-Revision-Date: 2026-12-04T15:11:51+00:00\n"
 "POT-Creation-Date: 2026-10-02T11:24:13+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Multisite Radar 2.0.0-beta.1\n"
@@ -2735,7 +2735,7 @@ msgstr "Uniquement les changements de ce site (identifiant)."
 msgid "Read-only audit of the sites, plugins, themes and alerts of this multisite network."
 msgstr "Audit en lecture seule des sites, extensions, thèmes et alertes de ce réseau multisite."
 
-#: includes/Admin/Assets.php:153
+#: includes/Admin/Assets.php:154
 msgid "Multisite Radar: the interface files are missing. Run \"npm install && npm run build\" in the plugin folder, or install a release package."
 msgstr "Multisite Radar : les fichiers de l’interface sont absents. Lancez « npm install && npm run build » dans le dossier de l’extension, ou installez l’archive d’une version publiée."
 

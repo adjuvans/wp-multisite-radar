@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-04T13:26:08+00:00\n"
-"Project-Id-Version: Multisite Radar 2.0.0-rc.3\n"
+"POT-Creation-Date: 2026-12-04T15:11:51+00:00\n"
+"Project-Id-Version: Multisite Radar 2.0.0-rc.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/multisite-radar\n"
 "X-Domain: multisite-radar\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -2735,7 +2735,7 @@ msgstr ""
 msgid "Read-only audit of the sites, plugins, themes and alerts of this multisite network."
 msgstr ""
 
-#: includes/Admin/Assets.php:153
+#: includes/Admin/Assets.php:154
 msgid "Multisite Radar: the interface files are missing. Run \"npm install && npm run build\" in the plugin folder, or install a release package."
 msgstr ""
 
