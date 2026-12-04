@@ -302,6 +302,41 @@ final class UsersQueryTest extends TestCase {
 		);
 	}
 
+	public function test_sorting_by_email_with_the_email(): void {
+		wp_update_user(
+			[
+				'ID'         => $this->multi,
+				'user_email' => 'a-multi@radar.test',
+			]
+		);
+		wp_update_user(
+			[
+				'ID'         => $this->nobody,
+				'user_email' => 'z-nobody@radar.test',
+			]
+		);
+
+		$this->assertSame(
+			[ 'radar_multi', 'radar_solo', 'radar_nobody' ],
+			$this->logins(
+				[
+					'orderby'    => 'email',
+					'with_email' => true,
+				]
+			)
+		);
+		$this->assertSame(
+			[ 'radar_nobody', 'radar_solo', 'radar_multi' ],
+			$this->logins(
+				[
+					'orderby'    => 'email',
+					'order'      => 'desc',
+					'with_email' => true,
+				]
+			)
+		);
+	}
+
 	public function test_the_roles_summary_orders_several_roles_and_keeps_unknown_roles_but_not_capabilities(): void {
 		global $wpdb;
 		$site_c = self::factory()->blog->create();
