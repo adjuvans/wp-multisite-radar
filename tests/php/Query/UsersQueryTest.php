@@ -302,6 +302,62 @@ final class UsersQueryTest extends TestCase {
 		);
 	}
 
+	public function test_the_roles_summary_orders_several_roles_and_keeps_unknown_roles_but_not_capabilities(): void {
+		global $wpdb;
+		$site_c = self::factory()->blog->create();
+		$site_d = self::factory()->blog->create();
+		$site_e = self::factory()->blog->create();
+		add_user_to_blog( $site_c, $this->multi, 'editor' );
+		add_user_to_blog( $site_d, $this->multi, 'contributor' );
+		// Un rôle propre à un sous-site, inconnu du site principal, et une capacité donnée au compte seul.
+		update_user_meta(
+			$this->multi,
+			$wpdb->get_blog_prefix( $site_e ) . 'capabilities',
+			[
+				'radar_custom' => true,
+				'edit_posts'   => true,
+			]
+		);
+		update_user_meta(
+			$this->multi,
+			$wpdb->get_blog_prefix( $this->site_a ) . 'capabilities',
+			[
+				'author'       => true,
+				'upload_files' => true,
+				'radar_off'    => false,
+			]
+		);
+
+		$this->assertSame(
+			[
+				[
+					'role'  => 'author',
+					'label' => 'Author',
+					'sites' => 2,
+				],
+				[
+					'role'  => 'contributor',
+					'label' => 'Contributor',
+					'sites' => 1,
+				],
+				[
+					'role'  => 'editor',
+					'label' => 'Editor',
+					'sites' => 1,
+				],
+				[
+					'role'  => 'radar_custom',
+					'label' => 'radar_custom',
+					'sites' => 1,
+				],
+			],
+			$this->find( 'radar_multi' )['roles']
+		);
+		$by_id = array_column( $this->query()->get( $this->multi, false )['sites'], null, 'id' );
+		$this->assertSame( [ 'author' ], array_column( $by_id[ $this->site_a ]['roles'], 'role' ) );
+		$this->assertSame( [ 'radar_custom' ], array_column( $by_id[ $site_e ]['roles'], 'role' ) );
+	}
+
 	public function test_the_detail_lists_the_sites_with_role_and_published_content(): void {
 		$this->plugin()->authors()->replace_for_site( $this->site_a, [ $this->multi => 2 ] );
 

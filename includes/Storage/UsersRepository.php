@@ -258,7 +258,8 @@ final class UsersRepository {
 		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		self::check_read();
 
-		$out = [];
+		$known = self::known_roles();
+		$out   = [];
 		foreach ( (array) $rows as $row ) {
 			$user = (int) $row['user_id'];
 			$site = (int) $row['blog_id'];
@@ -272,7 +273,7 @@ final class UsersRepository {
 				'siteurl' => (string) ( $row['siteurl'] ?? '' ),
 				'domain'  => (string) $row['domain'],
 				'path'    => (string) $row['path'],
-				'roles'   => self::role_slugs( $row['meta_value'] ),
+				'roles'   => self::role_slugs( $row['meta_value'], $known ),
 			];
 		}
 		return $out;
@@ -297,23 +298,49 @@ final class UsersRepository {
 	}
 
 	/**
-	 * Rôles d'une valeur {base}…capabilities : les clés accordées (WordPress y range les rôles du compte).
+	 * Rôles d'une valeur {base}…capabilities. WordPress y range les rôles du compte, mais aussi les capacités
+	 * données au compte seul (WP_User::add_cap()) : une clé accordée qui est une capacité d'un rôle connu n'est pas un
+	 * rôle. Une clé inconnue reste un rôle, propre à un sous-site (les rôles connus sont ceux du site courant).
 	 *
-	 * @param mixed $value Valeur brute de usermeta.
+	 * @param mixed                                                    $value Valeur brute de usermeta.
+	 * @param array{roles: array<string, true>, caps: array<string, true>} $known Voir known_roles().
 	 * @return string[]
 	 */
-	private static function role_slugs( $value ): array {
+	private static function role_slugs( $value, array $known ): array {
 		$caps = maybe_unserialize( (string) $value );
 		if ( ! is_array( $caps ) ) {
 			return [];
 		}
 		$roles = [];
 		foreach ( $caps as $role => $granted ) {
-			if ( $granted && is_string( $role ) && '' !== $role ) {
+			if ( ! $granted || ! is_string( $role ) || '' === $role ) {
+				continue;
+			}
+			if ( isset( $known['roles'][ $role ] ) || ! isset( $known['caps'][ $role ] ) ) {
 				$roles[] = $role;
 			}
 		}
 		return $roles;
+	}
+
+	/**
+	 * Rôles du site courant et capacités qu'ils accordent, en clés.
+	 *
+	 * @return array{roles: array<string, true>, caps: array<string, true>}
+	 */
+	private static function known_roles(): array {
+		$roles = [];
+		$caps  = [];
+		foreach ( wp_roles()->roles as $role => $definition ) {
+			$roles[ (string) $role ] = true;
+			foreach ( array_keys( (array) ( $definition['capabilities'] ?? [] ) ) as $cap ) {
+				$caps[ (string) $cap ] = true;
+			}
+		}
+		return [
+			'roles' => $roles,
+			'caps'  => $caps,
+		];
 	}
 
 	/**
