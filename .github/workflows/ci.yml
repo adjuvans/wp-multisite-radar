@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, v2]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   lint:
@@ -126,16 +127,31 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Build the distributable directory
-        run: |
-          mkdir -p /tmp/build/multisite-radar
-          rsync -a --exclude-from=.distignore ./ /tmp/build/multisite-radar/
+      # Le paquet WordPress.org, sans l'updater ni l'en-tête Update URI du paquet ADJUVANS (bin/package.sh).
+      - name: Build the WordPress.org package
+        run: bin/package.sh wporg /tmp/build/multisite-radar
       - uses: wordpress/plugin-check-action@v1
         with:
           build-dir: /tmp/build/multisite-radar
           # Tout avertissement fait échouer le job (écart E3 du plan M7). Une nouvelle version majeure de WordPress
           # peut faire signaler « Tested up to » : mettre le readme à jour (docs/release.md).
           strict: true
+
+  release-tooling:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: sudo apt-get update && sudo apt-get install -y lftp python3-pyftpdlib shellcheck
+      - run: shellcheck -x bin/*.sh bin/lib/*.sh tests/bin/*.sh
+      # Paquets ADJUVANS et WordPress.org, puis bin/release.sh contre un FTP local.
+      - run: tests/bin/release.test.sh
+      - run: node bin/release-json.mjs /tmp/releases.json
 
   e2e-ui:
     runs-on: ubuntu-latest

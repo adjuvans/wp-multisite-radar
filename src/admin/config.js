@@ -10,6 +10,7 @@ const DEFAULTS = {
 	preload: {},
 	postTypes: [],
 	plugins: [],
+	updates: null,
 };
 
 /**

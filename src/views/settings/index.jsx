@@ -22,6 +22,7 @@ import {
 } from './fields';
 import { getRuleFields } from './rule-fields';
 import RulesCard from './rules-card';
+import UpdatesCard from './updates-card';
 
 const SETTINGS_PATH = buildPath( '/settings' );
 const RULES_PATH = buildPath( '/alert-rules' );
@@ -175,6 +176,9 @@ export default function SettingsView() {
 						</Button>
 					</p>
 				</>
+			) }
+			{ getConfig().updates && (
+				<UpdatesCard initial={ getConfig().updates } />
 			) }
 		</form>
 	);

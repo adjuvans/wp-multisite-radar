@@ -4,7 +4,7 @@ Tags: multisite, network, audit, inventory, admin
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0-rc.2
+Stable tag: 2.0.0-rc.3
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,7 +14,7 @@ Network-wide audit for WordPress Multisite: sites, content types, users, plugins
 
 Multisite Radar gives network administrators a single, always up-to-date view of every site of a WordPress Multisite network: content types and the plugin or theme that registers them, users, plugins, themes, activity and health alerts.
 
-It is a read-only audit tool: it never changes a site. Data is collected in the background with lightweight SQL queries, so the network admin screens open instantly, even on networks with thousands of sites. Nothing is sent to external services.
+It is a read-only audit tool: it never changes a site. Data is collected in the background with lightweight SQL queries, so the network admin screens open instantly, even on networks with thousands of sites. Nothing is sent to external services, apart from the update check of the packages distributed by ADJUVANS (see Privacy).
 
 = Sites =
 
@@ -48,7 +48,7 @@ An optional "Network sites" block, shortcode and navigation menu items list the 
 
 = Privacy =
 
-Multisite Radar makes no external request and collects nothing from visitors. To build its inventory, it keeps in the network database a copy of data that WordPress already holds, such as the user IDs and logins of administrators and editors, the number of published posts of each author on each site, and a history of the changes of the network for the retention period set in its settings. The Users screen shows the e-mail address of each account to the network administrators who can manage users, without copying it. A text for your privacy policy is suggested in the privacy policy guide. Deleting the plugin deletes all its data.
+Multisite Radar collects nothing from visitors. The packages distributed by ADJUVANS ask repo.adjuvans.fr for new versions twice a day; the request carries only the usual WordPress user agent (WordPress version and network address). The package published on WordPress.org makes no external request. To build its inventory, it keeps in the network database a copy of data that WordPress already holds, such as the user IDs and logins of administrators and editors, the number of published posts of each author on each site, and a history of the changes of the network for the retention period set in its settings. The Users screen shows the e-mail address of each account to the network administrators who can manage users, without copying it. A text for your privacy policy is suggested in the privacy policy guide. Deleting the plugin deletes all its data.
 
 = Source code =
 
@@ -56,7 +56,7 @@ Multisite Radar is developed on GitHub, with its uncompiled JavaScript and its b
 
 == Installation ==
 
-1. In the network admin, go to Plugins > Add Plugin, search for "Multisite Radar" and install it. You can also upload the `multisite-radar` folder to `/wp-content/plugins/`.
+1. In the network admin, go to Plugins > Add Plugin, search for "Multisite Radar" and install it. You can also upload the ZIP distributed by ADJUVANS (Plugins > Add Plugin > Upload Plugin), or the `multisite-radar` folder to `/wp-content/plugins/`.
 2. Network-activate it in Network Admin > Plugins. Multisite Radar requires a multisite network.
 3. Open Network Admin > Multisite Radar. The first analysis of the network starts from the Overview screen. On a large network, it continues in the background with WP-Cron; `wp multisite-radar scan --all` runs it in one go.
 
@@ -84,7 +84,11 @@ Content types and taxonomies are read in each site's own context, with its plugi
 
 = Does it send data anywhere? =
 
-No. Multisite Radar makes no external request. If you enable the weekly summary, it is sent with `wp_mail()` to the addresses you choose.
+The package published on WordPress.org makes no external request. The packages distributed by ADJUVANS ask repo.adjuvans.fr for new versions, twice a day; the request carries only the usual WordPress user agent. If you enable the weekly summary, it is sent with `wp_mail()` to the addresses you choose.
+
+= How are the ADJUVANS packages updated? =
+
+Like any plugin: WordPress shows the new version in Network Admin > Updates and updates it in one click, or automatically if you enable auto-updates. To check right away, use "Check for updates now" in Multisite Radar > Settings, or "Check for updates" under the plugin in Network Admin > Plugins.
 
 = Can it change my sites? =
 
@@ -109,6 +113,10 @@ Deleting the plugin in Network Admin > Plugins removes its tables, its network o
 7. Settings: switch an alert rule off, change its severity or its threshold.
 
 == Changelog ==
+
+= 2.0.0-rc.3 =
+* The packages distributed by ADJUVANS update themselves from repo.adjuvans.fr, like any plugin: Network Admin > Updates, one-click and automatic updates, "View details" with the changelog.
+* "Check for updates now" in the settings, and "Check for updates" under the plugin in Network Admin > Plugins.
 
 = 2.0.0-rc.2 =
 * A click anywhere in a table row opens its detail, on every screen; the Alerts screen opens the site panel in place.

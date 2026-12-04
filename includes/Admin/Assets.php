@@ -4,6 +4,7 @@ namespace MultisiteRadar\Admin;
 use MultisiteRadar\Capabilities;
 use MultisiteRadar\Export\ExportHandler;
 use MultisiteRadar\Settings\Preferences;
+use MultisiteRadar\Updates\Updater;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,12 +36,17 @@ final class Assets {
 	private Preferences $preferences;
 	private string $build_dir;
 	private string $build_url;
+	private ?Updater $updater;
 
-	public function __construct( Menu $menu, Preferences $preferences, string $build_dir, string $build_url ) {
+	/**
+	 * @param Updater|null $updater Null dans le paquet WordPress.org : la carte « Mises à jour » des réglages disparaît.
+	 */
+	public function __construct( Menu $menu, Preferences $preferences, string $build_dir, string $build_url, ?Updater $updater = null ) {
 		$this->menu        = $menu;
 		$this->preferences = $preferences;
 		$this->build_dir   = trailingslashit( $build_dir );
 		$this->build_url   = trailingslashit( $build_url );
+		$this->updater     = $updater;
 	}
 
 	public function register(): void {
@@ -136,6 +142,7 @@ final class Assets {
 		if ( 'settings' === $view ) {
 			$config['postTypes'] = self::post_types();
 			$config['plugins']   = self::plugins();
+			$config['updates']   = null !== $this->updater && current_user_can( 'update_plugins' ) ? $this->updater->status() : null;
 		}
 		return $config;
 	}

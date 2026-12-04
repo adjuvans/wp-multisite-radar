@@ -5,6 +5,8 @@ use MultisiteRadar\Admin\Assets;
 use MultisiteRadar\Admin\Menu;
 use MultisiteRadar\Export\ExportHandler;
 use MultisiteRadar\Tests\RestTestCase;
+use MultisiteRadar\Updates\ReleaseFeed;
+use MultisiteRadar\Updates\Updater;
 
 final class AssetsTest extends RestTestCase {
 
@@ -168,5 +170,19 @@ final class AssetsTest extends RestTestCase {
 		$this->assertNotContains( 'attachment', array_column( $config['postTypes'], 'value' ) );
 		$this->assertIsArray( $config['plugins'] );
 		$this->assertArrayNotHasKey( 'postTypes', $this->assets()->config( 'sites' ) );
+	}
+
+	public function test_the_settings_view_receives_the_update_status_only_with_an_updater(): void {
+		$this->login_as_super_admin();
+
+		$this->assertNull( $this->assets()->config( 'settings' )['updates'], 'WordPress.org package: no updates card.' );
+
+		$updater = new Updater( new ReleaseFeed( ReleaseFeed::URL ) );
+		$assets  = new Assets( new Menu(), $this->plugin()->preferences(), dirname( __DIR__ ) . '/fixtures/build/', 'https://example.test/build/', $updater );
+		$this->assertSame( MSRADAR_VERSION, $assets->config( 'settings' )['updates']['installed'] );
+		$this->assertArrayNotHasKey( 'updates', $assets->config( 'sites' ) );
+
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$this->assertNull( $assets->config( 'settings' )['updates'], 'Only those who can update plugins see the card.' );
 	}
 }

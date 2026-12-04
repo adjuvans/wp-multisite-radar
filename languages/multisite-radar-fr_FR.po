@@ -1,21 +1,21 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+"Language-Team: French (France)\n"
+"Last-Translator: ADJUVANS <contact@adjuvans.fr>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-04T10:24:52+00:00\n"
+"POT-Creation-Date: 2026-10-02T11:24:13+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "Project-Id-Version: Multisite Radar 2.0.0-beta.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/multisite-radar\n"
-"Last-Translator: ADJUVANS <contact@adjuvans.fr>\n"
-"Language-Team: French (France)\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-02T11:24:13+00:00\n"
-"PO-Revision-Date: 2026-10-02 00:00+0000\n"
-"Language: fr_FR\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: multisite-radar\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:3
 #: includes/Abilities/Registrar.php:46
 #: includes/Admin/Menu.php:57
 #: includes/Admin/Menu.php:82
@@ -24,22 +24,22 @@ msgid "Multisite Radar"
 msgstr "Multisite Radar"
 
 #. Plugin URI of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:4
 msgid "https://github.com/adjuvans/wp-multisite-radar"
 msgstr "https://github.com/adjuvans/wp-multisite-radar"
 
 #. Description of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:5
 msgid "Network-wide audit for WordPress Multisite: sites, content types, users, plugins, themes and health alerts."
 msgstr "Audit à l’échelle du réseau pour WordPress Multisite : sites, types de contenu, comptes, extensions, thèmes et alertes de santé."
 
 #. Author of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:9
 msgid "ADJUVANS"
 msgstr "ADJUVANS"
 
 #. Author URI of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:10
 msgid "https://adjuvans.fr"
 msgstr "https://adjuvans.fr"
 
@@ -65,10 +65,458 @@ msgstr "La requête a échoué. Vérifiez votre connexion et réessayez."
 msgid "This page could not be displayed. Reload it; if the problem persists, check the browser console."
 msgstr "Cette page n’a pas pu être affichée. Rechargez-la ; si le problème persiste, consultez la console du navigateur."
 
-#. translators: comma as in the character ','
-#: build/admin/dataviews.js:3
-msgid "Comma"
-msgstr "Virgule"
+#: build/admin/alerts.js:1
+#: build/admin/overview.js:1
+#: build/admin/plugins.js:1
+#: build/admin/reports.js:1
+#: build/admin/settings.js:1
+#: build/admin/sites.js:1
+#: build/admin/themes.js:1
+#: build/admin/users.js:1
+msgid "Retry"
+msgstr "Réessayer"
+
+#: build/admin/alerts.js:1
+#: build/admin/overview.js:1
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/settings.js:2
+#: build/admin/sites.js:1
+#: build/admin/themes.js:2
+#: build/admin/users.js:1
+msgid "Loading…"
+msgstr "Chargement…"
+
+#: build/admin/alerts.js:1
+#: build/admin/dataviews.js:29
+#: build/admin/dataviews.js:32
+#: build/admin/dataviews.js:200
+#: build/admin/plugins.js:2
+#: build/admin/sites.js:1
+#: build/admin/themes.js:2
+#: build/admin/users.js:1
+msgid "Close"
+msgstr "Fermer"
+
+#: build/admin/alerts.js:1
+#: build/admin/overview.js:4
+#: build/admin/overview.js:5
+#: build/admin/reports.js:5
+#: build/admin/settings.js:1
+#: build/admin/sites.js:1
+#: includes/Reports/DashboardWidget.php:102
+msgid "Error"
+msgstr "Erreur"
+
+#: build/admin/alerts.js:1
+#: build/admin/overview.js:4
+#: build/admin/overview.js:5
+#: build/admin/reports.js:5
+#: build/admin/settings.js:1
+#: build/admin/sites.js:1
+#: includes/Reports/DashboardWidget.php:103
+msgid "Warning"
+msgstr "Avertissement"
+
+#: build/admin/alerts.js:1
+#: build/admin/overview.js:5
+#: build/admin/settings.js:1
+#: build/admin/sites.js:1
+#: includes/Reports/DashboardWidget.php:104
+msgid "Info"
+msgstr "Info"
+
+#: build/admin/alerts.js:1
+#: build/admin/overview.js:5
+#: build/admin/settings.js:1
+#: build/admin/sites.js:1
+msgid "No alert"
+msgstr "Aucune alerte"
+
+#. translators: 1: severity label, 2: number of alerts.
+#: build/admin/alerts.js:2
+#: build/admin/overview.js:6
+#: build/admin/sites.js:2
+#, js-format
+msgid "%1$s · %2$d alert"
+msgid_plural "%1$s · %2$d alerts"
+msgstr[0] "%1$s · %2$d alerte"
+msgstr[1] "%1$s · %2$d alertes"
+
+#: build/admin/alerts.js:2
+#: build/admin/sites.js:2
+msgid "Not verified"
+msgstr "Non vérifié"
+
+#: build/admin/alerts.js:2
+#: build/admin/sites.js:2
+msgid "No alert for this site."
+msgstr "Aucune alerte pour ce site."
+
+#. translators: %s: size in bytes.
+#: build/admin/alerts.js:3
+#: build/admin/sites.js:3
+#, js-format
+msgid "%s B"
+msgstr "%s o"
+
+#. translators: %s: size in kilobytes.
+#: build/admin/alerts.js:4
+#: build/admin/sites.js:4
+#, js-format
+msgid "%s KB"
+msgstr "%s Ko"
+
+#. translators: %s: size in megabytes.
+#: build/admin/alerts.js:5
+#: build/admin/sites.js:5
+#, js-format
+msgid "%s MB"
+msgstr "%s Mo"
+
+#. translators: %s: size in gigabytes.
+#: build/admin/alerts.js:6
+#: build/admin/sites.js:6
+#, js-format
+msgid "%s GB"
+msgstr "%s Go"
+
+#. translators: %s: size in terabytes.
+#: build/admin/alerts.js:7
+#: build/admin/sites.js:7
+#, js-format
+msgid "%s TB"
+msgstr "%s To"
+
+#: build/admin/alerts.js:7
+#: build/admin/sites.js:7
+#, js-format
+msgid "at least %s"
+msgstr "au moins %s"
+
+#: build/admin/alerts.js:8
+#: build/admin/sites.js:8
+msgid "WordPress"
+msgstr "WordPress"
+
+#. translators: %s: plugin folder name.
+#: build/admin/alerts.js:10
+#: build/admin/sites.js:10
+#, js-format
+msgid "Plugin: %s"
+msgstr "Extension : %s"
+
+#. translators: %s: must-use plugin name.
+#: build/admin/alerts.js:11
+#: build/admin/sites.js:11
+#, js-format
+msgid "Must-use plugin: %s"
+msgstr "Extension indispensable : %s"
+
+#. translators: %s: theme folder name.
+#: build/admin/alerts.js:13
+#: build/admin/sites.js:13
+#, js-format
+msgid "Theme: %s"
+msgstr "Thème : %s"
+
+#: build/admin/alerts.js:13
+#: build/admin/sites.js:13
+msgid "Unknown"
+msgstr "Inconnue"
+
+#: build/admin/alerts.js:13
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:13
+#: build/admin/sites.js:23
+#: build/blocks/sites-list/index.js:1
+#: includes/Export/PluginsExport.php:18
+#: includes/Export/SitesColumns.php:17
+#: includes/Export/ThemesExport.php:18
+msgid "Name"
+msgstr "Nom"
+
+#: build/admin/alerts.js:13
+#: build/admin/sites.js:13
+msgid "Origin"
+msgstr "Origine"
+
+#: build/admin/alerts.js:13
+#: build/admin/sites.js:13
+msgid "Total"
+msgstr "Total"
+
+#. translators: %s: "Content types" or "Taxonomies".
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
+#, js-format
+msgid "%s: none."
+msgstr "%s : aucun élément."
+
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
+#: build/admin/sites.js:25
+msgid "Content types"
+msgstr "Types de contenu"
+
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
+msgid "Published"
+msgstr "Publié"
+
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
+msgid "Taxonomies"
+msgstr "Taxonomies"
+
+#: build/admin/alerts.js:14
+#: build/admin/sites.js:14
+msgid "Terms"
+msgstr "Termes"
+
+#: build/admin/alerts.js:14
+#: build/admin/plugins.js:4
+#: build/admin/sites.js:14
+#: build/admin/themes.js:5
+msgid "Not installed"
+msgstr "Introuvable"
+
+#: build/admin/alerts.js:14
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:14
+#: build/admin/sites.js:21
+#: build/admin/sites.js:25
+#: build/admin/themes.js:5
+#: includes/Export/SitesColumns.php:21
+msgid "Theme"
+msgstr "Thème"
+
+#. translators: %s: parent theme folder name.
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
+#, js-format
+msgid "child theme of %s"
+msgstr "thème enfant de %s"
+
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
+msgid "Plugins active on this site only"
+msgstr "Extensions activées sur ce site uniquement"
+
+#: build/admin/alerts.js:15
+#: build/admin/sites.js:15
+msgid "None."
+msgstr "Aucune."
+
+#. translators: %d: number of network-activated plugins.
+#: build/admin/alerts.js:16
+#: build/admin/sites.js:16
+#, js-format
+msgid "%d plugin is active on the whole network."
+msgid_plural "%d plugins are active on the whole network."
+msgstr[0] "%d extension est activée sur tout le réseau."
+msgstr[1] "%d extensions sont activées sur tout le réseau."
+
+#: build/admin/alerts.js:16
+#: build/admin/overview.js:1
+#: build/admin/plugins.js:1
+#: build/admin/reports.js:1
+#: build/admin/sites.js:16
+#: build/admin/themes.js:1
+msgid "Previous"
+msgstr "Précédent"
+
+#. translators: 1: current page, 2: number of pages.
+#. translators: 1: current page number. 2: total number of pages.
+#: build/admin/alerts.js:17
+#: build/admin/dataviews.js:56
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+#: build/admin/themes.js:2
+#, js-format
+msgid "Page %1$d of %2$d"
+msgstr "Page %1$d sur %2$d"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/plugins.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+#: build/admin/themes.js:2
+msgid "Next"
+msgstr "Suivant"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Whole network"
+msgstr "Tout le réseau"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Kind of change"
+msgstr "Type de changement"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "All changes"
+msgstr "Tous les changements"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Sites created"
+msgstr "Sites créés"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Sites deleted"
+msgstr "Sites supprimés"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Plugins activated"
+msgstr "Extensions activées"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Plugins deactivated"
+msgstr "Extensions désactivées"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Themes switched"
+msgstr "Thèmes changés"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "New alerts"
+msgstr "Nouvelles alertes"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Resolved alerts"
+msgstr "Alertes résolues"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "No change of this kind recorded yet."
+msgstr "Aucun changement de ce type n’a encore été enregistré."
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "No change recorded yet."
+msgstr "Aucun changement enregistré pour l’instant."
+
+#: build/admin/alerts.js:17
+#: build/admin/dataviews.js:194
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Date"
+msgstr "Date"
+
+#: build/admin/alerts.js:17
+#: build/admin/alerts.js:24
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+#: build/admin/sites.js:25
+msgid "Site"
+msgstr "Site"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Change"
+msgstr "Changement"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Loading the changes…"
+msgstr "Chargement des changements…"
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "Not enough history yet: the chart appears after two daily snapshots."
+msgstr "Pas encore assez d’historique : le graphique apparaît après deux relevés quotidiens."
+
+#: build/admin/alerts.js:17
+#: build/admin/overview.js:2
+#: build/admin/reports.js:2
+#: build/admin/sites.js:17
+msgid "No figures for this period."
+msgstr "Aucun relevé pour cette période."
+
+#. translators: 1: series name, 2: value.
+#. translators: 1: The label of the field e.g. "Date". 2: The value of the field, e.g.: "May 2022".
+#. translators: 1: label, 2: number.
+#: build/admin/alerts.js:18
+#: build/admin/dataviews.js:62
+#: build/admin/dataviews.js:65
+#: build/admin/dataviews.js:68
+#: build/admin/dataviews.js:71
+#: build/admin/dataviews.js:74
+#: build/admin/dataviews.js:77
+#: build/admin/overview.js:3
+#: build/admin/reports.js:3
+#: build/admin/sites.js:18
+#: includes/Reports/Digest.php:238
+#, js-format,php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s : %2$s"
+
+#. translators: 1: chart title, 2: first day, 3: last day, 4: latest values.
+#: build/admin/alerts.js:19
+#: build/admin/overview.js:4
+#: build/admin/reports.js:4
+#: build/admin/sites.js:19
+#, js-format
+msgid "%1$s, from %2$s to %3$s. Latest: %4$s."
+msgstr "%1$s, du %2$s au %3$s. Dernières valeurs : %4$s."
+
+#: build/admin/alerts.js:19
+#: build/admin/overview.js:4
+#: build/admin/reports.js:4
+#: build/admin/sites.js:19
+msgid "Show the data"
+msgstr "Afficher les données"
+
+#: build/admin/alerts.js:19
+#: build/admin/overview.js:4
+#: build/admin/reports.js:4
+#: build/admin/sites.js:19
+msgid "Day"
+msgstr "Jour"
 
 #. translators: period as in the character '.'
 #: build/admin/alerts.js:19
@@ -77,6 +525,328 @@ msgstr "Virgule"
 #: build/admin/sites.js:19
 msgid "Period"
 msgstr "Point"
+
+#. translators: %d: number of days.
+#: build/admin/alerts.js:20
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
+#, js-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "%d dernier jour"
+msgstr[1] "%d derniers jours"
+
+#: build/admin/alerts.js:20
+#: build/admin/overview.js:4
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
+msgid "Loading the trends…"
+msgstr "Chargement des tendances…"
+
+#: build/admin/alerts.js:20
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
+msgid "Content and media"
+msgstr "Contenus et médias"
+
+#: build/admin/alerts.js:20
+#: build/admin/alerts.js:24
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
+#: build/admin/sites.js:24
+msgid "Content"
+msgstr "Contenu"
+
+#: build/admin/alerts.js:20
+#: build/admin/alerts.js:22
+#: build/admin/reports.js:5
+#: build/admin/sites.js:20
+#: build/admin/sites.js:22
+#: build/admin/sites.js:25
+#: includes/Export/SitesColumns.php:25
+msgid "Media"
+msgstr "Médias"
+
+#: build/admin/alerts.js:20
+#: build/admin/alerts.js:21
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:20
+#: build/admin/sites.js:21
+#: build/admin/sites.js:24
+#: build/admin/sites.js:25
+#: includes/Admin/Menu.php:48
+#: includes/Export/SitesColumns.php:22
+msgid "Users"
+msgstr "Comptes"
+
+#: build/admin/alerts.js:20
+#: build/admin/sites.js:20
+msgid "Disk and database"
+msgstr "Disque et base de données"
+
+#: build/admin/alerts.js:20
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:20
+#: build/admin/sites.js:22
+#: build/admin/sites.js:25
+msgid "Disk"
+msgstr "Disque"
+
+#: build/admin/alerts.js:20
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:20
+#: build/admin/sites.js:22
+#: build/admin/sites.js:25
+msgid "Database"
+msgstr "Base de données"
+
+#: build/admin/alerts.js:20
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:20
+#: build/admin/sites.js:24
+#: build/admin/sites.js:25
+#: includes/Admin/Menu.php:49
+#: includes/Export/SitesColumns.php:32
+msgid "Alerts"
+msgstr "Alertes"
+
+#: build/admin/alerts.js:20
+#: build/admin/sites.js:20
+msgid "Changes"
+msgstr "Changements"
+
+#: build/admin/alerts.js:20
+#: build/admin/sites.js:8
+msgid "Public"
+msgstr "Public"
+
+#: build/admin/alerts.js:20
+#: build/admin/sites.js:8
+msgid "Private"
+msgstr "Privé"
+
+#: build/admin/alerts.js:20
+#: build/admin/sites.js:8
+msgid "Archived"
+msgstr "Archivé"
+
+#: build/admin/alerts.js:20
+#: build/admin/sites.js:8
+msgid "Spam"
+msgstr "Indésirable"
+
+#: build/admin/alerts.js:20
+#: build/admin/sites.js:8
+msgid "Deleted"
+msgstr "Marqué pour suppression"
+
+#. translators: 1: date of the failed analysis, 2: error message.
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:21
+#, js-format
+msgid "The last analysis failed on %1$s: %2$s"
+msgstr "La dernière analyse a échoué le %1$s : %2$s"
+
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:21
+msgid "The content types of this site have not yet been read in its own context, so their labels and origins are not verified. Run \"wp multisite-radar scan --probe\" to read them now."
+msgstr "Les types de contenu de ce site n’ont pas encore été relevés dans son propre contexte : leurs libellés et leurs origines ne sont donc pas vérifiés. Lancez « wp multisite-radar scan --probe » pour les relever maintenant."
+
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:21
+msgid "Address"
+msgstr "Adresse"
+
+#: build/admin/alerts.js:21
+#: build/admin/sites.js:21
+msgid "Administration"
+msgstr "Administration"
+
+#: build/admin/alerts.js:21
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:21
+#: build/admin/sites.js:25
+msgid "Site dashboard"
+msgstr "Tableau de bord du site"
+
+#: build/admin/alerts.js:21
+#: build/admin/plugins.js:4
+#: build/admin/sites.js:21
+#: build/admin/sites.js:25
+#: build/admin/themes.js:5
+#: includes/Export/PluginsExport.php:21
+#: includes/Export/SitesColumns.php:20
+#: includes/Export/ThemesExport.php:23
+msgid "Status"
+msgstr "État"
+
+#. translators: 1: number of users, 2: number of administrators.
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
+#, js-format
+msgid "%1$s, including %2$s administrator"
+msgid_plural "%1$s, including %2$s administrators"
+msgstr[0] "%1$s, dont %2$s administrateur"
+msgstr[1] "%1$s, dont %2$s administrateurs"
+
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
+#: build/admin/sites.js:25
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+#: includes/Export/SitesColumns.php:24
+msgid "Published content"
+msgstr "Contenus publiés"
+
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
+msgid "Autoloaded options"
+msgstr "Options chargées automatiquement"
+
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
+msgid "Scheduled tasks"
+msgstr "Tâches planifiées"
+
+#: build/admin/alerts.js:22
+#: build/admin/sites.js:22
+msgid "None overdue"
+msgstr "Aucune en retard"
+
+#. translators: 1: number of overdue scheduled tasks, 2: date the oldest one was due.
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#, js-format
+msgid "%1$s overdue at the last analysis, due since %2$s"
+msgid_plural "%1$s overdue at the last analysis, the oldest due since %2$s"
+msgstr[0] "%1$s en retard lors de la dernière analyse, échue depuis le %2$s"
+msgstr[1] "%1$s en retard lors de la dernière analyse, la plus ancienne échue depuis le %2$s"
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/sites.js:25
+msgid "Last activity"
+msgstr "Dernière activité"
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/sites.js:25
+msgid "Analysed"
+msgstr "Analysé le"
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/sites.js:25
+msgid "Pending"
+msgstr "En attente"
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: includes/Alerts/Rules/NoUsersRule.php:49
+msgid "No user is attached to this site."
+msgstr "Aucun compte n’est rattaché à ce site."
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+msgid "Login"
+msgstr "Identifiant"
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/users.js:4
+msgid "Roles"
+msgstr "Rôles"
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+msgid "Super admin"
+msgstr "Super-admin"
+
+#: build/admin/alerts.js:23
+#: build/admin/sites.js:23
+#: build/admin/users.js:4
+msgid "Loading users…"
+msgstr "Chargement des comptes…"
+
+#. translators: %d: site ID.
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+#: includes/Query/EventsQuery.php:145
+#: includes/Query/SitesQuery.php:169
+#: includes/SitesMenu/Renderer.php:56
+#, js-format,php-format
+msgid "Site #%d"
+msgstr "Site n° %d"
+
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+msgid "Previous site"
+msgstr "Site précédent"
+
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+msgid "Next site"
+msgstr "Site suivant"
+
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+msgid "Loading the site…"
+msgstr "Chargement du site…"
+
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+msgid "Summary"
+msgstr "Récapitulatif"
+
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:24
+msgid "Extensions"
+msgstr "Extensions et thème"
+
+#: build/admin/alerts.js:24
+#: build/admin/settings.js:8
+#: build/admin/sites.js:24
+msgid "History"
+msgstr "Historique"
+
+#: build/admin/alerts.js:24
+msgid "Rule"
+msgstr "Règle"
+
+#: build/admin/alerts.js:24
+#: build/admin/settings.js:1
+msgid "Severity"
+msgstr "Gravité"
+
+#: build/admin/alerts.js:24
+msgid "Details"
+msgstr "Détails"
+
+#: build/admin/alerts.js:24
+msgid "View the site"
+msgstr "Afficher la fiche du site"
+
+#: build/admin/alerts.js:24
+#: build/admin/sites.js:25
+msgid "Search sites"
+msgstr "Rechercher des sites"
+
+#: build/admin/alerts.js:24
+msgid "Loading alerts…"
+msgstr "Chargement des alertes…"
+
+#: build/admin/alerts.js:24
+msgid "No alert matches this view."
+msgstr "Aucune alerte ne correspond à cette vue."
+
+#. translators: comma as in the character ','
+#: build/admin/dataviews.js:3
+msgid "Comma"
+msgstr "Virgule"
 
 #. translators: backtick as in the character '`'
 #: build/admin/dataviews.js:7
@@ -181,17 +951,6 @@ msgstr "Incrémenter"
 #: build/admin/dataviews.js:29
 msgid "Decrement"
 msgstr "Décrémenter"
-
-#: build/admin/alerts.js:1
-#: build/admin/dataviews.js:29
-#: build/admin/dataviews.js:32
-#: build/admin/dataviews.js:200
-#: build/admin/plugins.js:2
-#: build/admin/sites.js:1
-#: build/admin/themes.js:2
-#: build/admin/users.js:1
-msgid "Close"
-msgstr "Fermer"
 
 #: build/admin/dataviews.js:29
 #: build/admin/dataviews.js:32
@@ -385,19 +1144,6 @@ msgstr "Ligne %d"
 msgid "%s: <groupName />"
 msgstr "%s : <groupName />"
 
-#. translators: 1: current page, 2: number of pages.
-#. translators: 1: current page number. 2: total number of pages.
-#: build/admin/alerts.js:17
-#: build/admin/dataviews.js:56
-#: build/admin/overview.js:2
-#: build/admin/plugins.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-#: build/admin/themes.js:2
-#, js-format
-msgid "Page %1$d of %2$d"
-msgstr "Page %1$d sur %2$d"
-
 #. translators: 1: Current page number, 2: Total number of pages.
 #: build/admin/dataviews.js:59
 #, js-format
@@ -416,24 +1162,6 @@ msgstr "Page précédente"
 #: build/admin/dataviews.js:59
 msgid "Next page"
 msgstr "Page suivante"
-
-#. translators: 1: series name, 2: value.
-#. translators: 1: The label of the field e.g. "Date". 2: The value of the field, e.g.: "May 2022".
-#. translators: 1: label, 2: number.
-#: build/admin/alerts.js:18
-#: build/admin/dataviews.js:62
-#: build/admin/dataviews.js:65
-#: build/admin/dataviews.js:68
-#: build/admin/dataviews.js:71
-#: build/admin/dataviews.js:74
-#: build/admin/dataviews.js:77
-#: build/admin/overview.js:3
-#: build/admin/reports.js:3
-#: build/admin/sites.js:18
-#: includes/Reports/Digest.php:238
-#, js-format,php-format
-msgid "%1$s: %2$s"
-msgstr "%1$s : %2$s"
 
 #: build/admin/dataviews.js:65
 msgid "Density"
@@ -873,14 +1601,6 @@ msgstr "Année à ce jour"
 msgid "Custom"
 msgstr "Personnalisée"
 
-#: build/admin/alerts.js:17
-#: build/admin/dataviews.js:194
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Date"
-msgstr "Date"
-
 #: build/admin/dataviews.js:194
 msgid "From"
 msgstr "Du"
@@ -952,238 +1672,6 @@ msgstr "La valeur doit être un tableau."
 #: build/admin/dataviews.js:194
 msgid "Value must be a valid color."
 msgstr "La valeur doit être une couleur valide."
-
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:1
-#: build/admin/plugins.js:1
-#: build/admin/reports.js:1
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
-#: build/admin/themes.js:1
-#: build/admin/users.js:1
-msgid "Retry"
-msgstr "Réessayer"
-
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:4
-#: build/admin/overview.js:5
-#: build/admin/reports.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
-#: includes/Reports/DashboardWidget.php:102
-msgid "Error"
-msgstr "Erreur"
-
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:4
-#: build/admin/overview.js:5
-#: build/admin/reports.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
-#: includes/Reports/DashboardWidget.php:103
-msgid "Warning"
-msgstr "Avertissement"
-
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
-#: includes/Reports/DashboardWidget.php:104
-msgid "Info"
-msgstr "Info"
-
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:5
-#: build/admin/settings.js:1
-#: build/admin/sites.js:1
-msgid "No alert"
-msgstr "Aucune alerte"
-
-#. translators: 1: severity label, 2: number of alerts.
-#: build/admin/alerts.js:2
-#: build/admin/overview.js:6
-#: build/admin/sites.js:2
-#, js-format
-msgid "%1$s · %2$d alert"
-msgid_plural "%1$s · %2$d alerts"
-msgstr[0] "%1$s · %2$d alerte"
-msgstr[1] "%1$s · %2$d alertes"
-
-#: build/admin/alerts.js:17
-#: build/admin/alerts.js:24
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-#: build/admin/sites.js:25
-msgid "Site"
-msgstr "Site"
-
-#: build/admin/alerts.js:24
-msgid "Rule"
-msgstr "Règle"
-
-#: build/admin/alerts.js:24
-#: build/admin/settings.js:1
-msgid "Severity"
-msgstr "Gravité"
-
-#: build/admin/alerts.js:24
-msgid "Details"
-msgstr "Détails"
-
-#: build/admin/alerts.js:24
-msgid "View the site"
-msgstr "Afficher la fiche du site"
-
-#: build/admin/alerts.js:21
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:21
-#: build/admin/sites.js:25
-msgid "Site dashboard"
-msgstr "Tableau de bord du site"
-
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:25
-msgid "Search sites"
-msgstr "Rechercher des sites"
-
-#: build/admin/alerts.js:24
-msgid "No alert matches this view."
-msgstr "Aucune alerte ne correspond à cette vue."
-
-#: build/admin/overview.js:4
-msgid "Analysis progress"
-msgstr "Progression de l’analyse"
-
-#. translators: 1: number of sites analysed, 2: number of sites to analyse.
-#: build/admin/overview.js:5
-#, js-format
-msgid "%1$d of %2$d sites analysed"
-msgstr "Sites analysés : %1$d sur %2$d"
-
-#: build/admin/overview.js:5
-#: build/admin/settings.js:3
-msgid "Analysis"
-msgstr "Analyse"
-
-#: build/admin/overview.js:5
-msgid "Last full analysis"
-msgstr "Dernière analyse complète"
-
-#: build/admin/overview.js:5
-msgid "Never"
-msgstr "Jamais"
-
-#: build/admin/overview.js:5
-msgid "Sites to refresh"
-msgstr "Sites à actualiser"
-
-#: build/admin/overview.js:5
-msgid "Next background run"
-msgstr "Prochaine exécution en arrière-plan"
-
-#: build/admin/overview.js:5
-msgid "Not scheduled"
-msgstr "Non planifiée"
-
-#: build/admin/overview.js:5
-msgid "Analyse all sites"
-msgstr "Analyser tous les sites"
-
-#: build/admin/overview.js:6
-#: build/admin/plugins.js:4
-#: build/admin/reports.js:5
-#: build/admin/themes.js:4
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-#: build/blocks/sites-list/index.js:1
-#: includes/Admin/Menu.php:45
-#: includes/Export/PluginsExport.php:23
-#: includes/Export/ThemesExport.php:26
-#: includes/Reports/DashboardWidget.php:81
-#: includes/Reports/Digest.php:207
-msgid "Sites"
-msgstr "Sites"
-
-#. translators: %d: number of sites not analysed yet.
-#: build/admin/overview.js:7
-#, js-format
-msgid "%d awaiting analysis"
-msgid_plural "%d awaiting analysis"
-msgstr[0] "%d en attente d’analyse"
-msgstr[1] "%d en attente d’analyse"
-
-#: build/admin/overview.js:7
-msgid "All analysed"
-msgstr "Tous analysés"
-
-#: build/admin/overview.js:7
-msgid "Sites with errors"
-msgstr "Sites avec erreurs"
-
-#: build/admin/overview.js:7
-msgid "Sites with warnings"
-msgstr "Sites avec avertissements"
-
-#: build/admin/overview.js:7
-msgid "Sites with information"
-msgstr "Sites avec infos"
-
-#: build/admin/overview.js:8
-msgid "To review"
-msgstr "À traiter"
-
-#: build/admin/overview.js:8
-#: includes/Reports/DashboardWidget.php:99
-msgid "No alert on the network."
-msgstr "Aucune alerte sur le réseau."
-
-#. translators: %d: number of sites.
-#: build/admin/overview.js:9
-#, js-format
-msgid "%d site"
-msgid_plural "%d sites"
-msgstr[0] "%d site"
-msgstr[1] "%d sites"
-
-#. translators: %d: number of sites in the network.
-#: build/admin/overview.js:10
-#, js-format
-msgid "Multisite Radar has not analysed your %d site yet. The analysis runs in the background; you can also start it now."
-msgid_plural "Multisite Radar has not analysed your %d sites yet. The analysis runs in the background; you can also start it now."
-msgstr[0] "Multisite Radar n’a pas encore analysé votre site. L’analyse s’exécute en arrière-plan ; vous pouvez aussi la lancer maintenant."
-msgstr[1] "Multisite Radar n’a pas encore analysé vos %d sites. L’analyse s’exécute en arrière-plan ; vous pouvez aussi la lancer maintenant."
-
-#: build/admin/overview.js:10
-msgid "Start the analysis"
-msgstr "Lancer l’analyse"
-
-#: build/admin/overview.js:10
-#: build/admin/sites.js:24
-msgid "Analysis started."
-msgstr "Analyse lancée."
-
-#. translators: 1: number of sites analysed, 2: number of sites to analyse.
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
-#, js-format
-msgid "%1$d of %2$d sites analysed."
-msgstr "Sites analysés : %1$d sur %2$d."
-
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
-msgid "The analysis continues in the background."
-msgstr "L’analyse se poursuit en arrière-plan."
-
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
-msgid "Analysis complete."
-msgstr "Analyse terminée."
-
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
-msgid "The analysis could not be run."
-msgstr "L’analyse n’a pas pu être effectuée."
 
 #: build/admin/dataviews.js:194
 msgid "Apply"
@@ -1263,822 +1751,106 @@ msgstr[1] "%d champs requièrent votre attention"
 msgid "More details"
 msgstr "Plus de détails"
 
-#: build/admin/settings.js:2
-msgid "Content types that count as activity"
-msgstr "Types de contenu pris en compte pour l’activité"
+#: build/admin/overview.js:4
+#: includes/Abilities/RecentChangesAbility.php:26
+msgid "Recent changes"
+msgstr "Changements récents"
 
-#: build/admin/settings.js:2
-msgid "Publishing or updating one of these types counts as activity (last activity, inactivity alert). Other keys can be typed in."
-msgstr "La publication ou la mise à jour d’un contenu de ces types compte comme une activité (dernière activité, alerte d’inactivité). Vous pouvez saisir d’autres clés."
+#: build/admin/overview.js:4
+msgid "See all changes"
+msgstr "Voir tous les changements"
 
-#: build/admin/settings.js:2
-msgid "Use content type keys: lowercase letters, digits, \"-\" and \"_\", 20 characters at most."
-msgstr "Utilisez des clés de type de contenu : lettres minuscules, chiffres, « - » et « _ », 20 caractères au maximum."
+#: build/admin/overview.js:4
+msgid "Alerts, last 30 days"
+msgstr "Alertes, 30 derniers jours"
 
-#: build/admin/settings.js:2
-msgid "Only list the content types of these plugins"
-msgstr "N’afficher que les types de contenu de ces extensions"
-
-#: build/admin/settings.js:2
-msgid "Leave empty to list the content types of every plugin."
-msgstr "Laissez vide pour afficher les types de contenu de toutes les extensions."
-
-#: build/admin/settings.js:2
-msgid "Full analysis every (days)"
-msgstr "Intervalle entre deux analyses complètes (jours)"
-
-#: build/admin/settings.js:2
-msgid "Every site is analysed again at this interval, to catch changes made directly in the database."
-msgstr "Chaque site est analysé de nouveau à cet intervalle, pour rattraper les modifications faites directement dans la base de données."
-
-#: build/admin/settings.js:2
-msgid "Enable the network sites menu (block, shortcode and menu items)"
-msgstr "Activer le menu des sites du réseau (bloc, code court et éléments de menu)"
-
-#: build/admin/reports.js:4
-#: build/admin/settings.js:3
-msgid "Settings saved."
-msgstr "Réglages enregistrés."
-
-#: build/admin/reports.js:4
-#: build/admin/settings.js:3
-msgid "The settings could not be saved."
-msgstr "Les réglages n’ont pas pu être enregistrés."
-
-#: build/admin/settings.js:3
-msgid "Network sites menu"
-msgstr "Menu des sites du réseau"
-
-#: build/admin/settings.js:3
-msgid "Save settings"
-msgstr "Enregistrer les réglages"
-
-#: build/admin/alerts.js:2
-#: build/admin/sites.js:2
-msgid "Not verified"
-msgstr "Non vérifié"
-
-#: build/admin/alerts.js:2
-#: build/admin/sites.js:2
-msgid "No alert for this site."
-msgstr "Aucune alerte pour ce site."
-
-#. translators: %s: size in bytes.
-#: build/admin/alerts.js:3
-#: build/admin/sites.js:3
-#, js-format
-msgid "%s B"
-msgstr "%s o"
-
-#. translators: %s: size in kilobytes.
-#: build/admin/alerts.js:4
-#: build/admin/sites.js:4
-#, js-format
-msgid "%s KB"
-msgstr "%s Ko"
-
-#. translators: %s: size in megabytes.
-#: build/admin/alerts.js:5
-#: build/admin/sites.js:5
-#, js-format
-msgid "%s MB"
-msgstr "%s Mo"
-
-#. translators: %s: size in gigabytes.
-#: build/admin/alerts.js:6
-#: build/admin/sites.js:6
-#, js-format
-msgid "%s GB"
-msgstr "%s Go"
-
-#. translators: %s: size in terabytes.
-#: build/admin/alerts.js:7
-#: build/admin/sites.js:7
-#, js-format
-msgid "%s TB"
-msgstr "%s To"
-
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
-msgid "Public"
-msgstr "Public"
-
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
-msgid "Private"
-msgstr "Privé"
-
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
-msgid "Archived"
-msgstr "Archivé"
-
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
-msgid "Spam"
-msgstr "Indésirable"
-
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:8
-msgid "Deleted"
-msgstr "Marqué pour suppression"
-
-#: build/admin/alerts.js:8
-#: build/admin/sites.js:8
-msgid "WordPress"
-msgstr "WordPress"
-
-#. translators: %s: plugin folder name.
-#: build/admin/alerts.js:10
-#: build/admin/sites.js:10
-#, js-format
-msgid "Plugin: %s"
-msgstr "Extension : %s"
-
-#. translators: %s: must-use plugin name.
-#: build/admin/alerts.js:11
-#: build/admin/sites.js:11
-#, js-format
-msgid "Must-use plugin: %s"
-msgstr "Extension indispensable : %s"
-
-#. translators: %s: theme folder name.
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
-#, js-format
-msgid "Theme: %s"
-msgstr "Thème : %s"
-
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
-msgid "Unknown"
-msgstr "Inconnue"
-
-#: build/admin/alerts.js:13
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:13
-#: build/admin/sites.js:23
-#: build/blocks/sites-list/index.js:1
-#: includes/Export/PluginsExport.php:18
-#: includes/Export/SitesColumns.php:17
-#: includes/Export/ThemesExport.php:18
-msgid "Name"
-msgstr "Nom"
-
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
-msgid "Origin"
-msgstr "Origine"
-
-#: build/admin/alerts.js:13
-#: build/admin/sites.js:13
-msgid "Total"
-msgstr "Total"
-
-#. translators: %s: "Content types" or "Taxonomies".
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
-#, js-format
-msgid "%s: none."
-msgstr "%s : aucun élément."
-
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
-#: build/admin/sites.js:25
-msgid "Content types"
-msgstr "Types de contenu"
-
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
-msgid "Published"
-msgstr "Publié"
-
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
-msgid "Taxonomies"
-msgstr "Taxonomies"
-
-#: build/admin/alerts.js:14
-#: build/admin/sites.js:14
-msgid "Terms"
-msgstr "Termes"
-
-#: build/admin/alerts.js:14
-#: build/admin/plugins.js:4
-#: build/admin/sites.js:14
-#: build/admin/themes.js:5
-msgid "Not installed"
-msgstr "Introuvable"
-
-#: build/admin/alerts.js:14
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:14
-#: build/admin/sites.js:21
-#: build/admin/sites.js:25
-#: build/admin/themes.js:5
-#: includes/Export/SitesColumns.php:21
-msgid "Theme"
-msgstr "Thème"
-
-#. translators: %s: parent theme folder name.
-#: build/admin/alerts.js:15
-#: build/admin/sites.js:15
-#, js-format
-msgid "child theme of %s"
-msgstr "thème enfant de %s"
-
-#: build/admin/alerts.js:15
-#: build/admin/sites.js:15
-msgid "Plugins active on this site only"
-msgstr "Extensions activées sur ce site uniquement"
-
-#: build/admin/alerts.js:15
-#: build/admin/sites.js:15
-msgid "None."
-msgstr "Aucune."
-
-#. translators: %d: number of network-activated plugins.
-#: build/admin/alerts.js:16
-#: build/admin/sites.js:16
-#, js-format
-msgid "%d plugin is active on the whole network."
-msgid_plural "%d plugins are active on the whole network."
-msgstr[0] "%d extension est activée sur tout le réseau."
-msgstr[1] "%d extensions sont activées sur tout le réseau."
-
-#. translators: 1: date of the failed analysis, 2: error message.
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
-#, js-format
-msgid "The last analysis failed on %1$s: %2$s"
-msgstr "La dernière analyse a échoué le %1$s : %2$s"
-
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
-msgid "The content types of this site have not yet been read in its own context, so their labels and origins are not verified. Run \"wp multisite-radar scan --probe\" to read them now."
-msgstr "Les types de contenu de ce site n’ont pas encore été relevés dans son propre contexte : leurs libellés et leurs origines ne sont donc pas vérifiés. Lancez « wp multisite-radar scan --probe » pour les relever maintenant."
-
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
-msgid "Address"
-msgstr "Adresse"
-
-#: build/admin/alerts.js:21
-#: build/admin/sites.js:21
-msgid "Administration"
-msgstr "Administration"
-
-#: build/admin/alerts.js:21
-#: build/admin/plugins.js:4
-#: build/admin/sites.js:21
-#: build/admin/sites.js:25
-#: build/admin/themes.js:5
-#: includes/Export/PluginsExport.php:21
-#: includes/Export/SitesColumns.php:20
-#: includes/Export/ThemesExport.php:23
-msgid "Status"
-msgstr "État"
-
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:21
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:20
-#: build/admin/sites.js:21
-#: build/admin/sites.js:24
-#: build/admin/sites.js:25
-#: includes/Admin/Menu.php:48
-#: includes/Export/SitesColumns.php:22
-msgid "Users"
-msgstr "Comptes"
-
-#. translators: 1: number of users, 2: number of administrators.
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
-#, js-format
-msgid "%1$s, including %2$s administrator"
-msgid_plural "%1$s, including %2$s administrators"
-msgstr[0] "%1$s, dont %2$s administrateur"
-msgstr[1] "%1$s, dont %2$s administrateurs"
-
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-#: includes/Export/SitesColumns.php:24
-msgid "Published content"
-msgstr "Contenus publiés"
-
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:22
+#: build/admin/overview.js:4
 #: build/admin/reports.js:5
-#: build/admin/sites.js:20
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
-#: includes/Export/SitesColumns.php:25
-msgid "Media"
-msgstr "Médias"
+msgid "Sites by highest alert"
+msgstr "Sites par alerte la plus grave"
 
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/sites.js:25
-msgid "Last activity"
-msgstr "Dernière activité"
-
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/sites.js:25
-msgid "Analysed"
-msgstr "Analysé le"
-
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/sites.js:25
-msgid "Pending"
-msgstr "En attente"
-
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: includes/Alerts/Rules/NoUsersRule.php:49
-msgid "No user is attached to this site."
-msgstr "Aucun compte n’est rattaché à ce site."
-
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-msgid "Login"
-msgstr "Identifiant"
-
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:4
-msgid "Roles"
-msgstr "Rôles"
-
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-msgid "Super admin"
-msgstr "Super-admin"
-
-#: build/admin/alerts.js:16
-#: build/admin/overview.js:1
-#: build/admin/plugins.js:1
-#: build/admin/reports.js:1
-#: build/admin/sites.js:16
-#: build/admin/themes.js:1
-msgid "Previous"
-msgstr "Précédent"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/plugins.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-#: build/admin/themes.js:2
-msgid "Next"
-msgstr "Suivant"
-
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#: build/admin/users.js:4
-msgid "Loading users…"
-msgstr "Chargement des comptes…"
-
-#. translators: %d: site ID.
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
-#: includes/Query/EventsQuery.php:145
-#: includes/Query/SitesQuery.php:169
-#: includes/SitesMenu/Renderer.php:56
-#, js-format,php-format
-msgid "Site #%d"
-msgstr "Site n° %d"
-
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
-msgid "Previous site"
-msgstr "Site précédent"
-
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
-msgid "Next site"
-msgstr "Site suivant"
-
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
-msgid "Loading the site…"
-msgstr "Chargement du site…"
-
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
-msgid "Summary"
-msgstr "Récapitulatif"
-
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:24
+#: build/admin/overview.js:4
 #: build/admin/reports.js:5
-#: build/admin/sites.js:20
-#: build/admin/sites.js:24
-msgid "Content"
-msgstr "Contenu"
+msgid "Information"
+msgstr "Information"
 
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:24
-msgid "Extensions"
-msgstr "Extensions et thème"
-
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:24
-#: build/admin/sites.js:20
-#: build/admin/sites.js:24
-#: build/admin/sites.js:25
-#: includes/Admin/Menu.php:49
-#: includes/Export/SitesColumns.php:32
-msgid "Alerts"
-msgstr "Alertes"
-
-#: build/admin/plugins.js:1
-#: build/admin/sites.js:1
-#: build/admin/themes.js:1
-msgid "Export"
-msgstr "Exporter"
-
-#: build/admin/plugins.js:1
-#: build/admin/sites.js:1
-#: build/admin/sites.js:25
-#: build/admin/themes.js:1
-msgid "Export as CSV"
-msgstr "Exporter comme CSV"
-
-#: build/admin/plugins.js:1
-#: build/admin/sites.js:1
-#: build/admin/themes.js:1
-msgid "Export as JSON"
-msgstr "Exporter comme JSON"
-
-#: build/admin/sites.js:25
-msgid "Verified"
-msgstr "Vérifié"
-
-#: build/admin/sites.js:25
-msgid "Outdated"
-msgstr "Obsolète"
-
-#: build/admin/sites.js:25
-msgid "Never read"
-msgstr "Jamais relevé"
-
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:20
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
-msgid "Disk"
-msgstr "Disque"
-
-#: build/admin/alerts.js:20
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:20
-#: build/admin/sites.js:22
-#: build/admin/sites.js:25
-msgid "Database"
-msgstr "Base de données"
-
-#: build/admin/sites.js:25
-msgid "Alert rule"
-msgstr "Règle d’alerte"
-
-#: build/admin/sites.js:25
-msgid "View details"
-msgstr "Afficher les détails"
-
-#: build/admin/sites.js:25
-msgid "Visit site"
-msgstr "Aller sur le site"
-
-#: build/admin/sites.js:25
-msgid "Analyse again"
-msgstr "Réanalyser"
-
-#: build/admin/sites.js:25
-msgid "No site matches this view."
-msgstr "Aucun site ne correspond à cette vue."
+#: build/admin/overview.js:4
+msgid "Analysis progress"
+msgstr "Progression de l’analyse"
 
 #. translators: 1: number of sites analysed, 2: number of sites to analyse.
-#: build/admin/sites.js:26
+#: build/admin/overview.js:5
 #, js-format
-msgid "Analysing: %1$d of %2$d sites…"
-msgstr "Analyse en cours : %1$d sur %2$d sites…"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Only these sites"
-msgstr "Uniquement ces sites"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Hide these sites"
-msgstr "Masquer ces sites"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Display"
-msgstr "Affichage"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Order by"
-msgstr "Trier par"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Site ID"
-msgstr "Identifiant du site"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Creation date"
-msgstr "Date de création"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Ascending"
-msgstr "Croissant"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Descending"
-msgstr "Décroissant"
-
-#: build/blocks/sites-list/index.js:1
-msgid "Inline"
-msgstr "Sur une ligne"
-
-#: includes/Admin/Assets.php:146
-msgid "Multisite Radar: the interface files are missing. Run \"npm install && npm run build\" in the plugin folder, or install a release package."
-msgstr "Multisite Radar : les fichiers de l’interface sont absents. Lancez « npm install && npm run build » dans le dossier de l’extension, ou installez l’archive d’une version publiée."
-
-#. translators: %s: ADJUVANS, linked to its website.
-#: includes/Admin/Footer.php:43
-#, php-format
-msgid "Multisite Radar by %s"
-msgstr "Multisite Radar par %s"
-
-#. translators: %s: name of the license, linked to its text.
-#: includes/Admin/Footer.php:49
-#, php-format
-msgid "License: %s"
-msgstr "Licence : %s"
-
-#: includes/Admin/Footer.php:50
-msgid "GPL-3.0 or later"
-msgstr "GPL-3.0 ou ultérieure"
-
-#: includes/Admin/Footer.php:54
-msgid "Third-party licenses"
-msgstr "Licences tierces"
-
-#: includes/Admin/Menu.php:44
-msgid "Overview"
-msgstr "Vue d’ensemble"
-
-#: includes/Admin/Menu.php:51
-msgid "Settings"
-msgstr "Réglages"
-
-#: includes/Admin/Menu.php:88
-msgid "Multisite Radar needs JavaScript to display this page."
-msgstr "Multisite Radar a besoin de JavaScript pour afficher cette page."
-
-#. translators: %s: alert rule identifier.
-#: includes/Alerts/RuleRegistry.php:81
-#, php-format
-msgid "The alert rule \"%s\" was ignored: identifiers may only contain lowercase letters, digits and underscores (40 characters at most)."
-msgstr "La règle d’alerte « %s » a été ignorée : les identifiants ne peuvent contenir que des lettres minuscules, des chiffres et des tirets bas (40 caractères au maximum)."
-
-#: includes/Alerts/Rules/HighMediaRule.php:18
-msgid "Many media files"
-msgstr "Beaucoup de médias"
-
-#: includes/Alerts/Rules/HighMediaRule.php:22
-msgid "The media library has reached the threshold number of files."
-msgstr "Le nombre de fichiers de la médiathèque atteint le seuil."
-
-#: includes/Alerts/Rules/HighMediaRule.php:39
-msgid "Number of media files that raises the alert."
-msgstr "Nombre de fichiers médias à partir duquel l’alerte est déclenchée."
-
-#. translators: 1: number of media files, 2: alert threshold.
-#: includes/Alerts/Rules/HighMediaRule.php:68
-#, php-format
-msgid "%1$s media file (threshold: %2$s)"
-msgid_plural "%1$s media files (threshold: %2$s)"
-msgstr[0] "%1$s fichier média (seuil : %2$s)"
-msgstr[1] "%1$s fichiers médias (seuil : %2$s)"
-
-#: includes/Alerts/Rules/InactiveRule.php:18
-msgid "Inactive site"
-msgstr "Site inactif"
-
-#: includes/Alerts/Rules/InactiveRule.php:22
-msgid "No content of the tracked types has been published or updated for a while."
-msgstr "Aucun contenu des types suivis n’a été publié ni mis à jour depuis un certain temps."
-
-#: includes/Alerts/Rules/InactiveRule.php:39
-msgid "Months without activity before the alert is raised."
-msgstr "Nombre de mois sans activité avant le déclenchement de l’alerte."
-
-#. translators: %d: number of months without activity.
-#: includes/Alerts/Rules/InactiveRule.php:67
-#, php-format
-msgid "Inactive for %d month"
-msgid_plural "Inactive for %d months"
-msgstr[0] "Inactif depuis %d mois"
-msgstr[1] "Inactif depuis %d mois"
-
-#: includes/Alerts/Rules/NoUsersRule.php:18
-msgid "Site without users"
-msgstr "Site sans compte"
-
-#: includes/Alerts/Rules/NoUsersRule.php:22
-msgid "No user account is attached to the site."
-msgstr "Aucun compte n’est rattaché au site."
-
-#: includes/Export/ExportHandler.php:38
-msgid "Sorry, you are not allowed to export this data."
-msgstr "Désolé, vous n’avez pas l’autorisation d’exporter ces données."
-
-#: includes/Export/ExportHandler.php:50
-msgid "The export could not be read from the database."
-msgstr "Les données de l’export n’ont pas pu être lues dans la base de données."
-
-#: includes/Export/ExportHandler.php:61
-msgid "The export could not be started."
-msgstr "L’export n’a pas pu démarrer."
-
-#: includes/Export/ExportHandler.php:93
-msgid "This data cannot be exported."
-msgstr "Ces données ne peuvent pas être exportées."
-
-#: includes/Export/ExportHandler.php:97
-msgid "Unknown export format."
-msgstr "Format d’export inconnu."
-
-#: includes/Export/SitesColumns.php:16
-msgid "ID"
-msgstr "ID"
-
-#: includes/Export/SitesColumns.php:18
-msgid "URL"
-msgstr "URL"
-
-#: includes/Export/SitesColumns.php:19
-msgid "Admin URL"
-msgstr "URL d’administration"
-
-#: includes/Export/SitesColumns.php:23
-msgid "Administrators"
-msgstr "Administrateurs"
-
-#: includes/Export/SitesColumns.php:26
-msgid "Disk usage (bytes)"
-msgstr "Espace disque utilisé (octets)"
-
-#: includes/Export/SitesColumns.php:28
-msgid "Database size (bytes)"
-msgstr "Taille de la base de données (octets)"
-
-#: includes/Export/SitesColumns.php:29
-msgid "Autoloaded options (bytes)"
-msgstr "Options chargées automatiquement (octets)"
-
-#: includes/Export/SitesColumns.php:30
-msgid "Last activity (UTC)"
-msgstr "Dernière activité (UTC)"
-
-#: includes/Export/SitesColumns.php:31
-msgid "Alert level"
-msgstr "Niveau d’alerte"
-
-#: build/admin/settings.js:3
-#: includes/Export/SitesColumns.php:33
-msgid "Alert rules"
-msgstr "Règles d’alerte"
-
-#: includes/Export/SitesColumns.php:34
-msgid "Content types status"
-msgstr "État des types de contenu"
-
-#: includes/Export/SitesColumns.php:35
-msgid "Analysed (UTC)"
-msgstr "Analysé le (UTC)"
-
-#: includes/Install/LegacyMigration.php:239
-msgid "Network Plugin Utilities 1.x is still loaded. Remove it: Multisite Radar replaces it and has taken over its settings."
-msgstr "Network Plugin Utilities 1.x est toujours chargée. Supprimez-la : Multisite Radar la remplace et a repris ses réglages."
-
-#: includes/Plugin.php:251
-msgid "Multisite Radar requires a WordPress Multisite network. It does nothing on a single site."
-msgstr "Multisite Radar nécessite un réseau WordPress Multisite et n’a aucun effet sur un site unique."
-
-#: includes/Abilities/Ability.php:50
-#: includes/Reports/DashboardWidget.php:74
-#: includes/Rest/Controller.php:44
-msgid "Multisite Radar could not read its data. Try again in a moment."
-msgstr "Multisite Radar n’a pas pu lire ses données. Réessayez dans un instant."
-
-#: includes/Rest/PreferencesController.php:68
-#: includes/Rest/SettingsController.php:68
-msgid "Expected a JSON object."
-msgstr "Un objet JSON est attendu."
-
-#: includes/Rest/ScanController.php:166
-msgid "None of the requested sites belongs to this network."
-msgstr "Aucun des sites demandés n’appartient à ce réseau."
-
-#. translators: %s: alert rule identifier.
-#: includes/Settings/SettingsUpdater.php:35
-#, php-format
-msgid "Unknown alert rule: %s"
-msgstr "Règle d’alerte inconnue : %s"
-
-#: includes/Rest/SitesController.php:169
-msgid "Sites analysed, with an activity date, and no activity since this date."
-msgstr "Sites analysés, ayant une date d’activité, et sans activité depuis cette date."
-
-#: includes/Abilities/GetSiteAbility.php:57
-#: includes/Rest/ReportsController.php:80
-#: includes/Rest/SitesController.php:238
-#: includes/Rest/SitesController.php:265
-msgid "Site not found."
-msgstr "Site introuvable."
-
-#: includes/Scan/Queue.php:72
-msgid "Every five minutes (Multisite Radar)"
-msgstr "Toutes les cinq minutes (Multisite Radar)"
-
-#: includes/Settings/Settings.php:176
-msgid "Invalid settings."
-msgstr "Réglages non valides."
-
-#: includes/SitesMenu/NavMenu.php:40
-msgid "Network sites"
-msgstr "Sites du réseau"
-
-#: includes/SitesMenu/NavMenu.php:51
-msgid "No public site in this network."
-msgstr "Aucun site public dans ce réseau."
-
-#: includes/SitesMenu/NavMenu.php:78
-msgid "Add to Menu"
-msgstr "Ajouter au menu"
-
-#: includes/SitesMenu/NavMenu.php:91
-msgid "Network site"
-msgstr "Site du réseau"
-
-#: includes/SitesMenu/NavMenu.php:114
-msgid "This network site is no longer public: the item is hidden from visitors."
-msgstr "Ce site du réseau n’est plus public : l’élément est masqué aux visiteurs."
-
-#: includes/SitesMenu/NavMenu.php:115
-msgid "Links to a network site: the address follows the site and cannot be edited; the label can."
-msgstr "Lien vers un site du réseau : l’adresse suit le site et n’est pas modifiable ; le libellé, lui, l’est."
-
-#: build/blocks/sites-list/block.json
-msgctxt "block title"
-msgid "Network sites"
-msgstr "Sites du réseau"
-
-#: build/blocks/sites-list/block.json
-msgctxt "block description"
-msgid "The public sites of the network, as a list of links."
-msgstr "Les sites publics du réseau, sous forme de liste de liens."
-
-#: build/blocks/sites-list/block.json
-msgctxt "block keyword"
-msgid "multisite"
-msgstr "multisite"
-
-#: build/blocks/sites-list/block.json
-msgctxt "block keyword"
-msgid "network"
-msgstr "réseau"
-
-#: build/blocks/sites-list/block.json
-msgctxt "block keyword"
-msgid "sites"
-msgstr "sites"
-
-#: build/admin/alerts.js:1
-#: build/admin/overview.js:1
-#: build/admin/plugins.js:2
-#: build/admin/reports.js:2
-#: build/admin/settings.js:2
-#: build/admin/sites.js:1
-#: build/admin/themes.js:2
+msgid "%1$d of %2$d sites analysed"
+msgstr "Sites analysés : %1$d sur %2$d"
+
+#: build/admin/overview.js:5
+#: build/admin/settings.js:8
+msgid "Analysis"
+msgstr "Analyse"
+
+#: build/admin/overview.js:5
+msgid "Last full analysis"
+msgstr "Dernière analyse complète"
+
+#: build/admin/overview.js:5
+msgid "Never"
+msgstr "Jamais"
+
+#: build/admin/overview.js:5
+msgid "Sites to refresh"
+msgstr "Sites à actualiser"
+
+#: build/admin/overview.js:5
+msgid "Next background run"
+msgstr "Prochaine exécution en arrière-plan"
+
+#: build/admin/overview.js:5
+msgid "Not scheduled"
+msgstr "Non planifiée"
+
+#: build/admin/overview.js:5
+msgid "Analyse all sites"
+msgstr "Analyser tous les sites"
+
+#: build/admin/overview.js:6
+#: build/admin/plugins.js:4
+#: build/admin/reports.js:5
+#: build/admin/themes.js:4
 #: build/admin/users.js:1
-msgid "Loading…"
-msgstr "Chargement…"
+#: build/admin/users.js:4
+#: build/blocks/sites-list/index.js:1
+#: includes/Admin/Menu.php:45
+#: includes/Export/PluginsExport.php:23
+#: includes/Export/ThemesExport.php:26
+#: includes/Reports/DashboardWidget.php:81
+#: includes/Reports/Digest.php:207
+msgid "Sites"
+msgstr "Sites"
 
-#: build/admin/alerts.js:24
-msgid "Loading alerts…"
-msgstr "Chargement des alertes…"
+#. translators: %d: number of sites not analysed yet.
+#: build/admin/overview.js:7
+#, js-format
+msgid "%d awaiting analysis"
+msgid_plural "%d awaiting analysis"
+msgstr[0] "%d en attente d’analyse"
+msgstr[1] "%d en attente d’analyse"
+
+#: build/admin/overview.js:7
+msgid "All analysed"
+msgstr "Tous analysés"
+
+#: build/admin/overview.js:7
+msgid "Sites with errors"
+msgstr "Sites avec erreurs"
+
+#: build/admin/overview.js:7
+msgid "Sites with warnings"
+msgstr "Sites avec avertissements"
+
+#: build/admin/overview.js:7
+msgid "Sites with information"
+msgstr "Sites avec infos"
 
 #: build/admin/overview.js:7
 #: includes/Reports/DashboardWidget.php:84
@@ -2099,9 +1871,89 @@ msgstr "Mises à jour disponibles"
 msgid "Plugins: %1$d · Themes: %2$d"
 msgstr "Extensions : %1$d · Thèmes : %2$d"
 
+#: build/admin/overview.js:8
+msgid "To review"
+msgstr "À traiter"
+
+#: build/admin/overview.js:8
+#: includes/Reports/DashboardWidget.php:99
+msgid "No alert on the network."
+msgstr "Aucune alerte sur le réseau."
+
+#. translators: %d: number of sites.
+#: build/admin/overview.js:9
+#, js-format
+msgid "%d site"
+msgid_plural "%d sites"
+msgstr[0] "%d site"
+msgstr[1] "%d sites"
+
+#. translators: %d: number of sites in the network.
+#: build/admin/overview.js:10
+#, js-format
+msgid "Multisite Radar has not analysed your %d site yet. The analysis runs in the background; you can also start it now."
+msgid_plural "Multisite Radar has not analysed your %d sites yet. The analysis runs in the background; you can also start it now."
+msgstr[0] "Multisite Radar n’a pas encore analysé votre site. L’analyse s’exécute en arrière-plan ; vous pouvez aussi la lancer maintenant."
+msgstr[1] "Multisite Radar n’a pas encore analysé vos %d sites. L’analyse s’exécute en arrière-plan ; vous pouvez aussi la lancer maintenant."
+
+#: build/admin/overview.js:10
+msgid "Start the analysis"
+msgstr "Lancer l’analyse"
+
+#: build/admin/overview.js:10
+#: build/admin/sites.js:24
+msgid "Analysis started."
+msgstr "Analyse lancée."
+
+#. translators: 1: number of sites analysed, 2: number of sites to analyse.
+#: build/admin/overview.js:11
+#: build/admin/sites.js:25
+#, js-format
+msgid "%1$d of %2$d sites analysed."
+msgstr "Sites analysés : %1$d sur %2$d."
+
+#: build/admin/overview.js:11
+#: build/admin/sites.js:25
+msgid "The analysis continues in the background."
+msgstr "L’analyse se poursuit en arrière-plan."
+
+#: build/admin/overview.js:11
+#: build/admin/sites.js:25
+msgid "Analysis complete."
+msgstr "Analyse terminée."
+
+#: build/admin/overview.js:11
+#: build/admin/sites.js:25
+msgid "The analysis could not be run."
+msgstr "L’analyse n’a pas pu être effectuée."
+
+#: build/admin/overview.js:11
+#: build/admin/sites.js:25
+msgid "An analysis is already running. Select the sites again once it is complete."
+msgstr "Une analyse est déjà en cours. Sélectionnez de nouveau les sites une fois qu’elle est terminée."
+
 #: build/admin/overview.js:11
 msgid "Loading the overview…"
 msgstr "Chargement de la vue d’ensemble…"
+
+#: build/admin/plugins.js:1
+#: build/admin/sites.js:1
+#: build/admin/themes.js:1
+msgid "Export"
+msgstr "Exporter"
+
+#: build/admin/plugins.js:1
+#: build/admin/sites.js:1
+#: build/admin/sites.js:25
+#: build/admin/themes.js:1
+msgid "Export as CSV"
+msgstr "Exporter comme CSV"
+
+#: build/admin/plugins.js:1
+#: build/admin/sites.js:1
+#: build/admin/themes.js:1
+msgid "Export as JSON"
+msgstr "Exporter comme JSON"
 
 #: build/admin/plugins.js:2
 #: build/admin/sites.js:25
@@ -2136,6 +1988,11 @@ msgid "%d site has not been analysed yet: what it uses is not counted below."
 msgid_plural "%d sites have not been analysed yet: what they use is not counted below."
 msgstr[0] "%d site n’a pas encore été analysé : ce qu’il utilise n’est pas compté ci-dessous."
 msgstr[1] "%d sites n’ont pas encore été analysés : ce qu’ils utilisent n’est pas compté ci-dessous."
+
+#: build/admin/plugins.js:4
+#: build/admin/themes.js:4
+msgid "This installation has several networks. Plugin and theme files are shared by all of them: what is unused on this network may be used on another one."
+msgstr "Cette installation compte plusieurs réseaux. Les fichiers des extensions et des thèmes leur sont communs : ce qui est inutilisé sur ce réseau peut servir sur un autre."
 
 #: build/admin/plugins.js:4
 msgid "Network activated: every site of the network loads this plugin."
@@ -2196,628 +2053,6 @@ msgstr "Aucune extension ne correspond à cette vue."
 #: build/admin/plugins.js:5
 msgid "Loading plugins…"
 msgstr "Chargement des extensions…"
-
-#. translators: %s: folder of the active child theme.
-#: build/admin/themes.js:5
-#, js-format
-msgid "Parent of the active theme %s"
-msgstr "Parent du thème actif %s"
-
-#: build/admin/themes.js:5
-#: includes/Export/ThemesExport.php:21
-msgid "Parent theme"
-msgstr "Thème parent"
-
-#: build/admin/themes.js:5
-#: includes/Export/ThemesExport.php:22
-msgid "Network enabled"
-msgstr "Activé sur le réseau"
-
-#: build/admin/themes.js:5
-#: build/admin/users.js:1
-msgid "Yes"
-msgstr "Oui"
-
-#: build/admin/themes.js:5
-#: build/admin/users.js:1
-msgid "No"
-msgstr "Non"
-
-#: build/admin/themes.js:5
-msgctxt "theme status"
-msgid "Used"
-msgstr "Utilisé"
-
-#: build/admin/themes.js:5
-msgctxt "theme status"
-msgid "Unused"
-msgstr "Inutilisé"
-
-#. translators: 1: number of sites, 2: number of those sites where the theme is the parent of the active theme.
-#: build/admin/themes.js:6
-#, js-format
-msgid "%1$s (%2$s as parent)"
-msgstr "%1$s (dont %2$s comme parent)"
-
-#: build/admin/themes.js:7
-msgid "Search themes"
-msgstr "Rechercher des thèmes"
-
-#: build/admin/themes.js:7
-msgid "No theme matches this view."
-msgstr "Aucun thème ne correspond à cette vue."
-
-#: build/admin/themes.js:7
-msgid "Loading themes…"
-msgstr "Chargement des thèmes…"
-
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-msgid "No site"
-msgstr "Aucun site"
-
-#: build/admin/users.js:4
-msgid "Several sites"
-msgstr "Plusieurs sites"
-
-#: build/admin/users.js:4
-msgid "Super admins only"
-msgstr "Super-admins uniquement"
-
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-msgid "Registered"
-msgstr "Inscription"
-
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-msgid "Edit the account"
-msgstr "Modifier le compte"
-
-#: build/admin/users.js:4
-msgid "Search users"
-msgstr "Rechercher des comptes"
-
-#: build/admin/users.js:4
-msgid "No user matches this view."
-msgstr "Aucun compte ne correspond à cette vue."
-
-#: includes/Admin/Menu.php:46
-msgid "Plugins"
-msgstr "Extensions"
-
-#: includes/Admin/Menu.php:47
-msgid "Themes"
-msgstr "Thèmes"
-
-#: includes/Export/ExportHandler.php:195
-msgid "Export incomplete: the data could not be read to the end. Run the export again."
-msgstr "Export incomplet : les données n’ont pas pu être lues jusqu’au bout. Relancez l’export."
-
-#: includes/Export/PluginsExport.php:19
-msgid "Plugin file"
-msgstr "Fichier de l’extension"
-
-#: includes/Export/ThemesExport.php:19
-msgid "Theme folder"
-msgstr "Dossier du thème"
-
-#: includes/Export/ThemesExport.php:24
-msgid "Active theme of (sites)"
-msgstr "Thème actif de (sites)"
-
-#: includes/Export/ThemesExport.php:25
-msgid "Parent of the active theme of (sites)"
-msgstr "Parent du thème actif de (sites)"
-
-#: includes/Rest/PluginsController.php:86
-msgid "This plugin is neither installed nor active on any site."
-msgstr "Cette extension n’est ni installée ni active sur aucun site."
-
-#: includes/Rest/ThemesController.php:87
-msgid "This theme is neither installed nor used by any site."
-msgstr "Ce thème n’est ni installé ni utilisé par aucun site."
-
-#: build/admin/plugins.js:4
-#: build/admin/themes.js:4
-msgid "This installation has several networks. Plugin and theme files are shared by all of them: what is unused on this network may be used on another one."
-msgstr "Cette installation compte plusieurs réseaux. Les fichiers des extensions et des thèmes leur sont communs : ce qui est inutilisé sur ce réseau peut servir sur un autre."
-
-#: build/admin/settings.js:1
-msgid "Enabled"
-msgstr "Activée"
-
-#. translators: %s: default severity of the rule, such as "Warning".
-#: build/admin/settings.js:2
-#, js-format
-msgid "Default (%s)"
-msgstr "Par défaut (%s)"
-
-#: build/admin/settings.js:2
-msgid "Measure the disk space used by each site"
-msgstr "Mesurer l’espace disque utilisé par chaque site"
-
-#: build/admin/settings.js:2
-msgid "Size of the uploads folder of each site. A measure that takes more than two seconds stops there and is shown as a minimum."
-msgstr "Taille du dossier d’envoi de chaque site. Une mesure qui dure plus de deux secondes s’arrête là et s’affiche comme un minimum."
-
-#. translators: %s: name of an alert rule.
-#: build/admin/settings.js:3
-#, js-format
-msgid "%s (disabled)"
-msgstr "%s (désactivée)"
-
-#: build/admin/settings.js:3
-msgid "Saving recomputes the alerts of every site in the background, from the data of their last analysis."
-msgstr "L’enregistrement recalcule en arrière-plan les alertes de chaque site, à partir des données de sa dernière analyse."
-
-#: build/admin/settings.js:3
-msgid "Loading alert rules…"
-msgstr "Chargement des règles d’alerte…"
-
-#: build/admin/alerts.js:7
-#: build/admin/sites.js:7
-#, js-format
-msgid "at least %s"
-msgstr "au moins %s"
-
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
-msgid "Autoloaded options"
-msgstr "Options chargées automatiquement"
-
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
-msgid "Scheduled tasks"
-msgstr "Tâches planifiées"
-
-#: build/admin/alerts.js:22
-#: build/admin/sites.js:22
-msgid "None overdue"
-msgstr "Aucune en retard"
-
-#. translators: 1: number of overdue scheduled tasks, 2: date the oldest one was due.
-#: build/admin/alerts.js:23
-#: build/admin/sites.js:23
-#, js-format
-msgid "%1$s overdue at the last analysis, due since %2$s"
-msgid_plural "%1$s overdue at the last analysis, the oldest due since %2$s"
-msgstr[0] "%1$s en retard lors de la dernière analyse, échue depuis le %2$s"
-msgstr[1] "%1$s en retard lors de la dernière analyse, la plus ancienne échue depuis le %2$s"
-
-#: includes/Alerts/Rules/CronOverdueRule.php:18
-msgid "Overdue scheduled tasks"
-msgstr "Tâches planifiées en retard"
-
-#: includes/Alerts/Rules/CronOverdueRule.php:22
-msgid "At the last analysis, scheduled tasks (WP-Cron) of the site had been waiting past their due time. Archived, spam and deleted sites are ignored: their tasks cannot run."
-msgstr "Lors de la dernière analyse, des tâches planifiées (WP-Cron) du site attendaient depuis plus longtemps que leur échéance. Les sites archivés, indésirables et supprimés sont ignorés : leurs tâches ne peuvent pas s’exécuter."
-
-#: includes/Alerts/Rules/CronOverdueRule.php:38
-msgid "Delay (hours)"
-msgstr "Retard (heures)"
-
-#: includes/Alerts/Rules/CronOverdueRule.php:39
-msgid "Hours the oldest overdue task had been waiting, at the last analysis, before the alert is raised."
-msgstr "Nombre d’heures d’attente de la plus ancienne tâche en retard, lors de la dernière analyse, à partir duquel l’alerte se déclenche."
-
-#. translators: 1: number of overdue scheduled tasks, 2: how long the oldest one had been waiting, such as "2 days".
-#: includes/Alerts/Rules/CronOverdueRule.php:81
-#, php-format
-msgid "At the last analysis, %1$s scheduled task was overdue; the oldest had been waiting for %2$s."
-msgid_plural "At the last analysis, %1$s scheduled tasks were overdue; the oldest had been waiting for %2$s."
-msgstr[0] "Lors de la dernière analyse, %1$s tâche planifiée était en retard ; la plus ancienne attendait depuis %2$s."
-msgstr[1] "Lors de la dernière analyse, %1$s tâches planifiées étaient en retard ; la plus ancienne attendait depuis %2$s."
-
-#: includes/Alerts/Rules/DiskQuotaRule.php:25
-msgid "Upload quota almost reached"
-msgstr "Quota d’envoi presque atteint"
-
-#: includes/Alerts/Rules/DiskQuotaRule.php:29
-msgid "The uploads of the site fill most of their space quota. Only when upload quotas are enabled in the network settings and the disk usage is measured."
-msgstr "Les fichiers envoyés par le site occupent la plus grande part de son quota d’espace. Uniquement lorsque les quotas d’envoi sont activés dans les réglages du réseau et que l’espace disque est mesuré."
-
-#: includes/Alerts/Rules/DiskQuotaRule.php:45
-msgid "Share of the quota"
-msgstr "Part du quota"
-
-#: includes/Alerts/Rules/DiskQuotaRule.php:46
-msgid "Percentage of the upload quota that raises the alert."
-msgstr "Pourcentage du quota d’envoi à partir duquel l’alerte se déclenche."
-
-#. translators: 1: disk space used in megabytes, 2: upload quota in megabytes.
-#: includes/Alerts/Rules/DiskQuotaRule.php:82
-#, php-format
-msgid "%1$s MB used of the %2$s MB upload quota"
-msgstr "%1$s Mo utilisés sur un quota d’envoi de %2$s Mo"
-
-#: includes/Alerts/Rules/HeavyAutoloadRule.php:18
-msgid "Heavy autoloaded options"
-msgstr "Options chargées automatiquement trop lourdes"
-
-#: includes/Alerts/Rules/HeavyAutoloadRule.php:22
-msgid "The options that WordPress loads on every page of the site weigh more than the threshold, which slows the whole site down."
-msgstr "Les options que WordPress charge sur chaque page du site pèsent plus que le seuil, ce qui ralentit tout le site."
-
-#: includes/Alerts/Rules/HeavyAutoloadRule.php:38
-msgid "Threshold (KB)"
-msgstr "Seuil (Ko)"
-
-#: includes/Alerts/Rules/HeavyAutoloadRule.php:39
-msgid "Size of the autoloaded options, in kilobytes, that raises the alert."
-msgstr "Taille des options chargées automatiquement, en kilo-octets, à partir de laquelle l’alerte se déclenche."
-
-#. translators: 1: size of the autoloaded options in kilobytes, 2: alert threshold in kilobytes.
-#: includes/Alerts/Rules/HeavyAutoloadRule.php:67
-#, php-format
-msgid "%1$s KB of autoloaded options (threshold: %2$s KB)"
-msgstr "%1$s Ko d’options chargées automatiquement (seuil : %2$s Ko)"
-
-#: includes/Alerts/Rules/HighMediaRule.php:38
-msgid "Number of media files"
-msgstr "Nombre de médias"
-
-#: includes/Alerts/Rules/InactiveRule.php:38
-msgid "Months without activity"
-msgstr "Mois sans activité"
-
-#: includes/Alerts/Rules/InsecureUrlRule.php:25
-msgid "Address in http on an https network"
-msgstr "Adresse en http sur un réseau en https"
-
-#: includes/Alerts/Rules/InsecureUrlRule.php:29
-msgid "The address of the site, or its WordPress address, starts with http:// while the main site of the network uses https://."
-msgstr "L’adresse du site, ou son adresse WordPress, commence par http:// alors que le site principal du réseau utilise https://."
-
-#. translators: %s: address of the site.
-#: includes/Alerts/Rules/InsecureUrlRule.php:63
-#, php-format
-msgid "The address %s uses http while the network uses https."
-msgstr "L’adresse %s utilise http alors que le réseau utilise https."
-
-#: includes/Alerts/Rules/MissingThemeRule.php:25
-msgid "Missing active theme"
-msgstr "Thème actif manquant"
-
-#: includes/Alerts/Rules/MissingThemeRule.php:29
-msgid "The active theme of the site, or its parent theme, is not installed on the network."
-msgstr "Le thème actif du site, ou son thème parent, n’est pas installé sur le réseau."
-
-#. translators: %s: folder of the missing parent theme.
-#: includes/Alerts/Rules/MissingThemeRule.php:79
-#, php-format
-msgid "The parent theme \"%s\" of the active theme is not installed."
-msgstr "Le thème parent « %s » du thème actif n’est pas installé."
-
-#. translators: %s: folder of the missing theme.
-#: includes/Alerts/Rules/MissingThemeRule.php:85
-#, php-format
-msgid "The active theme \"%s\" is not installed."
-msgstr "Le thème actif « %s » n’est pas installé."
-
-#: includes/Alerts/Rules/NoAdminRule.php:18
-msgid "Site without administrator"
-msgstr "Site sans administrateur"
-
-#: includes/Alerts/Rules/NoAdminRule.php:22
-msgid "The site has accounts, but none of them has the administrator role. Super admins are not counted."
-msgstr "Le site a des comptes, mais aucun n’a le rôle administrateur. Les super administrateurs ne sont pas comptés."
-
-#: includes/Alerts/Rules/NoAdminRule.php:52
-msgid "No account has the administrator role on this site."
-msgstr "Aucun compte n’a le rôle administrateur sur ce site."
-
-#: includes/Alerts/Rules/SearchHiddenRule.php:18
-msgid "Hidden from search engines"
-msgstr "Masqué aux moteurs de recherche"
-
-#: includes/Alerts/Rules/SearchHiddenRule.php:22
-msgid "The site asks search engines not to index it (Settings > Reading). Archived, spam and deleted sites are ignored."
-msgstr "Le site demande aux moteurs de recherche de ne pas l’indexer (Réglages > Lecture). Les sites archivés, indésirables et supprimés sont ignorés."
-
-#: includes/Alerts/Rules/SearchHiddenRule.php:53
-msgid "Search engines are asked not to index this site."
-msgstr "Les moteurs de recherche sont invités à ne pas indexer ce site."
-
-#: includes/Alerts/Rules/UpdatesPendingRule.php:25
-#: includes/Reports/DashboardWidget.php:85
-msgid "Pending updates"
-msgstr "Mises à jour en attente"
-
-#: includes/Alerts/Rules/UpdatesPendingRule.php:29
-msgid "A plugin activated on the site, its theme or its parent theme has an update available. Plugins activated on the whole network are not counted. Read from the update checks of WordPress, without any external request."
-msgstr "Une extension activée sur le site, son thème ou son thème parent a une mise à jour disponible. Les extensions activées sur tout le réseau ne sont pas comptées. Lu dans les vérifications de mises à jour de WordPress, sans aucune requête externe."
-
-#. translators: %s: number of plugins.
-#: includes/Alerts/Rules/UpdatesPendingRule.php:88
-#, php-format
-msgid "%s plugin"
-msgid_plural "%s plugins"
-msgstr[0] "%s extension"
-msgstr[1] "%s extensions"
-
-#. translators: %s: number of themes.
-#: includes/Alerts/Rules/UpdatesPendingRule.php:92
-#, php-format
-msgid "%s theme"
-msgid_plural "%s themes"
-msgstr[0] "%s thème"
-msgstr[1] "%s thèmes"
-
-#. translators: 1: number of plugins, such as "2 plugins", 2: number of themes, such as "1 theme".
-#: includes/Alerts/Rules/UpdatesPendingRule.php:96
-#, php-format
-msgid "Updates available for %1$s and %2$s"
-msgstr "Mises à jour disponibles pour %1$s et %2$s"
-
-#. translators: %s: number of plugins or themes, such as "2 plugins".
-#: includes/Alerts/Rules/UpdatesPendingRule.php:99
-#, php-format
-msgid "Updates available for %s"
-msgstr "Mises à jour disponibles pour %s"
-
-#: includes/Export/SitesColumns.php:27
-msgid "Disk usage is an estimate"
-msgstr "Mesure du disque partielle"
-
-#: build/admin/settings.js:2
-msgid "Let AI assistants read the audit through MCP"
-msgstr "Permettre aux assistants IA de lire l’audit par MCP"
-
-#: build/admin/settings.js:3
-msgid "Integrations"
-msgstr "Intégrations"
-
-#: includes/Abilities/Ability.php:93
-msgid "Page of results, from 1."
-msgstr "Page de résultats, à partir de 1."
-
-#: includes/Abilities/Ability.php:100
-msgid "Results per page, 100 at most."
-msgstr "Résultats par page, 100 au plus."
-
-#: includes/Abilities/FindExtensionUsageAbility.php:32
-msgid "Find where a plugin or theme is used"
-msgstr "Trouver où une extension ou un thème est utilisé"
-
-#: includes/Abilities/FindExtensionUsageAbility.php:36
-msgid "Finds the sites of the network that use a plugin (active on the site, or network-activated) or a theme (as active or parent theme), with the plugin or theme details: version, status and available update. Identify a plugin by its file, e.g. akismet/akismet.php, and a theme by its folder, e.g. twentytwentyfive."
-msgstr "Trouve les sites du réseau qui utilisent une extension (active sur le site ou activée sur le réseau) ou un thème (comme thème actif ou parent), avec les détails de l’extension ou du thème : version, état et mise à jour disponible. Identifiez une extension par son fichier, par exemple akismet/akismet.php, et un thème par son dossier, par exemple twentytwentyfive."
-
-#: includes/Abilities/FindExtensionUsageAbility.php:46
-msgid "Kind of extension."
-msgstr "Extension ou thème."
-
-#: includes/Abilities/FindExtensionUsageAbility.php:51
-msgid "Plugin file, with or without \".php\", or theme folder."
-msgstr "Fichier de l’extension, avec ou sans « .php », ou dossier du thème."
-
-#: includes/Abilities/FindExtensionUsageAbility.php:84
-msgid "This plugin or theme is neither installed nor used on any site of the network."
-msgstr "Cette extension ou ce thème n’est ni installé ni utilisé sur aucun site du réseau."
-
-#: includes/Abilities/GetSiteAbility.php:26
-msgid "Get a site"
-msgstr "Fiche d’un site"
-
-#: includes/Abilities/GetSiteAbility.php:30
-msgid "Full audit sheet of one site of the network, by its ID: measures, content types and taxonomies with the plugin or theme that registers them, users by role and privileged accounts (logins only), last content, overdue scheduled tasks, alerts with their message, active plugins and theme, and the last analysis error if any."
-msgstr "Fiche d’audit complète d’un site du réseau, à partir de son identifiant : mesures, types de contenu et taxonomies avec l’extension ou le thème qui les déclare, utilisateurs par rôle et comptes à privilèges (identifiants de connexion seulement), derniers contenus, tâches planifiées en retard, alertes avec leur message, extensions et thème actifs, et dernière erreur d’analyse le cas échéant."
-
-#: includes/Abilities/GetSiteAbility.php:39
-msgid "Site ID, as returned by multisite-radar/list-sites."
-msgstr "Identifiant du site, tel que le renvoie multisite-radar/list-sites."
-
-#: includes/Abilities/ListAlertsAbility.php:29
-msgid "List alerts"
-msgstr "Lister les alertes"
-
-#: includes/Abilities/ListAlertsAbility.php:33
-msgid "Lists the health alerts of the network, one entry per site and rule, with the severity of the current settings and a readable message: sites without users or administrators, inactive sites, large media libraries, missing themes, pending updates, http addresses on an https network, nearly full upload quotas, heavy autoloaded options, sites hidden from search engines, overdue scheduled tasks, and rules added by other plugins. Rules switched off in the settings are left out."
-msgstr "Liste les alertes de santé du réseau, une entrée par site et par règle, avec la gravité des réglages actuels et un message lisible : sites sans utilisateurs ou sans administrateurs, sites inactifs, médiathèques volumineuses, thèmes manquants, mises à jour en attente, adresses http sur un réseau https, quotas de téléversement presque pleins, options chargées automatiquement trop lourdes, sites masqués aux moteurs de recherche, tâches planifiées en retard et règles ajoutées par d’autres extensions. Les règles désactivées dans les réglages sont omises."
-
-#: includes/Abilities/ListAlertsAbility.php:46
-msgid "Only alerts of these severities."
-msgstr "Seulement les alertes de ces gravités."
-
-#: includes/Abilities/ListAlertsAbility.php:54
-msgid "Only alerts of these rules."
-msgstr "Seulement les alertes de ces règles."
-
-#: includes/Abilities/ListAlertsAbility.php:58
-#: includes/Abilities/ListSitesAbility.php:40
-msgid "Text to find in the site name or address."
-msgstr "Texte à chercher dans le nom ou l’adresse du site."
-
-#: includes/Abilities/ListAlertsAbility.php:64
-#: includes/Abilities/ListSitesAbility.php:70
-msgid "Sort key."
-msgstr "Clé de tri."
-
-#: includes/Abilities/ListAlertsAbility.php:70
-#: includes/Abilities/ListSitesAbility.php:76
-msgid "Sort direction."
-msgstr "Sens du tri."
-
-#: includes/Abilities/ListSitesAbility.php:27
-msgid "List sites"
-msgstr "Lister les sites"
-
-#: includes/Abilities/ListSitesAbility.php:31
-msgid "Lists the sites of the network as last analysed, with their theme, user, content and media counts, disk, database and autoloaded options sizes in bytes, last activity and highest alert. Filter by text, alert severity, status, theme or plugin; sort and paginate. A null size or date means it was not measured yet; \"pending\" means the site waits for its first analysis."
-msgstr "Liste les sites du réseau tels qu’ils ont été analysés en dernier, avec leur thème, leurs nombres d’utilisateurs, de contenus et de médias, les tailles du disque, de la base de données et des options chargées automatiquement en octets, la dernière activité et l’alerte la plus grave. Filtrez par texte, gravité d’alerte, état, thème ou extension ; triez et paginez. Une taille ou une date nulle signifie qu’elle n’a pas encore été mesurée ; « pending » signifie que le site attend sa première analyse."
-
-#: includes/Abilities/ListSitesAbility.php:48
-msgid "Only sites whose highest alert has one of these severities (\"none\": no alert)."
-msgstr "Seulement les sites dont l’alerte la plus grave a l’une de ces gravités (« none » : aucune alerte)."
-
-#: includes/Abilities/ListSitesAbility.php:56
-msgid "Only sites with one of these statuses."
-msgstr "Seulement les sites ayant l’un de ces états."
-
-#: includes/Abilities/ListSitesAbility.php:60
-msgid "Only sites using this theme folder, as active or parent theme."
-msgstr "Seulement les sites qui utilisent ce dossier de thème, comme thème actif ou parent."
-
-#: includes/Abilities/ListSitesAbility.php:64
-msgid "Only sites where this plugin file is active, e.g. akismet/akismet.php. A network-activated plugin matches every site."
-msgstr "Seulement les sites où ce fichier d’extension est actif, par exemple akismet/akismet.php. Une extension activée sur le réseau correspond à tous les sites."
-
-#: includes/Abilities/NetworkSummaryAbility.php:31
-msgid "Network summary"
-msgstr "Synthèse du réseau"
-
-#: includes/Abilities/NetworkSummaryAbility.php:35
-msgid "Overview of this WordPress multisite network as last analysed by Multisite Radar: number of sites and analysis progress, sites with alerts by severity and by rule, and counts of installed, unused, missing and outdated plugins and themes. Start here, then use the other Multisite Radar abilities for details."
-msgstr "Vue d’ensemble de ce réseau multisite WordPress tel que Multisite Radar l’a analysé en dernier : nombre de sites et avancement de l’analyse, sites avec alertes par gravité et par règle, et nombres d’extensions et de thèmes installés, inutilisés, manquants et obsolètes. Commencez ici, puis utilisez les autres outils de Multisite Radar pour le détail."
-
-#: includes/Abilities/Registrar.php:47
-msgid "Read-only audit of the sites, plugins, themes and alerts of this multisite network."
-msgstr "Audit en lecture seule des sites, extensions, thèmes et alertes de ce réseau multisite."
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Whole network"
-msgstr "Tout le réseau"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Kind of change"
-msgstr "Type de changement"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "All changes"
-msgstr "Tous les changements"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Sites created"
-msgstr "Sites créés"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Sites deleted"
-msgstr "Sites supprimés"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Plugins activated"
-msgstr "Extensions activées"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Plugins deactivated"
-msgstr "Extensions désactivées"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Themes switched"
-msgstr "Thèmes changés"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "New alerts"
-msgstr "Nouvelles alertes"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Resolved alerts"
-msgstr "Alertes résolues"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "No change recorded yet."
-msgstr "Aucun changement enregistré pour l’instant."
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Change"
-msgstr "Changement"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Loading the changes…"
-msgstr "Chargement des changements…"
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "Not enough history yet: the chart appears after two daily snapshots."
-msgstr "Pas encore assez d’historique : le graphique apparaît après deux relevés quotidiens."
-
-#. translators: 1: chart title, 2: first day, 3: last day, 4: latest values.
-#: build/admin/alerts.js:19
-#: build/admin/overview.js:4
-#: build/admin/reports.js:4
-#: build/admin/sites.js:19
-#, js-format
-msgid "%1$s, from %2$s to %3$s. Latest: %4$s."
-msgstr "%1$s, du %2$s au %3$s. Dernières valeurs : %4$s."
-
-#: build/admin/alerts.js:19
-#: build/admin/overview.js:4
-#: build/admin/reports.js:4
-#: build/admin/sites.js:19
-msgid "Show the data"
-msgstr "Afficher les données"
-
-#: build/admin/alerts.js:19
-#: build/admin/overview.js:4
-#: build/admin/reports.js:4
-#: build/admin/sites.js:19
-msgid "Day"
-msgstr "Jour"
-
-#: build/admin/overview.js:4
-#: includes/Abilities/RecentChangesAbility.php:26
-msgid "Recent changes"
-msgstr "Changements récents"
-
-#: build/admin/overview.js:4
-msgid "See all changes"
-msgstr "Voir tous les changements"
-
-#: build/admin/overview.js:4
-msgid "Alerts, last 30 days"
-msgstr "Alertes, 30 derniers jours"
-
-#: build/admin/overview.js:4
-#: build/admin/reports.js:5
-msgid "Sites by highest alert"
-msgstr "Sites par alerte la plus grave"
-
-#: build/admin/overview.js:4
-#: build/admin/reports.js:5
-msgid "Information"
-msgstr "Information"
 
 #: build/admin/reports.js:4
 msgid "Send a weekly summary by e-mail"
@@ -2892,6 +2127,16 @@ msgid "Loading the settings…"
 msgstr "Chargement des réglages…"
 
 #: build/admin/reports.js:4
+#: build/admin/settings.js:8
+msgid "Settings saved."
+msgstr "Réglages enregistrés."
+
+#: build/admin/reports.js:4
+#: build/admin/settings.js:8
+msgid "The settings could not be saved."
+msgstr "Les réglages n’ont pas pu être enregistrés."
+
+#: build/admin/reports.js:4
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -2911,36 +2156,75 @@ msgstr "M’envoyer un e-mail de test"
 msgid "Trends"
 msgstr "Tendances"
 
-#. translators: %d: number of days.
-#: build/admin/alerts.js:20
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
-#, js-format
-msgid "Last %d day"
-msgid_plural "Last %d days"
-msgstr[0] "%d dernier jour"
-msgstr[1] "%d derniers jours"
-
-#: build/admin/alerts.js:20
-#: build/admin/overview.js:4
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
-msgid "Loading the trends…"
-msgstr "Chargement des tendances…"
-
-#: build/admin/alerts.js:20
-#: build/admin/reports.js:5
-#: build/admin/sites.js:20
-msgid "Content and media"
-msgstr "Contenus et médias"
-
 #: build/admin/reports.js:5
 msgid "What's new"
 msgstr "Quoi de neuf"
 
+#: build/admin/settings.js:1
+msgid "Enabled"
+msgstr "Activée"
+
+#. translators: %s: default severity of the rule, such as "Warning".
+#: build/admin/settings.js:2
+#, js-format
+msgid "Default (%s)"
+msgstr "Par défaut (%s)"
+
+#: build/admin/settings.js:2
+msgid "Content types that count as activity"
+msgstr "Types de contenu pris en compte pour l’activité"
+
+#: build/admin/settings.js:2
+msgid "Publishing or updating one of these types counts as activity (last activity, inactivity alert). Other keys can be typed in."
+msgstr "La publication ou la mise à jour d’un contenu de ces types compte comme une activité (dernière activité, alerte d’inactivité). Vous pouvez saisir d’autres clés."
+
+#: build/admin/settings.js:2
+msgid "Use content type keys: lowercase letters, digits, \"-\" and \"_\", 20 characters at most."
+msgstr "Utilisez des clés de type de contenu : lettres minuscules, chiffres, « - » et « _ », 20 caractères au maximum."
+
+#: build/admin/settings.js:2
+msgid "Only list the content types of these plugins"
+msgstr "N’afficher que les types de contenu de ces extensions"
+
+#: build/admin/settings.js:2
+msgid "Leave empty to list the content types of every plugin."
+msgstr "Laissez vide pour afficher les types de contenu de toutes les extensions."
+
+#: build/admin/settings.js:2
+msgid "Measure the disk space used by each site"
+msgstr "Mesurer l’espace disque utilisé par chaque site"
+
+#: build/admin/settings.js:2
+msgid "Size of the uploads folder of each site. A measure that takes more than two seconds stops there and is shown as a minimum."
+msgstr "Taille du dossier d’envoi de chaque site. Une mesure qui dure plus de deux secondes s’arrête là et s’affiche comme un minimum."
+
+#: build/admin/settings.js:2
+msgid "Full analysis every (days)"
+msgstr "Intervalle entre deux analyses complètes (jours)"
+
+#: build/admin/settings.js:2
+msgid "Every site is analysed again at this interval, to catch changes made directly in the database."
+msgstr "Chaque site est analysé de nouveau à cet intervalle, pour rattraper les modifications faites directement dans la base de données."
+
+#: build/admin/settings.js:2
+msgid "Enable the network sites menu (block, shortcode and menu items)"
+msgstr "Activer le menu des sites du réseau (bloc, code court et éléments de menu)"
+
+#: build/admin/settings.js:2
+msgid "Let AI assistants read the audit through MCP"
+msgstr "Permettre aux assistants IA de lire l’audit par MCP"
+
+#: build/admin/settings.js:2
+msgid "Offers the read-only abilities of Multisite Radar (network summary, sites, plugin and theme usage, alerts, recent changes) to AI assistants connected with the MCP Adapter plugin. They act as the connected user, who needs the same rights as for these pages."
+msgstr "Propose les outils en lecture seule de Multisite Radar (synthèse du réseau, sites, utilisation des extensions et des thèmes, alertes, derniers changements) aux assistants IA connectés par l’extension MCP Adapter. Ils agissent au nom de l’utilisateur connecté, qui a besoin des mêmes droits que pour ces pages."
+
 #: build/admin/settings.js:2
 msgid "Keep the changes for (days)"
 msgstr "Conserver les changements pendant (jours)"
+
+#: build/admin/settings.js:2
+msgid "Older changes are deleted every day. While the weekly e-mail summary is on, the changes of its last 7 days are always kept."
+msgstr "Les changements plus anciens sont supprimés chaque jour. Tant que le récapitulatif hebdomadaire par e-mail est activé, les changements de ses 7 derniers jours sont toujours conservés."
 
 #: build/admin/settings.js:2
 msgid "Keep the daily figures for (days)"
@@ -2950,21 +2234,420 @@ msgstr "Conserver les relevés quotidiens pendant (jours)"
 msgid "Older daily figures, used by the trends, are deleted every day."
 msgstr "Les relevés quotidiens plus anciens, utilisés par les tendances, sont supprimés chaque jour."
 
-#: build/admin/alerts.js:24
+#. translators: %s: name of an alert rule.
 #: build/admin/settings.js:3
-#: build/admin/sites.js:24
-msgid "History"
-msgstr "Historique"
+#, js-format
+msgid "%s (disabled)"
+msgstr "%s (désactivée)"
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:20
-msgid "Disk and database"
-msgstr "Disque et base de données"
+#: build/admin/settings.js:3
+#: includes/Export/SitesColumns.php:33
+msgid "Alert rules"
+msgstr "Règles d’alerte"
 
-#: build/admin/alerts.js:20
-#: build/admin/sites.js:20
-msgid "Changes"
-msgstr "Changements"
+#: build/admin/settings.js:3
+msgid "Saving recomputes the alerts of every site in the background, from the data of their last analysis."
+msgstr "L’enregistrement recalcule en arrière-plan les alertes de chaque site, à partir des données de sa dernière analyse."
+
+#: build/admin/settings.js:3
+msgid "Loading alert rules…"
+msgstr "Chargement des règles d’alerte…"
+
+#. translators: %s: error message.
+#: build/admin/settings.js:4
+#, js-format
+msgid "The last check failed: %s"
+msgstr "Le dernier contrôle a échoué : %s"
+
+#. translators: %s: version number.
+#: build/admin/settings.js:5
+#, js-format
+msgid "Version %s is available."
+msgstr "La version %s est disponible."
+
+#: build/admin/settings.js:5
+msgid "Go to the updates screen"
+msgstr "Aller à l’écran des mises à jour"
+
+#: build/admin/settings.js:5
+#: includes/Updates/Updater.php:190
+msgid "Multisite Radar is up to date."
+msgstr "Multisite Radar est à jour."
+
+#: build/admin/settings.js:5
+msgid "Updates"
+msgstr "Mises à jour"
+
+#. translators: %s: version number.
+#: build/admin/settings.js:6
+#, js-format
+msgid "Installed version: %s"
+msgstr "Version installée : %s"
+
+#. translators: %s: version number, or "unknown".
+#: build/admin/settings.js:7
+#, js-format
+msgid "Latest published version: %s"
+msgstr "Dernière version publiée : %s"
+
+#: build/admin/settings.js:7
+msgid "unknown"
+msgstr "inconnue"
+
+#. translators: %s: date and time, or "never".
+#: build/admin/settings.js:8
+#, js-format
+msgid "Last check: %s"
+msgstr "Dernier contrôle : %s"
+
+#: build/admin/settings.js:8
+msgid "never"
+msgstr "jamais"
+
+#: build/admin/settings.js:8
+msgid "The check for updates could not run."
+msgstr "La recherche de mises à jour n’a pas pu se faire."
+
+#: build/admin/settings.js:8
+msgid "Check for updates now"
+msgstr "Rechercher les mises à jour maintenant"
+
+#: build/admin/settings.js:8
+msgid "Network sites menu"
+msgstr "Menu des sites du réseau"
+
+#: build/admin/settings.js:8
+msgid "Integrations"
+msgstr "Intégrations"
+
+#: build/admin/settings.js:8
+msgid "Save settings"
+msgstr "Enregistrer les réglages"
+
+#: build/admin/sites.js:25
+msgid "Verified"
+msgstr "Vérifié"
+
+#: build/admin/sites.js:25
+msgid "Outdated"
+msgstr "Obsolète"
+
+#: build/admin/sites.js:25
+msgid "Never read"
+msgstr "Jamais relevé"
+
+#: build/admin/sites.js:25
+msgid "Alert rule"
+msgstr "Règle d’alerte"
+
+#: build/admin/sites.js:25
+msgid "View details"
+msgstr "Afficher les détails"
+
+#: build/admin/sites.js:25
+msgid "Visit site"
+msgstr "Aller sur le site"
+
+#: build/admin/sites.js:25
+msgid "Analyse again"
+msgstr "Réanalyser"
+
+#: build/admin/sites.js:25
+msgid "No site matches this view."
+msgstr "Aucun site ne correspond à cette vue."
+
+#. translators: 1: number of sites analysed, 2: number of sites to analyse.
+#: build/admin/sites.js:26
+#, js-format
+msgid "Analysing: %1$d of %2$d sites…"
+msgstr "Analyse en cours : %1$d sur %2$d sites…"
+
+#. translators: %s: folder of the active child theme.
+#: build/admin/themes.js:5
+#, js-format
+msgid "Parent of the active theme %s"
+msgstr "Parent du thème actif %s"
+
+#: build/admin/themes.js:5
+#: includes/Export/ThemesExport.php:21
+msgid "Parent theme"
+msgstr "Thème parent"
+
+#: build/admin/themes.js:5
+#: includes/Export/ThemesExport.php:22
+msgid "Network enabled"
+msgstr "Activé sur le réseau"
+
+#: build/admin/themes.js:5
+#: build/admin/users.js:1
+msgid "Yes"
+msgstr "Oui"
+
+#: build/admin/themes.js:5
+#: build/admin/users.js:1
+msgid "No"
+msgstr "Non"
+
+#: build/admin/themes.js:5
+msgctxt "theme status"
+msgid "Used"
+msgstr "Utilisé"
+
+#: build/admin/themes.js:5
+msgctxt "theme status"
+msgid "Unused"
+msgstr "Inutilisé"
+
+#. translators: 1: number of sites, 2: number of those sites where the theme is the parent of the active theme.
+#: build/admin/themes.js:6
+#, js-format
+msgid "%1$s (%2$s as parent)"
+msgstr "%1$s (dont %2$s comme parent)"
+
+#: build/admin/themes.js:7
+msgid "Search themes"
+msgstr "Rechercher des thèmes"
+
+#: build/admin/themes.js:7
+msgid "No theme matches this view."
+msgstr "Aucun thème ne correspond à cette vue."
+
+#: build/admin/themes.js:7
+msgid "Loading themes…"
+msgstr "Chargement des thèmes…"
+
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+msgid "Edit the account"
+msgstr "Modifier le compte"
+
+#: build/admin/users.js:1
+msgid "Loading the account…"
+msgstr "Chargement du compte…"
+
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+msgid "First and last name"
+msgstr "Prénom et nom"
+
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+msgid "Email"
+msgstr "E-mail"
+
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+msgid "Registered"
+msgstr "Inscription"
+
+#: build/admin/users.js:1
+#: build/admin/users.js:4
+msgid "No site"
+msgstr "Aucun site"
+
+#. translators: %s: number of published posts.
+#: build/admin/users.js:2
+#, js-format
+msgid "%s published"
+msgid_plural "%s published"
+msgstr[0] "%s publié"
+msgstr[1] "%s publiés"
+
+#. translators: %d: number of sites not listed.
+#: build/admin/users.js:3
+#, js-format
+msgid "And %d more site."
+msgid_plural "And %d more sites."
+msgstr[0] "Et %d autre site."
+msgstr[1] "Et %d autres sites."
+
+#. translators: 1: role name, 2: number of sites.
+#: build/admin/users.js:4
+#, js-format
+msgid "%1$s on %2$d site"
+msgid_plural "%1$s on %2$d sites"
+msgstr[0] "%1$s sur %2$d site"
+msgstr[1] "%1$s sur %2$d sites"
+
+#: build/admin/users.js:4
+msgid "Several sites"
+msgstr "Plusieurs sites"
+
+#: build/admin/users.js:4
+msgid "Public name"
+msgstr "Nom public"
+
+#: build/admin/users.js:4
+msgid "Super admins only"
+msgstr "Super-admins uniquement"
+
+#: build/admin/users.js:4
+msgid "View the account"
+msgstr "Voir le compte"
+
+#: build/admin/users.js:4
+msgid "Search users"
+msgstr "Rechercher des comptes"
+
+#: build/admin/users.js:4
+msgid "No user matches this view."
+msgstr "Aucun compte ne correspond à cette vue."
+
+#: build/admin/users.js:4
+msgid "Account"
+msgstr "Compte"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Only these sites"
+msgstr "Uniquement ces sites"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Hide these sites"
+msgstr "Masquer ces sites"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Display"
+msgstr "Affichage"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Order by"
+msgstr "Trier par"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Site ID"
+msgstr "Identifiant du site"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Creation date"
+msgstr "Date de création"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Ascending"
+msgstr "Croissant"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Descending"
+msgstr "Décroissant"
+
+#: build/blocks/sites-list/index.js:1
+msgid "Inline"
+msgstr "Sur une ligne"
+
+#: includes/Abilities/Ability.php:50
+#: includes/Reports/DashboardWidget.php:74
+#: includes/Rest/Controller.php:44
+msgid "Multisite Radar could not read its data. Try again in a moment."
+msgstr "Multisite Radar n’a pas pu lire ses données. Réessayez dans un instant."
+
+#: includes/Abilities/Ability.php:93
+msgid "Page of results, from 1."
+msgstr "Page de résultats, à partir de 1."
+
+#: includes/Abilities/Ability.php:100
+msgid "Results per page, 100 at most."
+msgstr "Résultats par page, 100 au plus."
+
+#: includes/Abilities/FindExtensionUsageAbility.php:32
+msgid "Find where a plugin or theme is used"
+msgstr "Trouver où une extension ou un thème est utilisé"
+
+#: includes/Abilities/FindExtensionUsageAbility.php:36
+msgid "Finds the sites of the network that use a plugin (active on the site, or network-activated) or a theme (as active or parent theme), with the plugin or theme details: version, status and available update. Identify a plugin by its file, e.g. akismet/akismet.php, and a theme by its folder, e.g. twentytwentyfive."
+msgstr "Trouve les sites du réseau qui utilisent une extension (active sur le site ou activée sur le réseau) ou un thème (comme thème actif ou parent), avec les détails de l’extension ou du thème : version, état et mise à jour disponible. Identifiez une extension par son fichier, par exemple akismet/akismet.php, et un thème par son dossier, par exemple twentytwentyfive."
+
+#: includes/Abilities/FindExtensionUsageAbility.php:46
+msgid "Kind of extension."
+msgstr "Extension ou thème."
+
+#: includes/Abilities/FindExtensionUsageAbility.php:51
+msgid "Plugin file, with or without \".php\", or theme folder."
+msgstr "Fichier de l’extension, avec ou sans « .php », ou dossier du thème."
+
+#: includes/Abilities/FindExtensionUsageAbility.php:84
+msgid "This plugin or theme is neither installed nor used on any site of the network."
+msgstr "Cette extension ou ce thème n’est ni installé ni utilisé sur aucun site du réseau."
+
+#: includes/Abilities/GetSiteAbility.php:26
+msgid "Get a site"
+msgstr "Fiche d’un site"
+
+#: includes/Abilities/GetSiteAbility.php:30
+msgid "Full audit sheet of one site of the network, by its ID: measures, content types and taxonomies with the plugin or theme that registers them, users by role and privileged accounts (logins only), last content, overdue scheduled tasks, alerts with their message, active plugins and theme, and the last analysis error if any."
+msgstr "Fiche d’audit complète d’un site du réseau, à partir de son identifiant : mesures, types de contenu et taxonomies avec l’extension ou le thème qui les déclare, utilisateurs par rôle et comptes à privilèges (identifiants de connexion seulement), derniers contenus, tâches planifiées en retard, alertes avec leur message, extensions et thème actifs, et dernière erreur d’analyse le cas échéant."
+
+#: includes/Abilities/GetSiteAbility.php:39
+msgid "Site ID, as returned by multisite-radar/list-sites."
+msgstr "Identifiant du site, tel que le renvoie multisite-radar/list-sites."
+
+#: includes/Abilities/GetSiteAbility.php:57
+#: includes/Rest/ReportsController.php:80
+#: includes/Rest/SitesController.php:238
+#: includes/Rest/SitesController.php:265
+msgid "Site not found."
+msgstr "Site introuvable."
+
+#: includes/Abilities/ListAlertsAbility.php:29
+msgid "List alerts"
+msgstr "Lister les alertes"
+
+#: includes/Abilities/ListAlertsAbility.php:33
+msgid "Lists the health alerts of the network, one entry per site and rule, with the severity of the current settings and a readable message: sites without users or administrators, inactive sites, large media libraries, missing themes, pending updates, http addresses on an https network, nearly full upload quotas, heavy autoloaded options, sites hidden from search engines, overdue scheduled tasks, and rules added by other plugins. Rules switched off in the settings are left out."
+msgstr "Liste les alertes de santé du réseau, une entrée par site et par règle, avec la gravité des réglages actuels et un message lisible : sites sans utilisateurs ou sans administrateurs, sites inactifs, médiathèques volumineuses, thèmes manquants, mises à jour en attente, adresses http sur un réseau https, quotas de téléversement presque pleins, options chargées automatiquement trop lourdes, sites masqués aux moteurs de recherche, tâches planifiées en retard et règles ajoutées par d’autres extensions. Les règles désactivées dans les réglages sont omises."
+
+#: includes/Abilities/ListAlertsAbility.php:46
+msgid "Only alerts of these severities."
+msgstr "Seulement les alertes de ces gravités."
+
+#: includes/Abilities/ListAlertsAbility.php:54
+msgid "Only alerts of these rules."
+msgstr "Seulement les alertes de ces règles."
+
+#: includes/Abilities/ListAlertsAbility.php:58
+#: includes/Abilities/ListSitesAbility.php:40
+msgid "Text to find in the site name or address."
+msgstr "Texte à chercher dans le nom ou l’adresse du site."
+
+#: includes/Abilities/ListAlertsAbility.php:64
+#: includes/Abilities/ListSitesAbility.php:70
+msgid "Sort key."
+msgstr "Clé de tri."
+
+#: includes/Abilities/ListAlertsAbility.php:70
+#: includes/Abilities/ListSitesAbility.php:76
+msgid "Sort direction."
+msgstr "Sens du tri."
+
+#: includes/Abilities/ListSitesAbility.php:27
+msgid "List sites"
+msgstr "Lister les sites"
+
+#: includes/Abilities/ListSitesAbility.php:31
+msgid "Lists the sites of the network as last analysed, with their theme, user, content and media counts, disk, database and autoloaded options sizes in bytes, last activity and highest alert. Filter by text, alert severity, status, theme or plugin; sort and paginate. A null size or date means it was not measured yet; \"pending\" means the site waits for its first analysis."
+msgstr "Liste les sites du réseau tels qu’ils ont été analysés en dernier, avec leur thème, leurs nombres d’utilisateurs, de contenus et de médias, les tailles du disque, de la base de données et des options chargées automatiquement en octets, la dernière activité et l’alerte la plus grave. Filtrez par texte, gravité d’alerte, état, thème ou extension ; triez et paginez. Une taille ou une date nulle signifie qu’elle n’a pas encore été mesurée ; « pending » signifie que le site attend sa première analyse."
+
+#: includes/Abilities/ListSitesAbility.php:48
+msgid "Only sites whose highest alert has one of these severities (\"none\": no alert)."
+msgstr "Seulement les sites dont l’alerte la plus grave a l’une de ces gravités (« none » : aucune alerte)."
+
+#: includes/Abilities/ListSitesAbility.php:56
+msgid "Only sites with one of these statuses."
+msgstr "Seulement les sites ayant l’un de ces états."
+
+#: includes/Abilities/ListSitesAbility.php:60
+msgid "Only sites using this theme folder, as active or parent theme."
+msgstr "Seulement les sites qui utilisent ce dossier de thème, comme thème actif ou parent."
+
+#: includes/Abilities/ListSitesAbility.php:64
+msgid "Only sites where this plugin file is active, e.g. akismet/akismet.php. A network-activated plugin matches every site."
+msgstr "Seulement les sites où ce fichier d’extension est actif, par exemple akismet/akismet.php. Une extension activée sur le réseau correspond à tous les sites."
+
+#: includes/Abilities/NetworkSummaryAbility.php:31
+msgid "Network summary"
+msgstr "Synthèse du réseau"
+
+#: includes/Abilities/NetworkSummaryAbility.php:35
+msgid "Overview of this WordPress multisite network as last analysed by Multisite Radar: number of sites and analysis progress, sites with alerts by severity and by rule, and counts of installed, unused, missing and outdated plugins and themes. Start here, then use the other Multisite Radar abilities for details."
+msgstr "Vue d’ensemble de ce réseau multisite WordPress tel que Multisite Radar l’a analysé en dernier : nombre de sites et avancement de l’analyse, sites avec alertes par gravité et par règle, et nombres d’extensions et de thèmes installés, inutilisés, manquants et obsolètes. Commencez ici, puis utilisez les autres outils de Multisite Radar pour le détail."
 
 #: includes/Abilities/RecentChangesAbility.php:30
 msgid "Lists the recent changes of the network, newest first: sites created or deleted, plugins activated or deactivated (on a site or on the whole network), themes switched, alerts raised or resolved. Each change has its date (UTC), its site (null for the whole network) and a readable message. Filter by date, kind of change or site."
@@ -2982,9 +2665,388 @@ msgstr "Uniquement ces types de changements."
 msgid "Only the changes of this site ID."
 msgstr "Uniquement les changements de ce site (identifiant)."
 
+#: includes/Abilities/Registrar.php:47
+msgid "Read-only audit of the sites, plugins, themes and alerts of this multisite network."
+msgstr "Audit en lecture seule des sites, extensions, thèmes et alertes de ce réseau multisite."
+
+#: includes/Admin/Assets.php:153
+msgid "Multisite Radar: the interface files are missing. Run \"npm install && npm run build\" in the plugin folder, or install a release package."
+msgstr "Multisite Radar : les fichiers de l’interface sont absents. Lancez « npm install && npm run build » dans le dossier de l’extension, ou installez l’archive d’une version publiée."
+
+#. translators: %s: ADJUVANS, linked to its website.
+#: includes/Admin/Footer.php:43
+#, php-format
+msgid "Multisite Radar by %s"
+msgstr "Multisite Radar par %s"
+
+#. translators: %s: name of the license, linked to its text.
+#: includes/Admin/Footer.php:49
+#, php-format
+msgid "License: %s"
+msgstr "Licence : %s"
+
+#: includes/Admin/Footer.php:50
+msgid "GPL-3.0 or later"
+msgstr "GPL-3.0 ou ultérieure"
+
+#: includes/Admin/Footer.php:54
+msgid "Third-party licenses"
+msgstr "Licences tierces"
+
+#: includes/Admin/Menu.php:44
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+#: includes/Admin/Menu.php:46
+msgid "Plugins"
+msgstr "Extensions"
+
+#: includes/Admin/Menu.php:47
+msgid "Themes"
+msgstr "Thèmes"
+
 #: includes/Admin/Menu.php:50
 msgid "Reports"
 msgstr "Rapports"
+
+#: includes/Admin/Menu.php:51
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/Admin/Menu.php:88
+msgid "Multisite Radar needs JavaScript to display this page."
+msgstr "Multisite Radar a besoin de JavaScript pour afficher cette page."
+
+#. translators: %s: version number, such as 2.0.0-rc.2.
+#: includes/Admin/Menu.php:104
+#, php-format
+msgid "%s · pre-release"
+msgstr "%s · version préliminaire"
+
+#: includes/Admin/Privacy.php:34
+msgid "Multisite Radar is an audit tool for network administrators. It collects no data from visitors and makes no external requests. To build its inventory of the network, it keeps in the network database a copy of data that WordPress already holds: for each site, the user IDs and logins of up to 50 administrators and editors, and the number of users per role. It also keeps, for each site, the number of published posts of each author. This copy is refreshed in the background and deleted when the plugin is uninstalled. When a user account is deleted, the sites it belonged to are analysed again. Its Users screen shows the e-mail address of each account to the network administrators who can manage users; it is read from WordPress, never copied. It also keeps a history of the changes of the network (sites created or deleted, plugins and themes, alerts) and daily figures of each site, for the retention period set in its settings. If the weekly e-mail summary is enabled, the addresses of its recipients are kept in the plugin settings and used only to send it; the network administrators who can change these settings can read them."
+msgstr "Multisite Radar est un outil d’audit destiné aux administrateurs du réseau. Il ne collecte aucune donnée sur les visiteurs et n’effectue aucune requête externe. Pour dresser l’inventaire du réseau, il conserve dans la base de données du réseau une copie de données que WordPress détient déjà : pour chaque site, les ID et les identifiants de connexion de 50 administrateurs et éditeurs au plus, ainsi que le nombre de comptes par rôle. Il conserve aussi, pour chaque site, le nombre de contenus publiés par chaque auteur. Cette copie est actualisée en arrière-plan et supprimée lors de la désinstallation de l’extension. Lorsqu’un compte est supprimé, les sites auxquels il appartenait sont analysés de nouveau. Son écran Comptes affiche l’adresse e-mail de chaque compte aux administrateurs du réseau qui peuvent gérer les utilisateurs ; elle est lue dans WordPress, jamais copiée. Il conserve aussi un historique des changements du réseau (sites créés ou supprimés, extensions et thèmes, alertes) et des relevés quotidiens de chaque site, pendant la durée de rétention définie dans ses réglages. Si le récapitulatif hebdomadaire par e-mail est activé, les adresses de ses destinataires sont conservées dans les réglages de l’extension et servent uniquement à l’envoyer ; les administrateurs du réseau qui peuvent modifier ces réglages peuvent les lire."
+
+#. translators: %s: alert rule identifier.
+#: includes/Alerts/RuleRegistry.php:81
+#, php-format
+msgid "The alert rule \"%s\" was ignored: identifiers may only contain lowercase letters, digits and underscores (40 characters at most)."
+msgstr "La règle d’alerte « %s » a été ignorée : les identifiants ne peuvent contenir que des lettres minuscules, des chiffres et des tirets bas (40 caractères au maximum)."
+
+#: includes/Alerts/Rules/CronOverdueRule.php:18
+msgid "Overdue scheduled tasks"
+msgstr "Tâches planifiées en retard"
+
+#: includes/Alerts/Rules/CronOverdueRule.php:22
+msgid "At the last analysis, scheduled tasks (WP-Cron) of the site had been waiting past their due time. Archived, spam and deleted sites are ignored: their tasks cannot run."
+msgstr "Lors de la dernière analyse, des tâches planifiées (WP-Cron) du site attendaient depuis plus longtemps que leur échéance. Les sites archivés, indésirables et supprimés sont ignorés : leurs tâches ne peuvent pas s’exécuter."
+
+#: includes/Alerts/Rules/CronOverdueRule.php:38
+msgid "Delay (hours)"
+msgstr "Retard (heures)"
+
+#: includes/Alerts/Rules/CronOverdueRule.php:39
+msgid "Hours the oldest overdue task had been waiting, at the last analysis, before the alert is raised."
+msgstr "Nombre d’heures d’attente de la plus ancienne tâche en retard, lors de la dernière analyse, à partir duquel l’alerte se déclenche."
+
+#. translators: 1: number of overdue scheduled tasks, 2: how long the oldest one had been waiting, such as "2 days".
+#: includes/Alerts/Rules/CronOverdueRule.php:81
+#, php-format
+msgid "At the last analysis, %1$s scheduled task was overdue; the oldest had been waiting for %2$s."
+msgid_plural "At the last analysis, %1$s scheduled tasks were overdue; the oldest had been waiting for %2$s."
+msgstr[0] "Lors de la dernière analyse, %1$s tâche planifiée était en retard ; la plus ancienne attendait depuis %2$s."
+msgstr[1] "Lors de la dernière analyse, %1$s tâches planifiées étaient en retard ; la plus ancienne attendait depuis %2$s."
+
+#: includes/Alerts/Rules/DiskQuotaRule.php:25
+msgid "Upload quota almost reached"
+msgstr "Quota d’envoi presque atteint"
+
+#: includes/Alerts/Rules/DiskQuotaRule.php:29
+msgid "The uploads of the site fill most of their space quota. Only when upload quotas are enabled in the network settings and the disk usage is measured."
+msgstr "Les fichiers envoyés par le site occupent la plus grande part de son quota d’espace. Uniquement lorsque les quotas d’envoi sont activés dans les réglages du réseau et que l’espace disque est mesuré."
+
+#: includes/Alerts/Rules/DiskQuotaRule.php:45
+msgid "Share of the quota"
+msgstr "Part du quota"
+
+#: includes/Alerts/Rules/DiskQuotaRule.php:46
+msgid "Percentage of the upload quota that raises the alert."
+msgstr "Pourcentage du quota d’envoi à partir duquel l’alerte se déclenche."
+
+#. translators: 1: disk space used in megabytes, 2: upload quota in megabytes.
+#: includes/Alerts/Rules/DiskQuotaRule.php:82
+#, php-format
+msgid "%1$s MB used of the %2$s MB upload quota"
+msgstr "%1$s Mo utilisés sur un quota d’envoi de %2$s Mo"
+
+#: includes/Alerts/Rules/HeavyAutoloadRule.php:18
+msgid "Heavy autoloaded options"
+msgstr "Options chargées automatiquement trop lourdes"
+
+#: includes/Alerts/Rules/HeavyAutoloadRule.php:22
+msgid "The options that WordPress loads on every page of the site weigh more than the threshold, which slows the whole site down."
+msgstr "Les options que WordPress charge sur chaque page du site pèsent plus que le seuil, ce qui ralentit tout le site."
+
+#: includes/Alerts/Rules/HeavyAutoloadRule.php:38
+msgid "Threshold (KB)"
+msgstr "Seuil (Ko)"
+
+#: includes/Alerts/Rules/HeavyAutoloadRule.php:39
+msgid "Size of the autoloaded options, in kilobytes, that raises the alert."
+msgstr "Taille des options chargées automatiquement, en kilo-octets, à partir de laquelle l’alerte se déclenche."
+
+#. translators: 1: size of the autoloaded options in kilobytes, 2: alert threshold in kilobytes.
+#: includes/Alerts/Rules/HeavyAutoloadRule.php:67
+#, php-format
+msgid "%1$s KB of autoloaded options (threshold: %2$s KB)"
+msgstr "%1$s Ko d’options chargées automatiquement (seuil : %2$s Ko)"
+
+#: includes/Alerts/Rules/HighMediaRule.php:18
+msgid "Many media files"
+msgstr "Beaucoup de médias"
+
+#: includes/Alerts/Rules/HighMediaRule.php:22
+msgid "The media library has reached the threshold number of files."
+msgstr "Le nombre de fichiers de la médiathèque atteint le seuil."
+
+#: includes/Alerts/Rules/HighMediaRule.php:38
+msgid "Number of media files"
+msgstr "Nombre de médias"
+
+#: includes/Alerts/Rules/HighMediaRule.php:39
+msgid "Number of media files that raises the alert."
+msgstr "Nombre de fichiers médias à partir duquel l’alerte est déclenchée."
+
+#. translators: 1: number of media files, 2: alert threshold.
+#: includes/Alerts/Rules/HighMediaRule.php:68
+#, php-format
+msgid "%1$s media file (threshold: %2$s)"
+msgid_plural "%1$s media files (threshold: %2$s)"
+msgstr[0] "%1$s fichier média (seuil : %2$s)"
+msgstr[1] "%1$s fichiers médias (seuil : %2$s)"
+
+#: includes/Alerts/Rules/InactiveRule.php:18
+msgid "Inactive site"
+msgstr "Site inactif"
+
+#: includes/Alerts/Rules/InactiveRule.php:22
+msgid "No content of the tracked types has been published or updated for a while."
+msgstr "Aucun contenu des types suivis n’a été publié ni mis à jour depuis un certain temps."
+
+#: includes/Alerts/Rules/InactiveRule.php:38
+msgid "Months without activity"
+msgstr "Mois sans activité"
+
+#: includes/Alerts/Rules/InactiveRule.php:39
+msgid "Months without activity before the alert is raised."
+msgstr "Nombre de mois sans activité avant le déclenchement de l’alerte."
+
+#. translators: %d: number of months without activity.
+#: includes/Alerts/Rules/InactiveRule.php:67
+#, php-format
+msgid "Inactive for %d month"
+msgid_plural "Inactive for %d months"
+msgstr[0] "Inactif depuis %d mois"
+msgstr[1] "Inactif depuis %d mois"
+
+#: includes/Alerts/Rules/InsecureUrlRule.php:25
+msgid "Address in http on an https network"
+msgstr "Adresse en http sur un réseau en https"
+
+#: includes/Alerts/Rules/InsecureUrlRule.php:29
+msgid "The address of the site, or its WordPress address, starts with http:// while the main site of the network uses https://."
+msgstr "L’adresse du site, ou son adresse WordPress, commence par http:// alors que le site principal du réseau utilise https://."
+
+#. translators: %s: address of the site.
+#: includes/Alerts/Rules/InsecureUrlRule.php:63
+#, php-format
+msgid "The address %s uses http while the network uses https."
+msgstr "L’adresse %s utilise http alors que le réseau utilise https."
+
+#: includes/Alerts/Rules/MissingThemeRule.php:25
+msgid "Missing active theme"
+msgstr "Thème actif manquant"
+
+#: includes/Alerts/Rules/MissingThemeRule.php:29
+msgid "The active theme of the site, or its parent theme, is not installed on the network."
+msgstr "Le thème actif du site, ou son thème parent, n’est pas installé sur le réseau."
+
+#. translators: %s: folder of the missing parent theme.
+#: includes/Alerts/Rules/MissingThemeRule.php:79
+#, php-format
+msgid "The parent theme \"%s\" of the active theme is not installed."
+msgstr "Le thème parent « %s » du thème actif n’est pas installé."
+
+#. translators: %s: folder of the missing theme.
+#: includes/Alerts/Rules/MissingThemeRule.php:85
+#, php-format
+msgid "The active theme \"%s\" is not installed."
+msgstr "Le thème actif « %s » n’est pas installé."
+
+#: includes/Alerts/Rules/NoAdminRule.php:18
+msgid "Site without administrator"
+msgstr "Site sans administrateur"
+
+#: includes/Alerts/Rules/NoAdminRule.php:22
+msgid "The site has accounts, but none of them has the administrator role. Super admins are not counted."
+msgstr "Le site a des comptes, mais aucun n’a le rôle administrateur. Les super administrateurs ne sont pas comptés."
+
+#: includes/Alerts/Rules/NoAdminRule.php:52
+msgid "No account has the administrator role on this site."
+msgstr "Aucun compte n’a le rôle administrateur sur ce site."
+
+#: includes/Alerts/Rules/NoUsersRule.php:18
+msgid "Site without users"
+msgstr "Site sans compte"
+
+#: includes/Alerts/Rules/NoUsersRule.php:22
+msgid "No user account is attached to the site."
+msgstr "Aucun compte n’est rattaché au site."
+
+#: includes/Alerts/Rules/SearchHiddenRule.php:18
+msgid "Hidden from search engines"
+msgstr "Masqué aux moteurs de recherche"
+
+#: includes/Alerts/Rules/SearchHiddenRule.php:22
+msgid "The site asks search engines not to index it (Settings > Reading). Archived, spam and deleted sites are ignored."
+msgstr "Le site demande aux moteurs de recherche de ne pas l’indexer (Réglages > Lecture). Les sites archivés, indésirables et supprimés sont ignorés."
+
+#: includes/Alerts/Rules/SearchHiddenRule.php:53
+msgid "Search engines are asked not to index this site."
+msgstr "Les moteurs de recherche sont invités à ne pas indexer ce site."
+
+#: includes/Alerts/Rules/UpdatesPendingRule.php:25
+#: includes/Reports/DashboardWidget.php:85
+msgid "Pending updates"
+msgstr "Mises à jour en attente"
+
+#: includes/Alerts/Rules/UpdatesPendingRule.php:29
+msgid "A plugin activated on the site, its theme or its parent theme has an update available. Plugins activated on the whole network are not counted. Read from the update checks of WordPress, without any external request."
+msgstr "Une extension activée sur le site, son thème ou son thème parent a une mise à jour disponible. Les extensions activées sur tout le réseau ne sont pas comptées. Lu dans les vérifications de mises à jour de WordPress, sans aucune requête externe."
+
+#. translators: %s: number of plugins.
+#: includes/Alerts/Rules/UpdatesPendingRule.php:88
+#, php-format
+msgid "%s plugin"
+msgid_plural "%s plugins"
+msgstr[0] "%s extension"
+msgstr[1] "%s extensions"
+
+#. translators: %s: number of themes.
+#: includes/Alerts/Rules/UpdatesPendingRule.php:92
+#, php-format
+msgid "%s theme"
+msgid_plural "%s themes"
+msgstr[0] "%s thème"
+msgstr[1] "%s thèmes"
+
+#. translators: 1: number of plugins, such as "2 plugins", 2: number of themes, such as "1 theme".
+#: includes/Alerts/Rules/UpdatesPendingRule.php:96
+#, php-format
+msgid "Updates available for %1$s and %2$s"
+msgstr "Mises à jour disponibles pour %1$s et %2$s"
+
+#. translators: %s: number of plugins or themes, such as "2 plugins".
+#: includes/Alerts/Rules/UpdatesPendingRule.php:99
+#, php-format
+msgid "Updates available for %s"
+msgstr "Mises à jour disponibles pour %s"
+
+#: includes/Export/ExportHandler.php:38
+msgid "Sorry, you are not allowed to export this data."
+msgstr "Désolé, vous n’avez pas l’autorisation d’exporter ces données."
+
+#: includes/Export/ExportHandler.php:50
+msgid "The export could not be read from the database."
+msgstr "Les données de l’export n’ont pas pu être lues dans la base de données."
+
+#: includes/Export/ExportHandler.php:61
+msgid "The export could not be started."
+msgstr "L’export n’a pas pu démarrer."
+
+#: includes/Export/ExportHandler.php:93
+msgid "This data cannot be exported."
+msgstr "Ces données ne peuvent pas être exportées."
+
+#: includes/Export/ExportHandler.php:97
+msgid "Unknown export format."
+msgstr "Format d’export inconnu."
+
+#: includes/Export/ExportHandler.php:195
+msgid "Export incomplete: the data could not be read to the end. Run the export again."
+msgstr "Export incomplet : les données n’ont pas pu être lues jusqu’au bout. Relancez l’export."
+
+#: includes/Export/PluginsExport.php:19
+msgid "Plugin file"
+msgstr "Fichier de l’extension"
+
+#: includes/Export/SitesColumns.php:16
+msgid "ID"
+msgstr "ID"
+
+#: includes/Export/SitesColumns.php:18
+msgid "URL"
+msgstr "URL"
+
+#: includes/Export/SitesColumns.php:19
+msgid "Admin URL"
+msgstr "URL d’administration"
+
+#: includes/Export/SitesColumns.php:23
+msgid "Administrators"
+msgstr "Administrateurs"
+
+#: includes/Export/SitesColumns.php:26
+msgid "Disk usage (bytes)"
+msgstr "Espace disque utilisé (octets)"
+
+#: includes/Export/SitesColumns.php:27
+msgid "Disk usage is an estimate"
+msgstr "Mesure du disque partielle"
+
+#: includes/Export/SitesColumns.php:28
+msgid "Database size (bytes)"
+msgstr "Taille de la base de données (octets)"
+
+#: includes/Export/SitesColumns.php:29
+msgid "Autoloaded options (bytes)"
+msgstr "Options chargées automatiquement (octets)"
+
+#: includes/Export/SitesColumns.php:30
+msgid "Last activity (UTC)"
+msgstr "Dernière activité (UTC)"
+
+#: includes/Export/SitesColumns.php:31
+msgid "Alert level"
+msgstr "Niveau d’alerte"
+
+#: includes/Export/SitesColumns.php:34
+msgid "Content types status"
+msgstr "État des types de contenu"
+
+#: includes/Export/SitesColumns.php:35
+msgid "Analysed (UTC)"
+msgstr "Analysé le (UTC)"
+
+#: includes/Export/ThemesExport.php:19
+msgid "Theme folder"
+msgstr "Dossier du thème"
+
+#: includes/Export/ThemesExport.php:24
+msgid "Active theme of (sites)"
+msgstr "Thème actif de (sites)"
+
+#: includes/Export/ThemesExport.php:25
+msgid "Parent of the active theme of (sites)"
+msgstr "Parent du thème actif de (sites)"
+
+#: includes/Install/LegacyMigration.php:239
+msgid "Network Plugin Utilities 1.x is still loaded. Remove it: Multisite Radar replaces it and has taken over its settings."
+msgstr "Network Plugin Utilities 1.x est toujours chargée. Supprimez-la : Multisite Radar la remplace et a repris ses réglages."
+
+#: includes/Plugin.php:264
+msgid "Multisite Radar requires a WordPress Multisite network. It does nothing on a single site."
+msgstr "Multisite Radar nécessite un réseau WordPress Multisite et n’a aucun effet sur un site unique."
 
 #: includes/Query/EventsQuery.php:178
 msgid "Site created."
@@ -3169,6 +3231,15 @@ msgstr "Ouvrir Multisite Radar : %s"
 msgid "Only changes since this date."
 msgstr "Uniquement les changements depuis cette date."
 
+#: includes/Rest/PluginsController.php:86
+msgid "This plugin is neither installed nor active on any site."
+msgstr "Cette extension n’est ni installée ni active sur aucun site."
+
+#: includes/Rest/PreferencesController.php:68
+#: includes/Rest/SettingsController.php:68
+msgid "Expected a JSON object."
+msgstr "Un objet JSON est attendu."
+
 #: includes/Rest/ReportsController.php:103
 msgid "Your account has no valid e-mail address."
 msgstr "Votre compte n’a pas d’adresse e-mail valide."
@@ -3177,97 +3248,124 @@ msgstr "Votre compte n’a pas d’adresse e-mail valide."
 msgid "The e-mail could not be sent. Check the e-mail settings of the server."
 msgstr "L’e-mail n’a pas pu être envoyé. Vérifiez les réglages e-mail du serveur."
 
-#: build/admin/settings.js:2
-msgid "Offers the read-only abilities of Multisite Radar (network summary, sites, plugin and theme usage, alerts, recent changes) to AI assistants connected with the MCP Adapter plugin. They act as the connected user, who needs the same rights as for these pages."
-msgstr "Propose les outils en lecture seule de Multisite Radar (synthèse du réseau, sites, utilisation des extensions et des thèmes, alertes, derniers changements) aux assistants IA connectés par l’extension MCP Adapter. Ils agissent au nom de l’utilisateur connecté, qui a besoin des mêmes droits que pour ces pages."
+#: includes/Rest/ScanController.php:166
+msgid "None of the requested sites belongs to this network."
+msgstr "Aucun des sites demandés n’appartient à ce réseau."
 
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "No change of this kind recorded yet."
-msgstr "Aucun changement de ce type n’a encore été enregistré."
-
-#: build/admin/alerts.js:17
-#: build/admin/overview.js:2
-#: build/admin/reports.js:2
-#: build/admin/sites.js:17
-msgid "No figures for this period."
-msgstr "Aucun relevé pour cette période."
-
-#: build/admin/overview.js:11
-#: build/admin/sites.js:25
-msgid "An analysis is already running. Select the sites again once it is complete."
-msgstr "Une analyse est déjà en cours. Sélectionnez de nouveau les sites une fois qu’elle est terminée."
-
-#: build/admin/settings.js:2
-msgid "Older changes are deleted every day. While the weekly e-mail summary is on, the changes of its last 7 days are always kept."
-msgstr "Les changements plus anciens sont supprimés chaque jour. Tant que le récapitulatif hebdomadaire par e-mail est activé, les changements de ses 7 derniers jours sont toujours conservés."
+#: includes/Rest/SitesController.php:169
+msgid "Sites analysed, with an activity date, and no activity since this date."
+msgstr "Sites analysés, ayant une date d’activité, et sans activité depuis cette date."
 
 #: includes/Rest/SitesMenuController.php:88
 msgid "The network sites menu is disabled."
 msgstr "Le menu des sites du réseau est désactivé."
 
-#: build/admin/users.js:1
-msgid "Loading the account…"
-msgstr "Chargement du compte…"
-
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-msgid "First and last name"
-msgstr "Prénom et nom"
-
-#: build/admin/users.js:1
-#: build/admin/users.js:4
-msgid "Email"
-msgstr "E-mail"
-
-#. translators: %s: number of published posts.
-#: build/admin/users.js:2
-#, js-format
-msgid "%s published"
-msgid_plural "%s published"
-msgstr[0] "%s publié"
-msgstr[1] "%s publiés"
-
-#. translators: %d: number of sites not listed.
-#: build/admin/users.js:3
-#, js-format
-msgid "And %d more site."
-msgid_plural "And %d more sites."
-msgstr[0] "Et %d autre site."
-msgstr[1] "Et %d autres sites."
-
-#. translators: 1: role name, 2: number of sites.
-#: build/admin/users.js:4
-#, js-format
-msgid "%1$s on %2$d site"
-msgid_plural "%1$s on %2$d sites"
-msgstr[0] "%1$s sur %2$d site"
-msgstr[1] "%1$s sur %2$d sites"
-
-#: build/admin/users.js:4
-msgid "Public name"
-msgstr "Nom public"
-
-#: build/admin/users.js:4
-msgid "View the account"
-msgstr "Voir le compte"
-
-#: build/admin/users.js:4
-msgid "Account"
-msgstr "Compte"
-
-#. translators: %s: version number, such as 2.0.0-rc.2.
-#: includes/Admin/Menu.php:104
-#, php-format
-msgid "%s · pre-release"
-msgstr "%s · version préliminaire"
-
-#: includes/Admin/Privacy.php:22
-msgid "Multisite Radar is an audit tool for network administrators. It collects no data from visitors and makes no external requests. To build its inventory of the network, it keeps in the network database a copy of data that WordPress already holds: for each site, the user IDs and logins of up to 50 administrators and editors, and the number of users per role. It also keeps, for each site, the number of published posts of each author. This copy is refreshed in the background and deleted when the plugin is uninstalled. When a user account is deleted, the sites it belonged to are analysed again. Its Users screen shows the e-mail address of each account to the network administrators who can manage users; it is read from WordPress, never copied. It also keeps a history of the changes of the network (sites created or deleted, plugins and themes, alerts) and daily figures of each site, for the retention period set in its settings. If the weekly e-mail summary is enabled, the addresses of its recipients are kept in the plugin settings and used only to send it; the network administrators who can change these settings can read them."
-msgstr "Multisite Radar est un outil d’audit destiné aux administrateurs du réseau. Il ne collecte aucune donnée sur les visiteurs et n’effectue aucune requête externe. Pour dresser l’inventaire du réseau, il conserve dans la base de données du réseau une copie de données que WordPress détient déjà : pour chaque site, les ID et les identifiants de connexion de 50 administrateurs et éditeurs au plus, ainsi que le nombre de comptes par rôle. Il conserve aussi, pour chaque site, le nombre de contenus publiés par chaque auteur. Cette copie est actualisée en arrière-plan et supprimée lors de la désinstallation de l’extension. Lorsqu’un compte est supprimé, les sites auxquels il appartenait sont analysés de nouveau. Son écran Comptes affiche l’adresse e-mail de chaque compte aux administrateurs du réseau qui peuvent gérer les utilisateurs ; elle est lue dans WordPress, jamais copiée. Il conserve aussi un historique des changements du réseau (sites créés ou supprimés, extensions et thèmes, alertes) et des relevés quotidiens de chaque site, pendant la durée de rétention définie dans ses réglages. Si le récapitulatif hebdomadaire par e-mail est activé, les adresses de ses destinataires sont conservées dans les réglages de l’extension et servent uniquement à l’envoyer ; les administrateurs du réseau qui peuvent modifier ces réglages peuvent les lire."
+#: includes/Rest/ThemesController.php:87
+msgid "This theme is neither installed nor used by any site."
+msgstr "Ce thème n’est ni installé ni utilisé par aucun site."
 
 #: includes/Rest/UsersController.php:125
 msgid "Account not found."
 msgstr "Compte introuvable."
+
+#: includes/Scan/Queue.php:72
+msgid "Every five minutes (Multisite Radar)"
+msgstr "Toutes les cinq minutes (Multisite Radar)"
+
+#: includes/Settings/Settings.php:176
+msgid "Invalid settings."
+msgstr "Réglages non valides."
+
+#. translators: %s: alert rule identifier.
+#: includes/Settings/SettingsUpdater.php:35
+#, php-format
+msgid "Unknown alert rule: %s"
+msgstr "Règle d’alerte inconnue : %s"
+
+#: includes/SitesMenu/NavMenu.php:40
+msgid "Network sites"
+msgstr "Sites du réseau"
+
+#: includes/SitesMenu/NavMenu.php:51
+msgid "No public site in this network."
+msgstr "Aucun site public dans ce réseau."
+
+#: includes/SitesMenu/NavMenu.php:78
+msgid "Add to Menu"
+msgstr "Ajouter au menu"
+
+#: includes/SitesMenu/NavMenu.php:91
+msgid "Network site"
+msgstr "Site du réseau"
+
+#: includes/SitesMenu/NavMenu.php:114
+msgid "This network site is no longer public: the item is hidden from visitors."
+msgstr "Ce site du réseau n’est plus public : l’élément est masqué aux visiteurs."
+
+#: includes/SitesMenu/NavMenu.php:115
+msgid "Links to a network site: the address follows the site and cannot be edited; the label can."
+msgstr "Lien vers un site du réseau : l’adresse suit le site et n’est pas modifiable ; le libellé, lui, l’est."
+
+#. translators: %d: HTTP status code, such as 404.
+#: includes/Updates/ReleaseFeed.php:104
+#, php-format
+msgid "The update server answered with HTTP status %d."
+msgstr "Le serveur de mises à jour a répondu avec le code HTTP %d."
+
+#: includes/Updates/ReleaseFeed.php:108
+#: includes/Updates/ReleaseFeed.php:120
+msgid "The update server did not send a valid release description."
+msgstr "Le serveur de mises à jour n’a pas envoyé de description de version valide."
+
+#: includes/Updates/ReleaseFeed.php:124
+msgid "The update server announced a package hosted outside of its release folder."
+msgstr "Le serveur de mises à jour a annoncé un paquet hébergé hors de son dossier de versions."
+
+#: includes/Updates/Updater.php:154
+msgid "Check for updates"
+msgstr "Rechercher les mises à jour"
+
+#: includes/Updates/Updater.php:160
+msgid "Sorry, you are not allowed to update plugins."
+msgstr "Désolé, vous n’avez pas l’autorisation de mettre à jour les extensions."
+
+#. translators: %s: error message.
+#: includes/Updates/Updater.php:184
+#, php-format
+msgid "Multisite Radar could not check for updates: %s"
+msgstr "Multisite Radar n’a pas pu rechercher les mises à jour : %s"
+
+#. translators: %s: version number.
+#: includes/Updates/Updater.php:188
+#, php-format
+msgid "Multisite Radar %s is available."
+msgstr "Multisite Radar %s est disponible."
+
+#: includes/Updates/Updater.php:197
+msgid "The packages distributed by ADJUVANS make one exception: twice a day, and when a network administrator asks for it, WordPress asks repo.adjuvans.fr whether a new version of Multisite Radar exists. The request carries the usual WordPress user agent, which contains the WordPress version and the address of the network; nothing else is sent. The package published on WordPress.org does not include this check."
+msgstr "Les paquets distribués par ADJUVANS font une exception : deux fois par jour, et quand un administrateur du réseau le demande, WordPress demande à repo.adjuvans.fr si une nouvelle version de Multisite Radar existe. La requête porte l’agent utilisateur habituel de WordPress, qui contient la version de WordPress et l’adresse du réseau ; rien d’autre n’est envoyé. Le paquet publié sur WordPress.org ne comprend pas ce contrôle."
+
+#: build/blocks/sites-list/block.json
+msgctxt "block title"
+msgid "Network sites"
+msgstr "Sites du réseau"
+
+#: build/blocks/sites-list/block.json
+msgctxt "block description"
+msgid "The public sites of the network, as a list of links."
+msgstr "Les sites publics du réseau, sous forme de liste de liens."
+
+#: build/blocks/sites-list/block.json
+msgctxt "block keyword"
+msgid "multisite"
+msgstr "multisite"
+
+#: build/blocks/sites-list/block.json
+msgctxt "block keyword"
+msgid "network"
+msgstr "réseau"
+
+#: build/blocks/sites-list/block.json
+msgctxt "block keyword"
+msgid "sites"
+msgstr "sites"

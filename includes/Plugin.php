@@ -71,6 +71,9 @@ use MultisiteRadar\Storage\ExtensionsRepository;
 use MultisiteRadar\Storage\SitesRepository;
 use MultisiteRadar\Storage\SnapshotsRepository;
 use MultisiteRadar\Storage\UsersRepository;
+use MultisiteRadar\Updates\ReleaseFeed;
+use MultisiteRadar\Updates\Updater;
+use MultisiteRadar\Updates\UpdatesController;
 
 /**
  * Conteneur : construit les services à la demande et branche les hooks.
@@ -161,6 +164,10 @@ final class Plugin {
 
 	private ?SitesMenuModule $sites_menu = null;
 
+	private ?Updater $updater = null;
+
+	private bool $updater_resolved = false;
+
 	public static function instance(): self {
 		if ( null === self::$instance ) {
 			self::$instance = new self();
@@ -190,6 +197,9 @@ final class Plugin {
 		add_action( 'wp_abilities_api_categories_init', [ $this, 'register_ability_category' ] );
 		add_action( 'wp_abilities_api_init', [ $this, 'register_abilities' ] );
 		$this->legacy()->register();
+		if ( null !== $this->updater() ) {
+			$this->updater()->register();
+		}
 
 		if ( is_admin() ) {
 			$this->export()->register();
@@ -229,6 +239,9 @@ final class Plugin {
 			new ReportsController( $this->trends_query(), $this->digest() ),
 			new PreferencesController( $this->preferences() ),
 		];
+		if ( null !== $this->updater() ) {
+			$controllers[] = new UpdatesController( $this->updater() );
+		}
 		foreach ( $controllers as $controller ) {
 			$controller->register_routes();
 		}
@@ -450,7 +463,7 @@ final class Plugin {
 	}
 
 	public function assets(): Assets {
-		return $this->assets ??= new Assets( $this->admin_menu(), $this->preferences(), MSRADAR_DIR . 'build/', MSRADAR_URL . 'build/' );
+		return $this->assets ??= new Assets( $this->admin_menu(), $this->preferences(), MSRADAR_DIR . 'build/', MSRADAR_URL . 'build/', $this->updater() );
 	}
 
 	public function footer(): Footer {
@@ -458,6 +471,22 @@ final class Plugin {
 	}
 
 	public function privacy(): Privacy {
-		return $this->privacy ??= new Privacy();
+		return $this->privacy ??= new Privacy( null !== $this->updater() ? [ Updater::privacy_text() ] : [] );
+	}
+
+	/**
+	 * Mises à jour depuis le dépôt de releases ADJUVANS. Null dans le paquet WordPress.org, qui n'a pas le dossier
+	 * includes/Updates/ (bin/package.sh), ou quand MSRADAR_UPDATES vaut false dans wp-config.php.
+	 * MSRADAR_UPDATE_URL remplace l'adresse de releases.json (dépôt de test).
+	 */
+	public function updater(): ?Updater {
+		if ( ! $this->updater_resolved ) {
+			$this->updater_resolved = true;
+			if ( class_exists( Updater::class ) && ( ! defined( 'MSRADAR_UPDATES' ) || MSRADAR_UPDATES ) ) {
+				$url           = defined( 'MSRADAR_UPDATE_URL' ) ? (string) MSRADAR_UPDATE_URL : ReleaseFeed::URL;
+				$this->updater = new Updater( new ReleaseFeed( $url ) );
+			}
+		}
+		return $this->updater;
 	}
 }

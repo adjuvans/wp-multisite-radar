@@ -24,9 +24,13 @@ Abilities (Abilities API de WordPress, lecture seule, droit `msradar_view`) : `m
 - Spec : `docs/superpowers/specs/2026-10-01-multisite-radar-v2-design.md`
 - Plans : `docs/superpowers/plans/`
 
-## Publication sur WordPress.org
+## Distribution
 
-- `readme.txt` est la page du plugin sur WordPress.org ; `npm run readme:check` le vérifie (CI et `make lint`).
+Les versions sont publiées sur le dépôt de releases ADJUVANS, `https://repo.adjuvans.fr/wp-multisite-radar/` (`make release`). Les sites qui ont installé ce paquet se mettent à jour comme pour tout plugin : l'en-tête `Update URI` du plugin désigne ce dépôt, et `includes/Updates/` répond à WordPress avec son `releases.json`. « Rechercher les mises à jour maintenant » (Réglages) et « Rechercher les mises à jour » (ligne du plugin, extensions du réseau) forcent le contrôle.
+
+La publication sur WordPress.org reste prête, en sommeil : `make dist-wporg` produit un paquet sans `includes/Updates/` ni `Update URI`, le seul que vérifie Plugin Check.
+
+- `readme.txt` est la page du plugin sur WordPress.org et la source de la modale « Voir les détails » ; `npm run readme:check` le vérifie (CI et `make lint`).
 - `.wordpress-org/` contient l'icône, la bannière et les captures, publiées dans le dossier `assets` du SVN et jamais dans le zip. `npm run wporg:assets` régénère l'icône et la bannière depuis `bin/wporg-assets/`. `npm run screenshots:seed` puis `npm run screenshots` (wp-env démarré) régénèrent les captures.
 - Procédure complète : `docs/release.md`.
 
@@ -37,27 +41,21 @@ Le `Makefile` regroupe les commandes ci-dessous (`make` seul affiche l'aide) :
 ```bash
 make install          # dépendances npm et Composer
 make i18n             # catalogue .pot, vérification et compilation des traductions (WP-CLI)
-make dist             # dist/multisite-radar-<version>.zip, filtré par .distignore
-make plugin-check     # Plugin Check (wp-env démarré) sur les fichiers du paquet : zéro erreur et zéro avertissement
+make dist             # paquet ADJUVANS : dist/multisite-radar-<version>.zip et son .sha256
+make dist-wporg       # paquet WordPress.org, sans l'updater : dist/wporg/multisite-radar-<version>.zip
+make plugin-check     # Plugin Check (wp-env démarré) sur le paquet WordPress.org : zéro erreur et zéro avertissement
+make release DRY=1    # publication sur repo.adjuvans.fr, simulée ; sans DRY, demande « oui »
 make check            # lint + tests PHPUnit et Vitest
 make e2e WP_ENV_PORT=8890   # bout en bout ; make e2e-stop pour arrêter wp-env
 make bench            # banc de performance (BENCH_DB_*, BENCH_SITES=1000) ; résultats dans docs/benchmarks.md
 make version VERSION=2.0.0  # en-tête, constante, readme.txt, package.json et lock
 ```
 
-Le zip de `make dist` contient le même arbre que celui validé par Plugin Check en CI. `npm run plugin-zip` appelle `make dist`.
+Le paquet WordPress.org contient le même arbre que celui validé par Plugin Check en CI ; le paquet ADJUVANS y ajoute `includes/Updates/` et l'en-tête `Update URI`. `npm run plugin-zip` appelle `make dist`.
 
 Traductions : les textes source sont en anglais ; `languages/multisite-radar-fr_FR.po` fournit le français. `make i18n` régénère `languages/multisite-radar.pot` à partir du PHP et du JS compilé, y compris les textes de DataViews, fusionne les `.po`, puis compile les fichiers chargés par WordPress (`.mo`, `.l10n.php`, `.json`, non versionnés). Il échoue tant qu'une chaîne n'est pas traduite : la compléter dans le `.po` et relancer. `make dist` passe par la même étape.
 
-Déploiement FTP (requiert `lftp`) : copier `.env.example` en `.env`, puis renseigner les accès de test et de production.
-
-```bash
-make deploy-test DRY_RUN=1  # simulation : liste ce qui serait envoyé ou supprimé
-make deploy-test            # envoie le plugin sur le serveur de test
-make deploy-prod            # idem en production, après avoir tapé « prod »
-```
-
-Le plugin est envoyé dans un dossier caché (`.multisite-radar-new`), puis échangé par renommage avec la version en place : le site ne voit jamais un plugin à moitié copié. Si l'envoi échoue, la version en place reste intacte.
+Publication (requiert `lftp`) : `make env` crée `.env` à partir de `.env.example`, puis renseigner le bloc `REPO_*`. Procédure complète, garde-fous et dépannage : `docs/release.md`.
 
 ```bash
 composer install

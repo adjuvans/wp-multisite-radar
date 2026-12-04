@@ -2,20 +2,20 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Multisite Radar 2.0.0-rc.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/multisite-radar\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-05T18:53:52+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-04T10:24:51+00:00\n"
+"Project-Id-Version: Multisite Radar 2.0.0-rc.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/multisite-radar\n"
 "X-Domain: multisite-radar\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:3
 #: includes/Abilities/Registrar.php:46
 #: includes/Admin/Menu.php:57
 #: includes/Admin/Menu.php:82
@@ -24,22 +24,22 @@ msgid "Multisite Radar"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:4
 msgid "https://github.com/adjuvans/wp-multisite-radar"
 msgstr ""
 
 #. Description of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:5
 msgid "Network-wide audit for WordPress Multisite: sites, content types, users, plugins, themes and health alerts."
 msgstr ""
 
 #. Author of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:9
 msgid "ADJUVANS"
 msgstr ""
 
 #. Author URI of the plugin
-#: multisite-radar.php
+#: multisite-radar.php:10
 msgid "https://adjuvans.fr"
 msgstr ""
 
@@ -808,7 +808,7 @@ msgid "Extensions"
 msgstr ""
 
 #: build/admin/alerts.js:24
-#: build/admin/settings.js:3
+#: build/admin/settings.js:8
 #: build/admin/sites.js:24
 msgid "History"
 msgstr ""
@@ -1785,7 +1785,7 @@ msgid "%1$d of %2$d sites analysed"
 msgstr ""
 
 #: build/admin/overview.js:5
-#: build/admin/settings.js:3
+#: build/admin/settings.js:8
 msgid "Analysis"
 msgstr ""
 
@@ -2127,12 +2127,12 @@ msgid "Loading the settings…"
 msgstr ""
 
 #: build/admin/reports.js:4
-#: build/admin/settings.js:3
+#: build/admin/settings.js:8
 msgid "Settings saved."
 msgstr ""
 
 #: build/admin/reports.js:4
-#: build/admin/settings.js:3
+#: build/admin/settings.js:8
 msgid "The settings could not be saved."
 msgstr ""
 
@@ -2253,15 +2253,74 @@ msgstr ""
 msgid "Loading alert rules…"
 msgstr ""
 
-#: build/admin/settings.js:3
+#. translators: %s: error message.
+#: build/admin/settings.js:4
+#, js-format
+msgid "The last check failed: %s"
+msgstr ""
+
+#. translators: %s: version number.
+#: build/admin/settings.js:5
+#, js-format
+msgid "Version %s is available."
+msgstr ""
+
+#: build/admin/settings.js:5
+msgid "Go to the updates screen"
+msgstr ""
+
+#: build/admin/settings.js:5
+#: includes/Updates/Updater.php:190
+msgid "Multisite Radar is up to date."
+msgstr ""
+
+#: build/admin/settings.js:5
+msgid "Updates"
+msgstr ""
+
+#. translators: %s: version number.
+#: build/admin/settings.js:6
+#, js-format
+msgid "Installed version: %s"
+msgstr ""
+
+#. translators: %s: version number, or "unknown".
+#: build/admin/settings.js:7
+#, js-format
+msgid "Latest published version: %s"
+msgstr ""
+
+#: build/admin/settings.js:7
+msgid "unknown"
+msgstr ""
+
+#. translators: %s: date and time, or "never".
+#: build/admin/settings.js:8
+#, js-format
+msgid "Last check: %s"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "never"
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "The check for updates could not run."
+msgstr ""
+
+#: build/admin/settings.js:8
+msgid "Check for updates now"
+msgstr ""
+
+#: build/admin/settings.js:8
 msgid "Network sites menu"
 msgstr ""
 
-#: build/admin/settings.js:3
+#: build/admin/settings.js:8
 msgid "Integrations"
 msgstr ""
 
-#: build/admin/settings.js:3
+#: build/admin/settings.js:8
 msgid "Save settings"
 msgstr ""
 
@@ -2610,7 +2669,7 @@ msgstr ""
 msgid "Read-only audit of the sites, plugins, themes and alerts of this multisite network."
 msgstr ""
 
-#: includes/Admin/Assets.php:146
+#: includes/Admin/Assets.php:153
 msgid "Multisite Radar: the interface files are missing. Run \"npm install && npm run build\" in the plugin folder, or install a release package."
 msgstr ""
 
@@ -2664,7 +2723,7 @@ msgstr ""
 msgid "%s · pre-release"
 msgstr ""
 
-#: includes/Admin/Privacy.php:22
+#: includes/Admin/Privacy.php:34
 msgid "Multisite Radar is an audit tool for network administrators. It collects no data from visitors and makes no external requests. To build its inventory of the network, it keeps in the network database a copy of data that WordPress already holds: for each site, the user IDs and logins of up to 50 administrators and editors, and the number of users per role. It also keeps, for each site, the number of published posts of each author. This copy is refreshed in the background and deleted when the plugin is uninstalled. When a user account is deleted, the sites it belonged to are analysed again. Its Users screen shows the e-mail address of each account to the network administrators who can manage users; it is read from WordPress, never copied. It also keeps a history of the changes of the network (sites created or deleted, plugins and themes, alerts) and daily figures of each site, for the retention period set in its settings. If the weekly e-mail summary is enabled, the addresses of its recipients are kept in the plugin settings and used only to send it; the network administrators who can change these settings can read them."
 msgstr ""
 
@@ -2985,7 +3044,7 @@ msgstr ""
 msgid "Network Plugin Utilities 1.x is still loaded. Remove it: Multisite Radar replaces it and has taken over its settings."
 msgstr ""
 
-#: includes/Plugin.php:251
+#: includes/Plugin.php:264
 msgid "Multisite Radar requires a WordPress Multisite network. It does nothing on a single site."
 msgstr ""
 
@@ -3245,6 +3304,45 @@ msgstr ""
 
 #: includes/SitesMenu/NavMenu.php:115
 msgid "Links to a network site: the address follows the site and cannot be edited; the label can."
+msgstr ""
+
+#. translators: %d: HTTP status code, such as 404.
+#: includes/Updates/ReleaseFeed.php:104
+#, php-format
+msgid "The update server answered with HTTP status %d."
+msgstr ""
+
+#: includes/Updates/ReleaseFeed.php:108
+#: includes/Updates/ReleaseFeed.php:120
+msgid "The update server did not send a valid release description."
+msgstr ""
+
+#: includes/Updates/ReleaseFeed.php:124
+msgid "The update server announced a package hosted outside of its release folder."
+msgstr ""
+
+#: includes/Updates/Updater.php:154
+msgid "Check for updates"
+msgstr ""
+
+#: includes/Updates/Updater.php:160
+msgid "Sorry, you are not allowed to update plugins."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/Updates/Updater.php:184
+#, php-format
+msgid "Multisite Radar could not check for updates: %s"
+msgstr ""
+
+#. translators: %s: version number.
+#: includes/Updates/Updater.php:188
+#, php-format
+msgid "Multisite Radar %s is available."
+msgstr ""
+
+#: includes/Updates/Updater.php:197
+msgid "The packages distributed by ADJUVANS make one exception: twice a day, and when a network administrator asks for it, WordPress asks repo.adjuvans.fr whether a new version of Multisite Radar exists. The request carries the usual WordPress user agent, which contains the WordPress version and the address of the network; nothing else is sent. The package published on WordPress.org does not include this check."
 msgstr ""
 
 #: build/blocks/sites-list/block.json

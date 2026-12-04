@@ -8,13 +8,25 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Privacy {
 
+	/**
+	 * @var string[]
+	 */
+	private array $extra;
+
+	/**
+	 * @param string[] $extra Paragraphes ajoutés au texte commun (mises à jour du paquet ADJUVANS).
+	 */
+	public function __construct( array $extra = [] ) {
+		$this->extra = $extra;
+	}
+
 	public function register(): void {
 		add_action( 'admin_init', [ $this, 'add_policy_content' ] );
 	}
 
 	public function add_policy_content(): void {
 		if ( function_exists( 'wp_add_privacy_policy_content' ) ) {
-			wp_add_privacy_policy_content( 'Multisite Radar', wp_kses_post( wpautop( self::text(), false ) ) );
+			wp_add_privacy_policy_content( 'Multisite Radar', wp_kses_post( wpautop( implode( "\n\n", array_merge( [ self::text() ], $this->extra ) ), false ) ) );
 		}
 	}
 

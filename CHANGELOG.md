@@ -1,5 +1,19 @@
 # Changelog — Multisite Radar
 
+## [2.0.0-rc.3] - 2026-12-04
+
+### Distribution par le dépôt ADJUVANS
+- Les versions sont publiées sur `repo.adjuvans.fr/wp-multisite-radar/` (`make release`) et les sites se mettent à jour comme pour tout plugin : écran « Mises à jour » du réseau, mise à jour en un clic ou automatique, « Voir les détails » avec le journal des modifications. Le plugin s'appuie sur l'en-tête `Update URI` et le filtre `update_plugins_repo.adjuvans.fr` ; la réponse du dépôt est gardée 12 heures (1 heure après un échec), et le paquet doit être servi en HTTPS depuis le dossier de `releases.json`.
+- Recherche immédiate : carte « Mises à jour » des réglages (versions installée et publiée, date du dernier contrôle, bouton « Rechercher les mises à jour ») et lien « Rechercher les mises à jour » sous le plugin, dans les extensions du réseau. REST : `GET /updates`, `POST /updates/check` (droit `update_plugins`).
+- `MSRADAR_UPDATES` à `false` coupe la recherche ; `MSRADAR_UPDATE_URL` désigne un autre `releases.json`.
+- Le texte de confidentialité et le readme signalent la requête vers `repo.adjuvans.fr`.
+
+### Outillage de publication
+- Fin du déploiement FTP sur des sites (`make deploy-test`, `make deploy-prod`, `bin/deploy.sh`).
+- Deux paquets : `make dist` (ADJUVANS, avec l'updater) et `make dist-wporg` (WordPress.org, sans `includes/Updates/` ni `Update URI`, vérifié par `bin/package.sh`). Plugin Check, en CI et par `make plugin-check`, porte sur le paquet WordPress.org. Chaque ZIP a son `.sha256`.
+- `make release` : paquet, `dist/releases.json` tiré de `readme.txt` (`bin/release-json.mjs`), puis envoi par lftp du ZIP, de son sha256, des images et de `releases.json` en dernier ; confirmation « oui », arbre Git propre et tag `vX.Y.Z` sur HEAD exigés ; `DRY=1` simule. `make release-init` crée le dossier du dépôt et son `.htaccess`.
+- `.env` : un seul bloc `REPO_*` (`make env`) ; `make help` en sections ; `make test-release` teste les paquets et la publication contre un FTP local, aussi en CI.
+
 ## [2.0.0-rc.2] - 2026-10-05
 
 ### Remarques de la recette de la rc.1

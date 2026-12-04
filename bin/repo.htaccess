@@ -1,0 +1,48 @@
+# ==============================================================================
+# Multisite Radar - dépôt de releases (repo.adjuvans.fr/wp-multisite-radar/)
+# ==============================================================================
+# Posé une fois par « make release-init » sous le nom .htaccess.
+# ==============================================================================
+
+# Disable directory listing
+Options -Indexes
+
+# Deny access to hidden files (except .htaccess)
+<FilesMatch "^\.(?!htaccess)">
+    Require all denied
+</FilesMatch>
+
+# Allow only specific file types
+<FilesMatch "\.(?!(zip|json|png|jpg|jpeg|gif|sha256)$)[^.]*$">
+    Require all denied
+</FilesMatch>
+
+# Protect sensitive files
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op])|~)$">
+    Require all denied
+</FilesMatch>
+
+# CORS headers for releases.json (allow WordPress to fetch)
+<FilesMatch "releases\.json$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET"
+    Header set Cache-Control "public, max-age=3600"
+</FilesMatch>
+
+# Cache headers for static assets
+<FilesMatch "\.(zip|sha256)$">
+    Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+
+<FilesMatch "\.(png|jpg|jpeg|gif)$">
+    Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+
+# Security headers
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+
+# Prevent PHP execution (if applicable)
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
