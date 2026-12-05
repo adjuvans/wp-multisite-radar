@@ -24,7 +24,7 @@ The first screen is a cockpit:
 
 * Five tiles: sites analysed, sites with errors, sites with warnings (with a 30-day curve), available updates and unused plugins and themes. Each tile opens the matching list.
 * **Needs attention now**: the three most severe alert rules, with the number of sites for each.
-* **Network map**: one square per site, coloured by its highest alert. A click opens the site.
+* **Network map**: one square per site, with the colour and the shape of its highest alert. A click opens the site.
 * **Network health**: sites by highest alert, and the share of sites without any alert.
 * **Most used plugins** and **Recent changes**.
 * The state of the analysis, with a button to analyse all sites.
