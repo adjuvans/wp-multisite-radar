@@ -484,3 +484,21 @@ test( 'a failed trends read shows a Retry notice and keeps the tiles', async () 
 	).toBeGreaterThanOrEqual( 1 );
 	expect( screen.getByText( '2 awaiting analysis' ) ).toBeInTheDocument();
 } );
+
+test( 'with no plugin in use, the most used plugins box says so in one sentence', () => {
+	renderView( {
+		preload: {
+			[ TOP_PATH ]: {
+				body: [ plugin( 'hello', 'Hello Dolly', 0 ) ],
+				headers: { 'X-WP-Total': '1', 'X-WP-TotalPages': '1' },
+			},
+		},
+	} );
+
+	expect(
+		screen.getByText( 'No analysed site uses a plugin yet.' )
+	).toBeInTheDocument();
+	expect(
+		screen.queryByRole( 'list', { name: 'Most used plugins' } )
+	).toBeNull();
+} );

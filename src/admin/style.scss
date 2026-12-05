@@ -471,11 +471,6 @@ $msradar-initials: (
 	}
 }
 
-.msradar-attention-grid--compact {
-	grid-template-columns: minmax(0, 1fr);
-	margin: 0;
-}
-
 // Ligne d'analyse : les trois faits côte à côte, en colonne sous 782 px.
 .msradar-scan .msradar-facts {
 	grid-template-columns: repeat(3, max-content minmax(0, 1fr));
@@ -1028,6 +1023,12 @@ $msradar-dashes: (
 	list-style: none;
 
 	> li {
+		margin: 0;
+	}
+
+	// Aperçu de la Vue d'ensemble : une colonne, sans marge basse.
+	&--compact {
+		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
 	}
 }
