@@ -1,6 +1,6 @@
 # Multisite Radar
 
-Multisite Radar donne aux administrateurs d'un réseau WordPress multisite une vue de tout le réseau d'un coup d'œil : chaque site, extension, thème et compte, et les sites qui demandent de l'attention. Il ne fait que lire, n'envoie rien à l'extérieur (hors contrôle des mises à jour du paquet ADJUVANS) et analyse le réseau en arrière-plan, par petits lots, sans le ralentir. Il succède à Network Plugin Utilities 1.x.
+Multisite Radar donne aux administrateurs d'un réseau WordPress multisite une vue de tout le réseau d'un coup d'œil : chaque site, extension, thème et compte, et les sites qui demandent de l'attention. Il ne fait que lire et analyse le réseau en arrière-plan, par petits lots, sans le ralentir. Son serveur n'envoie rien à l'extérieur (hors contrôle des mises à jour du paquet ADJUVANS) ; le navigateur de l'administrateur charge les images des écrans : icônes et bannières des extensions (depuis WordPress.org pour celles qui y sont hébergées) et avatars Gravatar, que l'on peut désactiver dans Réglages > Discussion du site principal. Il succède à Network Plugin Utilities 1.x.
 
 - Page du produit : https://adjuvans.fr/produits/multisite-radar/
 - Distribué par le dépôt de releases ADJUVANS ; une version pour WordPress.org est prévue.

@@ -14,7 +14,7 @@ Network-wide audit for WordPress Multisite: sites, content types, users, plugins
 
 Multisite Radar is for the administrators of WordPress Multisite networks. It shows the whole network at a glance: every site, plugin, theme and user account, and the sites that need attention.
 
-It only reads: it never changes a site. The analysis runs in the background, in small batches, so the screens open at once and the network does not slow down, even with thousands of sites. Nothing is sent to external services, apart from the update check of the packages distributed by ADJUVANS (see Privacy).
+It only reads: it never changes a site. The analysis runs in the background, in small batches, so the screens open at once and the network does not slow down, even with thousands of sites. The server sends nothing to external services, apart from the update check of the packages distributed by ADJUVANS. The browser of the administrator loads the images of the screens: plugin icons and banners, from WordPress.org for the plugins hosted there, and Gravatar avatars, which can be turned off in Settings > Discussion of the main site (see Privacy).
 
 Everything lives in Network Admin > Multisite Radar.
 
