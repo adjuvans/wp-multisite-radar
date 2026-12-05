@@ -302,6 +302,25 @@ final class Schemas {
 	}
 
 	/**
+	 * Carte du réseau (OverviewQuery::map()) : chaque case est [ identifiant, nom, gravité de 0 à 3 ].
+	 */
+	public static function overview_map(): array {
+		return self::object(
+			[
+				'sites' => self::list_of(
+					[
+						'type'     => 'array',
+						'items'    => self::type( [ 'integer', 'string' ] ),
+						'minItems' => 3,
+						'maxItems' => 3,
+					]
+				),
+				'total' => self::type( 'integer' ),
+			]
+		);
+	}
+
+	/**
 	 * Séries de TrendsQuery : points du réseau, ou d'un site si « site » n'est pas null.
 	 */
 	public static function trends(): array {

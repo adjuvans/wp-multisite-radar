@@ -31,6 +31,7 @@ use MultisiteRadar\Install\LegacyMigration;
 use MultisiteRadar\Query\AlertsQuery;
 use MultisiteRadar\Query\EventsQuery;
 use MultisiteRadar\Query\InventoryQuery;
+use MultisiteRadar\Query\OverviewQuery;
 use MultisiteRadar\Query\PluginsQuery;
 use MultisiteRadar\Query\ScanStatusQuery;
 use MultisiteRadar\Query\SiteUsersQuery;
@@ -44,6 +45,7 @@ use MultisiteRadar\Rest\AlertRulesController;
 use MultisiteRadar\Rest\AlertsController;
 use MultisiteRadar\Rest\EventsController;
 use MultisiteRadar\Rest\InventoryController;
+use MultisiteRadar\Rest\OverviewController;
 use MultisiteRadar\Rest\PluginsController;
 use MultisiteRadar\Rest\PreferencesController;
 use MultisiteRadar\Rest\ReportsController;
@@ -144,6 +146,8 @@ final class Plugin {
 
 	private ?InventoryQuery $inventory_query = null;
 
+	private ?OverviewQuery $overview_query = null;
+
 	private ?UsersRepository $users_repository = null;
 
 	private ?UsersQuery $users_query = null;
@@ -231,6 +235,7 @@ final class Plugin {
 			new ThemesController( $this->themes_query(), $this->sites_query() ),
 			new UsersController( $this->users_query() ),
 			new InventoryController( $this->inventory_query() ),
+			new OverviewController( $this->overview_query() ),
 			new ScanController( $this->sites(), $this->runner(), $this->queue(), $this->scan_status_query() ),
 			new SettingsController( $this->settings(), $this->settings_updater() ),
 			new AlertsController( $this->alerts_query() ),
@@ -434,6 +439,10 @@ final class Plugin {
 
 	public function inventory_query(): InventoryQuery {
 		return $this->inventory_query ??= new InventoryQuery( $this->plugins_query(), $this->themes_query(), $this->sites() );
+	}
+
+	public function overview_query(): OverviewQuery {
+		return $this->overview_query ??= new OverviewQuery( $this->sites() );
 	}
 
 	public function users_repository(): UsersRepository {

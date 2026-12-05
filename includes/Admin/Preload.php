@@ -29,6 +29,16 @@ final class Preload {
 					]
 				);
 				$paths[] = ViewQuery::path( '/reports/trends', [ 'days' => 30 ] );
+				$paths[] = ViewQuery::path( '/overview/map' );
+				$paths[] = ViewQuery::path(
+					'/plugins',
+					[
+						'order'    => 'desc',
+						'orderby'  => 'sites_count',
+						'page'     => 1,
+						'per_page' => 5,
+					]
+				);
 				break;
 			case 'sites':
 				$paths[] = ViewQuery::path( '/alerts/summary' );

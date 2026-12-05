@@ -52,6 +52,7 @@ final class ItemSchemasTest extends RestTestCase {
 			'inventory summary' => [ '/inventory/summary', false ],
 			'scan status'       => [ '/scan/status', false ],
 			'trends'            => [ '/reports/trends', false ],
+			'overview map'      => [ '/overview/map', false ],
 		];
 	}
 

@@ -29,6 +29,12 @@ final class SitesRepository {
 	];
 
 	/**
+	 * Groupe de cache dont la génération (last_changed) change à chaque écriture d'une ligne : la carte du réseau
+	 * (OverviewQuery) s'y rattache (écart E11 du plan 2.1).
+	 */
+	public const CACHE_GROUP = 'msradar_sites';
+
+	/**
 	 * Colonnes lues par les listes : tout sauf data, le JSON détaillé, lu seulement par find() et find_many().
 	 */
 	private const LIST_COLUMNS = 'site_id, network_id, name, url, siteurl, icon_url, is_public, is_archived, is_spam, is_deleted, theme_stylesheet, theme_template, users_count, admins_count, content_count, media_count, disk_bytes, disk_is_estimate, db_bytes, autoload_bytes, last_activity_gmt, alert_level, alerts_count, alert_rules, registry_status, dirty, dirty_since, scanned_at';
@@ -105,6 +111,7 @@ final class SitesRepository {
 		if ( false === $result ) {
 			throw new \RuntimeException( $wpdb->last_error ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Not output.
 		}
+		self::touch();
 	}
 
 	/**
@@ -126,12 +133,16 @@ final class SitesRepository {
 			],
 			[ 'site_id' => $record->site_id ]
 		);
+		if ( false !== $result ) {
+			self::touch();
+		}
 		return false !== $result;
 	}
 
 	public function delete( int $site_id ): void {
 		global $wpdb;
 		$wpdb->delete( Schema::sites_table(), [ 'site_id' => $site_id ], [ '%d' ] );
+		self::touch();
 	}
 
 	public function insert_pending( int $site_id, int $network_id, string $url ): void {
@@ -146,6 +157,7 @@ final class SitesRepository {
 				self::now()
 			)
 		);
+		self::touch();
 	}
 
 	/**
@@ -155,7 +167,7 @@ final class SitesRepository {
 	 */
 	public function seed_from_blogs( int $network_id ): int {
 		global $wpdb;
-		return (int) $wpdb->query(
+		$inserted = (int) $wpdb->query(
 			$wpdb->prepare(
 				'INSERT IGNORE INTO %i (site_id, network_id, url, dirty, dirty_since) SELECT blog_id, site_id, CONCAT(domain, path), 1, %s FROM %i WHERE site_id = %d',
 				Schema::sites_table(),
@@ -164,13 +176,21 @@ final class SitesRepository {
 				$network_id
 			)
 		);
+		if ( $inserted > 0 ) {
+			self::touch();
+		}
+		return $inserted;
 	}
 
 	public function delete_orphans(): int {
 		global $wpdb;
-		return (int) $wpdb->query(
+		$deleted = (int) $wpdb->query(
 			$wpdb->prepare( 'DELETE s FROM %i s LEFT JOIN %i b ON b.blog_id = s.site_id WHERE b.blog_id IS NULL', Schema::sites_table(), $wpdb->blogs )
 		);
+		if ( $deleted > 0 ) {
+			self::touch();
+		}
+		return $deleted;
 	}
 
 	/**
@@ -385,6 +405,39 @@ final class SitesRepository {
 			),
 			'total' => $total,
 		];
+	}
+
+	/**
+	 * Les sites du réseau pour la carte : identifiant, nom brut et gravité ; par nom, les sites sans nom en dernier ;
+	 * $limit lignes au plus.
+	 *
+	 * @return array<int, array{site_id: int, name: string, alert_level: int}>
+	 * @throws \RuntimeException Si la lecture échoue.
+	 */
+	public function map_rows( int $network_id, int $limit ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT site_id, name, alert_level FROM %i WHERE network_id = %d ORDER BY name = '' ASC, name ASC, site_id ASC LIMIT %d",
+				Schema::sites_table(),
+				$network_id,
+				max( 1, $limit )
+			),
+			ARRAY_A
+		);
+		self::check_read();
+		return array_map(
+			static fn ( array $row ): array => [
+				'site_id'     => (int) $row['site_id'],
+				'name'        => (string) $row['name'],
+				'alert_level' => (int) $row['alert_level'],
+			],
+			(array) $rows
+		);
+	}
+
+	private static function touch(): void {
+		wp_cache_set_last_changed( self::CACHE_GROUP );
 	}
 
 	/**
