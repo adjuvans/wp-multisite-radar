@@ -186,12 +186,12 @@ Deleting the plugin in Network Admin > Plugins removes its tables, its network o
 == Changelog ==
 
 = 2.1.0 =
-* Every site, plugin, theme and account is shown with its icon, screenshot or avatar, or with coloured initials. Your browser loads the images, as on the WordPress screens; the server makes no request for them.
+* Every site, plugin, theme and account is shown with its icon, screenshot or avatar, or with coloured initials. Your browser loads the images, as on the WordPress screens; the server makes no request for them. Site icons appear at the next analysis of each site, or at once with "Analyse all sites".
 * Plugins and themes: a bar shows how many sites use each one, and the badges say on how many sites and to which version.
-* The overview becomes a cockpit: five tiles, what needs attention now, a map of the whole network, network health, the most used plugins and the recent changes.
+* The overview becomes a cockpit: five tiles, what needs attention now, a map of the whole network, network health, the most used plugins and the recent changes. The first tile counts the sites analysed. The "Alerts, last 30 days" chart leaves the overview: the trends stay on the Reports screen.
 * The Alerts screen opens on one card per rule; a click filters the table, a second click removes the filter.
-* The panels of sites, plugins, themes and accounts have an illustrated header, three key figures and sections.
-* The network dashboard widget shows five tiles with icons and the three most severe alert rules.
+* The panels of sites, plugins, themes and accounts have an illustrated header, three key figures and sections. The panel of a site has an "Analyse again" button.
+* The network dashboard widget shows five tiles with icons, and the three most severe alert rules as cards in place of the list of main alerts.
 
 = 2.0.0 =
 First public release, and a complete rewrite of Network Plugin Utilities 1.x.
@@ -207,7 +207,7 @@ First public release, and a complete rewrite of Network Plugin Utilities 1.x.
 == Upgrade Notice ==
 
 = 2.1.0 =
-A visual overhaul: a cockpit overview with a map of the network, one card per alert rule, and images or coloured initials for every site, plugin, theme and account. No new external request.
+A visual overhaul: cockpit overview with a network map, one card per alert rule, images or initials everywhere. The server makes no new request; your browser loads plugin icons and avatars (Gravatar). Site icons appear at the next analysis.
 
 = 2.0.0 =
 Complete rewrite of Network Plugin Utilities 1.x. Remove the 1.x must-use plugin, then network-activate Multisite Radar: its settings and menu items are converted.
