@@ -54,13 +54,12 @@ test( '1. Overview', async ( { admin, page } ) => {
 } );
 
 test( '2. Sites', async ( { admin, page } ) => {
-	// Assez haut pour que les dix lignes et le pied « 10 Items » tiennent sans défilement interne.
-	await page.setViewportSize( { width: 1440, height: 1000 } );
 	await open( admin, page, 'page=multisite-radar-sites' );
+	// Première page des 42 sites de démonstration, pagination comprise : capture de toute la hauteur.
 	await expect(
 		page.locator( '#msradar-app .dataviews-view-table tbody tr' )
-	).toHaveCount( 10 );
-	await shoot( page, 2 );
+	).toHaveCount( 20 );
+	await shoot( page, 2, true );
 } );
 
 test( '3. Side panel of a site, Content tab', async ( { admin, page } ) => {
