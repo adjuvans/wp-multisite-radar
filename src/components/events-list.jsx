@@ -5,7 +5,7 @@ import { __ } from '@wordpress/i18n';
 import { pageUrl } from '../admin/config';
 import { useResource } from '../hooks/use-resource';
 import { buildPath } from '../store/paths';
-import { formatDateTime } from '../utils/format';
+import { formatDateTime, formatRelative } from '../utils/format';
 import ErrorNotice from './error-notice';
 import Pager from './pager';
 import Skeleton from './skeleton';
@@ -101,19 +101,81 @@ function SiteCell( { site } ) {
 }
 
 /**
+ * Phrase d'un changement dans le fil du cockpit, sans répéter la pastille : la règle d'une alerte, rien pour un site
+ * créé ou supprimé (le lien du site suffit), le message complet ailleurs (activation réseau, ancien thème).
+ *
+ * @param {Object} event Changement (GET /events).
+ * @return {string} Phrase, vide s'il n'y a rien à ajouter à la pastille.
+ */
+export function feedText( event ) {
+	switch ( event.type ) {
+		case 'alert_raised':
+		case 'alert_resolved':
+			return event.label;
+		case 'site_created':
+		case 'site_deleted':
+			return '';
+		default:
+			return event.message;
+	}
+}
+
+/**
+ * Fil compact du cockpit (spec 2.1 § 5.1) : une ligne par changement, avec sa pastille, son site, sa date relative
+ * (la date complète en infobulle) et sa phrase.
+ *
+ * @param {Object}        props
+ * @param {Array<Object>} props.events Changements (GET /events).
+ */
+function EventsFeed( { events } ) {
+	const now = new Date();
+	return (
+		<ul className="msradar-feed">
+			{ events.map( ( event ) => {
+				const text = feedText( event );
+				return (
+					<li key={ event.id } className="msradar-feed__item">
+						<span className="msradar-feed__head">
+							<EventBadge type={ event.type } />
+							<span className="msradar-feed__site">
+								<SiteCell site={ event.site } />
+							</span>
+						</span>
+						<time
+							className="msradar-feed__time"
+							dateTime={ event.created_gmt }
+							title={ formatDateTime( event.created_gmt ) }
+						>
+							{ formatRelative( event.created_gmt, now ) }
+						</time>
+						{ text && (
+							<span className="msradar-feed__text">{ text }</span>
+						) }
+					</li>
+				);
+			} ) }
+		</ul>
+	);
+}
+
+/**
  * Le journal des changements (GET /events) : date, site et changement, les plus récents d'abord. La version
- * compacte (Vue d'ensemble, fiche d'un site) n'a ni filtre ni pagination ; la liste d'un site n'a pas de colonne Site.
+ * compacte (fiche d'un site) n'a ni filtre ni pagination ; la liste d'un site n'a pas de colonne Site. Le fil
+ * (cockpit) est une version compacte en liste plutôt qu'en tableau.
  *
  * @param {Object}  props
  * @param {number}  props.site    ID du site, 0 pour tout le réseau.
  * @param {number}  props.perPage Changements par page.
  * @param {boolean} props.compact Sans filtre ni pagination.
+ * @param {boolean} props.feed    Fil compact du cockpit, sans filtre ni pagination.
  */
 export default function EventsList( {
 	site = 0,
 	perPage = 20,
-	compact = false,
+	compact: compactProp = false,
+	feed = false,
 } ) {
+	const compact = compactProp || feed;
 	const typeId = useInstanceId( EventsList, 'msradar-events-type' );
 	// La page suit le site affiché : un autre site repart de la première page, sans lire la page de l'ancien.
 	const [ paging, setPaging ] = useState( { site, page: 1 } );
@@ -165,6 +227,8 @@ export default function EventsList( {
 					: __( 'No change recorded yet.', 'multisite-radar' ) }
 			</p>
 		);
+	} else if ( feed ) {
+		body = <EventsFeed events={ events.data } />;
 	} else {
 		body = (
 			<>

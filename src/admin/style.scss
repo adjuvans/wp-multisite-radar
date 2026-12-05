@@ -618,10 +618,54 @@ $msradar-dashes: (
 	margin: 4px 0 8px;
 }
 
-// Entre 783 et ~1050 px, l'encadré « Derniers changements » du cockpit est plus
-// étroit que le tableau : il défile dans l'encadré plutôt que la page entière.
-.msradar-events-list {
-	overflow-x: auto;
+// Fil des derniers changements du cockpit (src/components/events-list.jsx) :
+// une ligne par changement, pastille et site, date relative à droite, puis la
+// phrase sur toute la largeur. Pas de tableau : rien ne déborde de l'encadré.
+.msradar-feed {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 4px 12px;
+		margin: 0;
+		padding: 10px 0;
+		border-bottom: 1px solid var(--msradar-border);
+
+		&:first-child {
+			padding-top: 0;
+		}
+
+		&:last-child {
+			padding-bottom: 0;
+			border-bottom: 0;
+		}
+	}
+
+	&__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+		min-width: 0;
+	}
+
+	&__site {
+		overflow-wrap: anywhere;
+	}
+
+	&__time {
+		color: var(--msradar-muted);
+		font-size: 12px;
+		white-space: nowrap;
+	}
+
+	&__text {
+		grid-column: 1 / -1;
+		overflow-wrap: anywhere;
+	}
 }
 
 .msradar-events-list .components-base-control {

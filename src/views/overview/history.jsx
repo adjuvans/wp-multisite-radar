@@ -4,7 +4,7 @@ import { pageUrl } from '../../admin/config';
 import EventsList from '../../components/events-list';
 
 /**
- * Les cinq derniers changements du réseau (écart E10 du plan M6).
+ * Les cinq derniers changements du réseau (écart E10 du plan M6), en fil compact (spec 2.1 § 5.1).
  */
 export function RecentChanges() {
 	const reports = pageUrl( 'reports' );
@@ -19,7 +19,7 @@ export function RecentChanges() {
 				) }
 			</CardHeader>
 			<CardBody>
-				<EventsList perPage={ 5 } compact />
+				<EventsList perPage={ 5 } feed />
 			</CardBody>
 		</Card>
 	);

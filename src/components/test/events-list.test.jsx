@@ -1,5 +1,11 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import {
+	fireEvent,
+	render,
+	screen,
+	waitFor,
+	within,
+} from '@testing-library/react';
 import { createRegistry, RegistryProvider } from '@wordpress/data';
 import apiFetch from '@wordpress/api-fetch';
 import { createCoreStore } from '../../store';
@@ -226,4 +232,117 @@ test( 'the full list keeps a plain change column', () => {
 	setup();
 
 	expect( screen.queryByText( 'Plugin activated' ) ).toBeNull();
+} );
+
+const FEED = [
+	...EVENTS,
+	{
+		id: 3,
+		type: 'alert_resolved',
+		site: EVENTS[ 1 ].site,
+		subject: 'hidden_from_search',
+		label: 'Hidden from search engines',
+		message: 'Alert resolved: Hidden from search engines.',
+		created_gmt: '2026-09-08T10:00:00',
+	},
+	{
+		id: 4,
+		type: 'site_created',
+		site: { ...EVENTS[ 1 ].site, id: 6, name: 'Careers' },
+		subject: 'example.test/careers/',
+		label: 'Careers',
+		message: 'Site created.',
+		created_gmt: '2026-09-07T10:00:00',
+	},
+	{
+		id: 5,
+		type: 'theme_switched',
+		site: EVENTS[ 1 ].site,
+		subject: 'twentytwentyfive',
+		label: 'Twenty Twenty-Five',
+		message:
+			'Theme switched from Twenty Twenty-Four to Twenty Twenty-Five.',
+		created_gmt: '2026-09-06T10:00:00',
+	},
+];
+
+function setupFeed() {
+	return setup(
+		FEED,
+		{ perPage: 5, feed: true },
+		'/multisite-radar/v1/events?page=1&per_page=5'
+	);
+}
+
+test( 'the feed of the overview shows one line per change, without table, filter nor pager', () => {
+	setupFeed();
+
+	expect( screen.getAllByRole( 'listitem' ) ).toHaveLength( 5 );
+	expect( screen.queryByRole( 'table' ) ).toBeNull();
+	expect( screen.queryByRole( 'combobox' ) ).toBeNull();
+	expect( screen.queryByRole( 'button', { name: 'Next' } ) ).toBeNull();
+} );
+
+test( 'each line of the feed has the badge of its kind, its site and a relative date', () => {
+	vi.useFakeTimers( { toFake: [ 'Date' ] } );
+	vi.setSystemTime( new Date( '2026-09-10T12:00:00Z' ) );
+	try {
+		setupFeed();
+	} finally {
+		vi.useRealTimers();
+	}
+
+	const [ first, second ] = screen.getAllByRole( 'listitem' );
+	expect( within( first ).getByText( 'Plugin activated' ) ).toHaveClass(
+		'msradar-badge--success'
+	);
+	expect( within( first ).getByText( 'Whole network' ) ).toBeInTheDocument();
+	expect( within( second ).getByText( 'New alert' ) ).toHaveClass(
+		'msradar-badge--warning'
+	);
+	expect(
+		within( second ).getByRole( 'link', { name: 'Blog RH' } )
+	).toHaveAttribute( 'href', expect.stringContaining( 'site=5' ) );
+
+	const time = first.querySelector( 'time' );
+	expect( time ).toHaveAttribute( 'dateTime', '2026-09-10T10:00:00' );
+	expect( time ).toHaveTextContent( /2 hours ago/ );
+	expect( time.getAttribute( 'title' ) ).toMatch( /2026/ );
+} );
+
+test( 'the feed does not repeat the badge in the sentence, and loses no information', () => {
+	setupFeed();
+
+	// Alerte : la pastille dit « New alert », la phrase est la règle.
+	expect( screen.getByText( 'Site without users' ) ).toBeInTheDocument();
+	expect( screen.queryByText( 'New alert: Site without users.' ) ).toBeNull();
+	expect(
+		screen.getByText( 'Hidden from search engines' )
+	).toBeInTheDocument();
+	// Site créé : la pastille et le lien du site suffisent.
+	expect( screen.getByText( 'Site created' ) ).toBeInTheDocument();
+	expect( screen.queryByText( 'Site created.' ) ).toBeNull();
+	expect( screen.getByRole( 'link', { name: 'Careers' } ) ).toBeVisible();
+	// Extension et thème : le message garde l'activation réseau et l'ancien thème.
+	expect(
+		screen.getByText( 'Plugin Akismet network activated.' )
+	).toBeInTheDocument();
+	expect(
+		screen.getByText(
+			'Theme switched from Twenty Twenty-Four to Twenty Twenty-Five.'
+		)
+	).toBeInTheDocument();
+} );
+
+test( 'the full list keeps its table with the date, the site and the whole message', () => {
+	setup();
+
+	expect( screen.getByRole( 'table' ) ).toBeInTheDocument();
+	expect(
+		screen.getAllByRole( 'columnheader' ).map( ( th ) => th.textContent )
+	).toEqual( [ 'Date', 'Site', 'Change' ] );
+	expect(
+		screen.getByText( 'New alert: Site without users.' )
+	).toBeInTheDocument();
+	expect( screen.queryByRole( 'list' ) ).toBeNull();
 } );
