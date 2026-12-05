@@ -12,7 +12,7 @@ const PAD = 2;
  * @param {Object}         props
  * @param {Array<?number>} props.values Valeurs par jour, du plus ancien au plus récent ; null : jour sans relevé.
  * @param {number}         props.days   Durée de la période, en jours.
- * @param {string}         props.tone   accent, error, warning ou info.
+ * @param {string}         props.tone   accent ou warning (les seules teintes de style.scss).
  */
 export default function Sparkline( { values, days, tone = 'accent' } ) {
 	const known = values.filter( ( value ) => typeof value === 'number' );

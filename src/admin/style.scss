@@ -831,16 +831,8 @@ $msradar-dashes: (
 		vector-effect: non-scaling-stroke;
 	}
 
-	&--error polyline {
-		stroke: var(--msradar-error);
-	}
-
 	&--warning polyline {
 		stroke: var(--msradar-warning);
-	}
-
-	&--info polyline {
-		stroke: var(--msradar-info);
 	}
 }
 
