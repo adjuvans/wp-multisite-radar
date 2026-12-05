@@ -17,6 +17,7 @@ import PanelHeader from './panel-header';
  * @param {Element}       props.children      Contenu.
  * @param {?string}       props.banner        Bannière de l'en-tête.
  * @param {?Element}      props.thumb         Vignette de l'en-tête.
+ * @param {?Element}      props.fallbackThumb Vignette de repli de l'en-tête (bannière absente ou en échec).
  * @param {?string}       props.subtitle      Sous-titre de l'en-tête.
  * @param {?Element}      props.badges        Pastilles de l'en-tête.
  * @param {?Element}      props.headerActions Boutons d'action de l'en-tête.
@@ -29,6 +30,7 @@ export default function SidePanel( {
 	children,
 	banner = null,
 	thumb = null,
+	fallbackThumb = null,
 	subtitle = null,
 	badges = null,
 	headerActions = null,
@@ -75,6 +77,7 @@ export default function SidePanel( {
 					titleRef={ heading }
 					banner={ banner }
 					thumb={ thumb }
+					fallbackThumb={ fallbackThumb }
 					subtitle={ subtitle }
 					badges={ badges }
 					actions={ headerActions }

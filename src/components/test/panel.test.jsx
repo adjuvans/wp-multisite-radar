@@ -60,6 +60,33 @@ test( 'a new banner address is tried again after a failure', () => {
 	expect( container.firstChild ).toHaveClass( 'has-banner' );
 } );
 
+test( 'a banner that fails to load gives way to the fallback thumbnail', () => {
+	const { container } = render(
+		<PanelHeader
+			title="Twenty"
+			banner="https://example.test/gone.png"
+			fallbackThumb={ <span className="fallback">TW</span> }
+		/>
+	);
+	expect( container.querySelector( '.fallback' ) ).toBeNull();
+
+	fireEvent.error( container.querySelector( 'img' ) );
+
+	expect( container.querySelector( 'img' ) ).toBeNull();
+	expect( container.querySelector( '.fallback' ) ).toHaveTextContent( 'TW' );
+} );
+
+test( 'without a banner, the fallback thumbnail is shown', () => {
+	const { container } = render(
+		<PanelHeader
+			title="Twenty"
+			fallbackThumb={ <span className="fallback">TW</span> }
+		/>
+	);
+
+	expect( container.querySelector( '.fallback' ) ).toHaveTextContent( 'TW' );
+} );
+
 test( 'KpiTiles writes each figure with its label', () => {
 	render(
 		<KpiTiles

@@ -170,3 +170,20 @@ test( 'the panel of a theme shows its screenshot as a banner and three key figur
 		'1Through a child theme',
 	] );
 } );
+
+test( 'the panel of a theme shows its initials when the screenshot does not load', () => {
+	renderView();
+	fireEvent.click( screen.getByText( 'Parent Theme' ) );
+	const dialog = screen.getByRole( 'dialog', { name: 'Parent Theme' } );
+	const header = dialog.querySelector( '.msradar-panel-header' );
+	expect( header.querySelector( '.msradar-thumb--initials' ) ).toBeNull();
+
+	fireEvent.error( header.querySelector( '.msradar-panel-header__banner' ) );
+
+	expect(
+		header.querySelector( '.msradar-panel-header__banner' )
+	).toBeNull();
+	expect(
+		header.querySelector( '.msradar-thumb--initials' )
+	).toHaveTextContent( 'PT' );
+} );

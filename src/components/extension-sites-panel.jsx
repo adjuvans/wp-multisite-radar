@@ -19,16 +19,17 @@ const PER_PAGE = 20;
  * (GET /plugins/{id}/sites, GET /themes/{stylesheet}/sites), paginés, chacun avec son icône et un lien vers sa fiche.
  *
  * @param {Object}                    props
- * @param {string}                    props.title    Nom du plugin ou du thème.
- * @param {(args: Object) => string}  props.path     Chemin REST d'une page de sites ({ page, per_page }).
- * @param {?string}                   props.note     Précision affichée au-dessus de la liste.
- * @param {(site: Object) => ?string} props.describe Précision sur un site.
- * @param {() => void}                props.onClose  Ferme le panneau.
- * @param {?string}                   props.banner   Bannière de l'en-tête.
- * @param {?Element}                  props.thumb    Vignette de l'en-tête.
- * @param {?string}                   props.subtitle Sous-titre de l'en-tête.
- * @param {?Element}                  props.badges   Pastilles de l'en-tête.
- * @param {?Array}                    props.kpis     Chiffres clés ({ key, label, value }).
+ * @param {string}                    props.title         Nom du plugin ou du thème.
+ * @param {(args: Object) => string}  props.path          Chemin REST d'une page de sites ({ page, per_page }).
+ * @param {?string}                   props.note          Précision affichée au-dessus de la liste.
+ * @param {(site: Object) => ?string} props.describe      Précision sur un site.
+ * @param {() => void}                props.onClose       Ferme le panneau.
+ * @param {?string}                   props.banner        Bannière de l'en-tête.
+ * @param {?Element}                  props.thumb         Vignette de l'en-tête.
+ * @param {?Element}                  props.fallbackThumb Vignette de repli de l'en-tête (bannière absente ou en échec).
+ * @param {?string}                   props.subtitle      Sous-titre de l'en-tête.
+ * @param {?Element}                  props.badges        Pastilles de l'en-tête.
+ * @param {?Array}                    props.kpis          Chiffres clés ({ key, label, value }).
  */
 export default function ExtensionSitesPanel( {
 	title,
@@ -38,6 +39,7 @@ export default function ExtensionSitesPanel( {
 	onClose,
 	banner = null,
 	thumb = null,
+	fallbackThumb = null,
 	subtitle = null,
 	badges = null,
 	kpis = null,
@@ -54,6 +56,7 @@ export default function ExtensionSitesPanel( {
 			onClose={ onClose }
 			banner={ banner }
 			thumb={ thumb }
+			fallbackThumb={ fallbackThumb }
 			subtitle={ subtitle }
 			badges={ badges }
 		>

@@ -24,7 +24,7 @@ export function describeSite( theme, site ) {
 }
 
 /**
- * Panneau d'un thème (spec 2.1 § 7) : capture en bannière (initiales sans capture), version, état et mise à jour ;
+ * Panneau d'un thème (spec 2.1 § 7) : capture en bannière (initiales sans capture ou si elle ne se charge pas), version, état et mise à jour ;
  * chiffres clés : sites, part du réseau (écart E3), sites qui l'utilisent par un thème enfant (écart E5).
  *
  * @param {Object}     props
@@ -39,15 +39,13 @@ export default function ThemePanel( { item, totalSites, onClose } ) {
 			path={ ( args ) => extensionSitesPath( 'themes', item.id, args ) }
 			describe={ ( site ) => describeSite( item, site ) }
 			banner={ item.screenshot_url }
-			thumb={
-				item.screenshot_url ? null : (
-					<Thumb
-						name={ item.name }
-						id={ item.id }
-						size={ 48 }
-						shape="wide"
-					/>
-				)
+			fallbackThumb={
+				<Thumb
+					name={ item.name }
+					id={ item.id }
+					size={ 48 }
+					shape="wide"
+				/>
 			}
 			subtitle={
 				item.version
