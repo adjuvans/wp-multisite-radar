@@ -40,7 +40,9 @@ final class PrivacyTest extends TestCase {
 	public function test_the_text_names_the_images_loaded_by_the_browser(): void {
 		$text = Privacy::text();
 
-		$this->assertStringContainsString( 'served by WordPress.org', $text );
+		$this->assertStringContainsString( 'from the addresses WordPress received with its update checks', $text );
+		$this->assertStringContainsString( 'WordPress.org for the plugins hosted there', $text );
+		$this->assertStringNotContainsString( 'served by WordPress.org', $text );
 		$this->assertStringContainsString( 'served by Gravatar', $text );
 		$this->assertStringContainsString( 'the server makes no request for them', $text );
 	}
