@@ -119,6 +119,7 @@ final class SitesQueryTest extends TestCase {
 		$this->assertSame( 'https://detail.test/wp-admin/', $detail['admin_url'] );
 		$this->assertSame( [ 'file' => 'acme/acme.php', 'name' => 'acme/acme.php', 'version' => '', 'installed' => false ], $detail['extensions']['plugins_local'][0] );
 		$this->assertFalse( $detail['extensions']['theme']['installed'] );
+		$this->assertNull( $detail['extensions']['theme']['screenshot_url'] );
 		$this->assertCount( 3, $detail['post_types'] );
 
 		$this->plugin()->settings()->update( [ 'scan' => [ 'analysis_plugins' => [ 'acme' ] ] ] );
@@ -173,6 +174,7 @@ final class SitesQueryTest extends TestCase {
 
 			$this->assertTrue( $theme['installed'] );
 			$this->assertSame( 'R&D Studio', $theme['name'] );
+			$this->assertStringEndsWith( '/msradar-fixture-theme/screenshot.png', (string) $theme['screenshot_url'] );
 		} finally {
 			$wp_theme_directories = $directories; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restores the test's own change.
 			delete_site_transient( 'theme_roots' );

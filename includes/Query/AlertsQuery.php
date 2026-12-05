@@ -52,11 +52,12 @@ final class AlertsQuery {
 		foreach ( $rules as $id => $rule ) {
 			$config    = $this->evaluator->config( $rule );
 			$by_rule[] = [
-				'rule'     => $id,
-				'label'    => $rule->label(),
-				'severity' => $config['severity'],
-				'enabled'  => $config['enabled'],
-				'count'    => $counts['rules'][ $id ] ?? 0,
+				'rule'        => $id,
+				'label'       => $rule->label(),
+				'description' => $rule->description(),
+				'severity'    => $config['severity'],
+				'enabled'     => $config['enabled'],
+				'count'       => $counts['rules'][ $id ] ?? 0,
 			];
 		}
 

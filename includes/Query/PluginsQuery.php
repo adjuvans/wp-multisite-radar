@@ -79,6 +79,7 @@ final class PluginsQuery {
 		$counts     = $this->extensions->plugin_counts( $network_id );
 		$network    = Fingerprint::network_plugin_files( get_site_option( 'active_sitewide_plugins', [] ) );
 		$updates    = InventoryList::updates( 'update_plugins' );
+		$images     = InventoryList::plugin_images();
 		$total      = $this->sites->count_all( $network_id );
 
 		$files = array_values( array_unique( array_map( 'strval', array_merge( array_keys( $installed ), array_keys( $counts ), $network ) ) ) );
@@ -108,6 +109,8 @@ final class PluginsQuery {
 				'sites_count'    => $sites_count,
 				'status'         => $status,
 				'update_version' => null !== $plugin ? ( $updates[ $file ] ?? null ) : null,
+				'icon_url'       => $images[ $file ]['icon_url'] ?? null,
+				'banner_url'     => $images[ $file ]['banner_url'] ?? null,
 			];
 		}
 		return $items;

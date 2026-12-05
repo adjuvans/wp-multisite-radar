@@ -65,7 +65,7 @@ final class UsersQueryTest extends TestCase {
 		$this->assertSame( [ 'radar_multi', 'radar_nobody', 'radar_solo' ], wp_list_pluck( $result['items'], 'login' ) );
 		$this->assertSame( [ 2, 0, 1 ], wp_list_pluck( $result['items'], 'sites_count' ) );
 		$multi = $result['items'][0];
-		$this->assertSame( [ 'id', 'login', 'display_name', 'first_name', 'last_name', 'roles', 'published', 'super_admin', 'sites_count', 'registered_gmt', 'edit_url' ], array_keys( $multi ) );
+		$this->assertSame( [ 'id', 'login', 'display_name', 'first_name', 'last_name', 'roles', 'published', 'super_admin', 'sites_count', 'registered_gmt', 'edit_url', 'avatar_url' ], array_keys( $multi ) );
 		$this->assertArrayNotHasKey( 'email', $result['items'][0] );
 		$this->assertSame( $this->multi, $multi['id'] );
 		$this->assertSame( network_admin_url( 'user-edit.php?user_id=' . $this->multi ), $multi['edit_url'] );
@@ -467,5 +467,31 @@ final class UsersQueryTest extends TestCase {
 
 		$this->assertSame( 'https://cdn.example.test/a.png', $icons[ $this->site_a ] );
 		$this->assertNull( $icons[ $this->site_b ], 'A site never analysed has no icon.' );
+	}
+
+	public function test_the_avatar_follows_the_show_avatars_option_even_when_the_list_is_cached(): void {
+		$main = get_main_site_id();
+		update_blog_option( $main, 'show_avatars', '1' );
+
+		$shown = $this->find( 'radar_solo' )['avatar_url'];
+		$this->assertIsString( $shown );
+		$this->assertStringContainsString( 's=96', $shown );
+		$this->assertSame( $shown, $this->query()->get( $this->solo, false )['avatar_url'] );
+
+		update_blog_option( $main, 'show_avatars', '' );
+
+		$this->assertNull( $this->find( 'radar_solo' )['avatar_url'], 'The cached list follows the option.' );
+		$this->assertNull( $this->query()->get( $this->solo, false )['avatar_url'] );
+	}
+
+	public function test_an_avatar_address_that_is_not_http_is_dropped(): void {
+		update_blog_option( get_main_site_id(), 'show_avatars', '1' );
+		$other = static fn ( $args ) => array_merge( (array) $args, [ 'url' => 'javascript:alert(1)' ] );
+		add_filter( 'pre_get_avatar_data', $other );
+		try {
+			$this->assertNull( $this->query()->get( $this->solo, false )['avatar_url'] );
+		} finally {
+			remove_filter( 'pre_get_avatar_data', $other );
+		}
 	}
 }

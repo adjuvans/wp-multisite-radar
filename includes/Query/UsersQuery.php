@@ -12,7 +12,8 @@ defined( 'ABSPATH' ) || exit;
  * la route). Les résultats restent 10 minutes en cache objet ; la clé change dès qu'un compte ou une appartenance
  * change (last_changed « users »), qu'un site est créé ou supprimé (« sites »), qu'une analyse relève les auteurs
  * (« msradar_authors »), ou que la liste des super-admins change. La clé dépend aussi de la locale (noms des rôles
- * traduits).
+ * traduits). Elle porte aussi l'avatar de chaque compte si l'option show_avatars du site principal l'autorise (écart E6
+ * du plan 2.1) ; ce choix entre dans la clé de cache.
  */
 final class UsersQuery {
 
@@ -55,6 +56,7 @@ final class UsersQuery {
 		$args       = array_merge( self::defaults(), $args );
 		$with_email = (bool) $args['with_email'];
 		$supers     = self::super_admins();
+		$avatars    = self::avatars_shown();
 		$orderby    = (string) $args['orderby'];
 		if ( ! in_array( $orderby, self::ORDERBY, true ) || ( 'email' === $orderby && ! $with_email ) ) {
 			$orderby = 'login';
@@ -71,7 +73,7 @@ final class UsersQuery {
 		];
 
 		// Les noms des rôles sont traduits dans la langue de qui lit la liste : la locale entre dans la clé.
-		$key    = 'users:' . md5( (string) wp_json_encode( [ $query, $supers, determine_locale() ] ) ) . ':' . wp_cache_get_last_changed( 'users' ) . ':' . wp_cache_get_last_changed( 'sites' ) . ':' . wp_cache_get_last_changed( AuthorsRepository::CACHE_GROUP );
+		$key    = 'users:' . md5( (string) wp_json_encode( [ $query, $supers, determine_locale(), $avatars ] ) ) . ':' . wp_cache_get_last_changed( 'users' ) . ':' . wp_cache_get_last_changed( 'sites' ) . ':' . wp_cache_get_last_changed( AuthorsRepository::CACHE_GROUP );
 		$cached = wp_cache_get( $key, self::CACHE_GROUP );
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -84,7 +86,10 @@ final class UsersQuery {
 		$counted = ! $this->authors->is_empty();
 		$totals  = $counted ? $this->authors->totals( $ids ) : [];
 		$labels  = self::role_labels();
-		$items   = [];
+		if ( $avatars && [] !== $ids ) {
+			cache_users( $ids );
+		}
+		$items = [];
 		foreach ( $result['items'] as $row ) {
 			$item = [
 				'id'             => $row['id'],
@@ -98,6 +103,7 @@ final class UsersQuery {
 				'sites_count'    => $row['sites_count'],
 				'registered_gmt' => self::registered( $row['registered'] ),
 				'edit_url'       => network_admin_url( 'user-edit.php?user_id=' . $row['id'] ),
+				'avatar_url'     => self::avatar( $row['id'], $avatars ),
 			];
 			if ( $with_email ) {
 				$item['email'] = $row['email'];
@@ -172,6 +178,7 @@ final class UsersQuery {
 			'super_admin'         => in_array( $user['login'], self::super_admins(), true ),
 			'registered_gmt'      => self::registered( $user['registered'] ),
 			'edit_url'            => network_admin_url( 'user-edit.php?user_id=' . $user['id'] ),
+			'avatar_url'          => self::avatar( $user['id'], self::avatars_shown() ),
 			'published'           => $counted ? $published + $elsewhere : null,
 			'published_elsewhere' => $counted ? $elsewhere : null,
 			'sites'               => array_slice( $items, 0, max( 1, $limit ) ),
@@ -181,6 +188,25 @@ final class UsersQuery {
 			$detail['email'] = $user['email'];
 		}
 		return $detail;
+	}
+
+	/**
+	 * Avatar en 96 px, construit par WordPress sans requête (Gravatar par défaut) : le navigateur charge l'image.
+	 * L'adresse passe par des filtres tiers : seules les adresses http(s) sont gardées.
+	 */
+	private static function avatar( int $user_id, bool $shown ): ?string {
+		if ( ! $shown ) {
+			return null;
+		}
+		$url = esc_url_raw( (string) get_avatar_url( $user_id, [ 'size' => 96 ] ), [ 'http', 'https' ] );
+		return '' !== $url ? $url : null;
+	}
+
+	/**
+	 * Réglage « Afficher les avatars » du site principal, celui de l'administration du réseau (écart E6 du plan 2.1).
+	 */
+	private static function avatars_shown(): bool {
+		return (bool) get_blog_option( get_main_site_id(), 'show_avatars' );
 	}
 
 	/**

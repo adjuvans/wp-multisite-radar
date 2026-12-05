@@ -93,7 +93,7 @@ final class ThemesQueryTest extends TestCase {
 		$themes = $this->themes();
 
 		$parent = $themes['msradar-fixture-theme'];
-		$this->assertSame( [ 'id', 'stylesheet', 'name', 'version', 'installed', 'parent', 'allowed_on_network', 'active_count', 'parent_count', 'sites_count', 'status', 'update_version' ], array_keys( $parent ) );
+		$this->assertSame( [ 'id', 'stylesheet', 'name', 'version', 'installed', 'parent', 'allowed_on_network', 'active_count', 'parent_count', 'sites_count', 'status', 'update_version', 'screenshot_url' ], array_keys( $parent ) );
 		$this->assertSame( 'R&D Studio', $parent['name'] );
 		$this->assertSame( [ 'used', 1, 1, 2, '1.1.0', false, null ], [ $parent['status'], $parent['active_count'], $parent['parent_count'], $parent['sites_count'], $parent['update_version'], $parent['allowed_on_network'], $parent['parent'] ] );
 
@@ -129,5 +129,19 @@ final class ThemesQueryTest extends TestCase {
 		$this->assertSame( 2, $summary['missing'] );
 		$this->assertSame( 1, $summary['updates'] );
 		$this->assertGreaterThanOrEqual( 3, $summary['installed'] );
+	}
+
+	public function test_the_screenshot_of_an_installed_theme(): void {
+		$themes = $this->themes();
+
+		$this->assertStringEndsWith( '/msradar-fixture-theme/screenshot.png', (string) $themes['msradar-fixture-theme']['screenshot_url'] );
+		$this->assertNull( $themes['msradar-fixture-spare']['screenshot_url'], 'No screenshot file.' );
+		$this->assertNull( $themes['msradar-gone']['screenshot_url'], 'Not installed.' );
+	}
+
+	public function test_a_screenshot_address_that_is_not_http_is_dropped(): void {
+		$this->assertNull( ThemesQuery::screenshot_url( 'javascript:alert(1)' ) );
+		$this->assertNull( ThemesQuery::screenshot_url( '' ) );
+		$this->assertSame( 'https://cdn.example.test/t/screenshot.png', ThemesQuery::screenshot_url( 'https://cdn.example.test/t/screenshot.png' ) );
 	}
 }

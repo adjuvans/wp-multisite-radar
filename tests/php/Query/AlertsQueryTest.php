@@ -26,7 +26,13 @@ final class AlertsQueryTest extends TestCase {
 				[ 'rule' => 'inactive', 'label' => 'Inactive site', 'severity' => 'warning', 'enabled' => true, 'count' => 1 ],
 				[ 'rule' => 'high_media', 'label' => 'Many media files', 'severity' => 'info', 'enabled' => true, 'count' => 1 ],
 			],
-			array_slice( $summary['by_rule'], 0, 3 )
+			array_map(
+				static function ( array $rule ): array {
+					unset( $rule['description'] );
+					return $rule;
+				},
+				array_slice( $summary['by_rule'], 0, 3 )
+			)
 		);
 		$this->assertSame( [ 0 ], array_values( array_unique( wp_list_pluck( array_slice( $summary['by_rule'], 3 ), 'count' ) ) ), 'No site raises the other rules.' );
 	}
@@ -144,5 +150,13 @@ final class AlertsQueryTest extends TestCase {
 		$this->seed_alerts();
 
 		$this->assertSame( [], $this->ids( [ 'severity' => [ 'info' ], 'rule' => [ 'no_users' ] ] ) );
+	}
+
+	public function test_each_rule_of_the_summary_carries_its_sentence(): void {
+		$summary = $this->plugin()->alerts_query()->summary( get_current_network_id() );
+
+		$sentences = array_column( $summary['by_rule'], 'description', 'rule' );
+		$this->assertSame( $this->plugin()->rules()->get( 'no_users' )->description(), $sentences['no_users'] );
+		$this->assertSame( [ 'rule', 'label', 'description', 'severity', 'enabled', 'count' ], array_keys( $summary['by_rule'][0] ) );
 	}
 }

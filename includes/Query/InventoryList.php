@@ -107,4 +107,49 @@ final class InventoryList {
 		}
 		return $updates;
 	}
+
+	/**
+	 * Icônes et bannières des plugins, lues dans le transient réseau update_plugins (entrées response et no_update),
+	 * une fois par appel : le navigateur de l'administrateur les charge depuis WordPress.org, comme l'écran Extensions
+	 * du cœur ; le serveur ne fait aucune requête. Icône : svg, puis 2x, 1x, default ; bannière : low, puis high.
+	 *
+	 * @return array<string, array{icon_url: ?string, banner_url: ?string}> Fichier du plugin => images.
+	 */
+	public static function plugin_images(): array {
+		$value  = get_site_transient( 'update_plugins' );
+		$data   = is_object( $value ) ? get_object_vars( $value ) : [];
+		$images = [];
+		foreach ( [ 'no_update', 'response' ] as $group ) {
+			$entries = isset( $data[ $group ] ) && is_array( $data[ $group ] ) ? $data[ $group ] : [];
+			foreach ( $entries as $file => $entry ) {
+				$fields                   = is_object( $entry ) ? get_object_vars( $entry ) : ( is_array( $entry ) ? $entry : [] );
+				$images[ (string) $file ] = [
+					'icon_url'   => self::first_url( $fields['icons'] ?? null, [ 'svg', '2x', '1x', 'default' ] ),
+					'banner_url' => self::first_url( $fields['banners'] ?? null, [ 'low', 'high' ] ),
+				];
+			}
+		}
+		return $images;
+	}
+
+	/**
+	 * Première adresse http(s) non vide parmi les clés données, dans l'ordre.
+	 *
+	 * @param mixed    $values Tableau ou objet de l'API des plugins (clé => adresse).
+	 * @param string[] $keys   Clés par ordre de préférence.
+	 */
+	private static function first_url( $values, array $keys ): ?string {
+		$values = is_object( $values ) ? get_object_vars( $values ) : ( is_array( $values ) ? $values : [] );
+		foreach ( $keys as $key ) {
+			$url = $values[ $key ] ?? '';
+			if ( ! is_string( $url ) || '' === $url ) {
+				continue;
+			}
+			$clean = esc_url_raw( $url, [ 'http', 'https' ] );
+			if ( '' !== $clean ) {
+				return $clean;
+			}
+		}
+		return null;
+	}
 }

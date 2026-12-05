@@ -83,7 +83,7 @@ final class PluginsQueryTest extends TestCase {
 			'Network activated wins over local activations; another network is not counted.'
 		);
 		$ghost = $this->query()->find( 'ghost/ghost' );
-		$this->assertSame( [ 'id', 'file', 'name', 'version', 'installed', 'network_active', 'sites_count', 'status', 'update_version' ], array_keys( $ghost ) );
+		$this->assertSame( [ 'id', 'file', 'name', 'version', 'installed', 'network_active', 'sites_count', 'status', 'update_version', 'icon_url', 'banner_url' ], array_keys( $ghost ) );
 		$this->assertFalse( $ghost['installed'] );
 		$this->assertSame( 'ghost/ghost.php', $ghost['name'] );
 		$this->assertSame( 'Beta & Co', $this->query()->find( 'beta/beta' )['name'] );
@@ -140,5 +140,56 @@ final class PluginsQueryTest extends TestCase {
 			],
 			$this->query()->summary()
 		);
+	}
+
+	public function test_icons_and_banners_come_from_the_update_check_without_any_request(): void {
+		set_site_transient(
+			'update_plugins',
+			(object) [
+				'response'  => [
+					'alpha/alpha.php' => (object) [
+						'new_version' => '1.1',
+						'icons'       => [
+							'1x'  => 'https://ps.w.org/alpha/assets/icon-128x128.png',
+							'svg' => 'https://ps.w.org/alpha/assets/icon.svg',
+						],
+						'banners'     => [
+							'high' => 'https://ps.w.org/alpha/assets/banner-1544x500.png',
+							'low'  => 'https://ps.w.org/alpha/assets/banner-772x250.png',
+						],
+					],
+				],
+				'no_update' => [
+					'beta/beta.php' => (object) [
+						'icons'   => [
+							'default' => 'https://s.w.org/plugins/geopattern-icon/beta.svg',
+							'2x'      => 'https://ps.w.org/beta/assets/icon-256x256.png',
+						],
+						'banners' => [ 'high' => 'https://ps.w.org/beta/assets/banner-1544x500.png' ],
+					],
+					'hello.php'     => [ 'icons' => [ 'default' => 'javascript:alert(1)' ] ],
+				],
+			]
+		);
+		$requests = 0;
+		$count    = static function ( $pre ) use ( &$requests ) {
+			++$requests;
+			return $pre;
+		};
+		add_filter( 'pre_http_request', $count );
+		try {
+			$items = $this->query()->all();
+		} finally {
+			remove_filter( 'pre_http_request', $count );
+		}
+
+		$this->assertSame( 0, $requests );
+		$this->assertSame( 'https://ps.w.org/alpha/assets/icon.svg', $items['alpha/alpha.php']['icon_url'], 'SVG first.' );
+		$this->assertSame( 'https://ps.w.org/alpha/assets/banner-772x250.png', $items['alpha/alpha.php']['banner_url'], 'Low resolution banner first.' );
+		$this->assertSame( 'https://ps.w.org/beta/assets/icon-256x256.png', $items['beta/beta.php']['icon_url'], '2x before default.' );
+		$this->assertSame( 'https://ps.w.org/beta/assets/banner-1544x500.png', $items['beta/beta.php']['banner_url'] );
+		$this->assertNull( $items['hello.php']['icon_url'], 'Only http and https addresses.' );
+		$this->assertNull( $items['gamma/gamma.php']['icon_url'], 'Absent from the update check.' );
+		$this->assertNull( $items['gamma/gamma.php']['banner_url'] );
 	}
 }

@@ -305,15 +305,17 @@ final class SitesQuery {
 		$theme = '' !== $stylesheet ? wp_get_theme( $stylesheet ) : null;
 		if ( null === $theme || ! $theme->exists() ) {
 			return [
-				'name'      => $stylesheet,
-				'version'   => '',
-				'installed' => false,
+				'name'           => $stylesheet,
+				'version'        => '',
+				'installed'      => false,
+				'screenshot_url' => null,
 			];
 		}
 		return [
-			'name'      => PlainText::from_html( wp_strip_all_tags( (string) $theme->get( 'Name' ) ) ),
-			'version'   => (string) $theme->get( 'Version' ),
-			'installed' => true,
+			'name'           => PlainText::from_html( wp_strip_all_tags( (string) $theme->get( 'Name' ) ) ),
+			'version'        => (string) $theme->get( 'Version' ),
+			'installed'      => true,
+			'screenshot_url' => ThemesQuery::screenshot_url( (string) $theme->get_screenshot() ),
 		];
 	}
 }

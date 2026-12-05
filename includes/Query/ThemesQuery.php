@@ -39,18 +39,28 @@ final class ThemesQuery {
 	 * Thèmes présents sur le disque, y compris ceux que WordPress juge abîmés (parent ou modèle manquant) :
 	 * un thème présent n'est jamais annoncé « introuvable ».
 	 *
-	 * @return array<string, array{name: string, version: string, template: string}> Dossier => thème.
+	 * @return array<string, array{name: string, version: string, template: string, screenshot: string}> Dossier => thème.
 	 */
 	public static function installed(): array {
 		$themes = [];
 		foreach ( wp_get_themes( [ 'errors' => null ] ) as $stylesheet => $theme ) {
 			$themes[ (string) $stylesheet ] = [
-				'name'     => PlainText::from_html( wp_strip_all_tags( (string) $theme->get( 'Name' ) ) ),
-				'version'  => (string) $theme->get( 'Version' ),
-				'template' => (string) $theme->get_template(),
+				'name'       => PlainText::from_html( wp_strip_all_tags( (string) $theme->get( 'Name' ) ) ),
+				'version'    => (string) $theme->get( 'Version' ),
+				'template'   => (string) $theme->get_template(),
+				'screenshot' => (string) $theme->get_screenshot(),
 			];
 		}
 		return $themes;
+	}
+
+	/**
+	 * Adresse d'une capture d'écran, http(s) seulement (le filtre theme_file_uri d'un tiers peut en renvoyer d'autres) ;
+	 * null si le thème n'a pas de capture ou si l'adresse est refusée.
+	 */
+	public static function screenshot_url( string $screenshot ): ?string {
+		$url = '' !== $screenshot ? esc_url_raw( $screenshot, [ 'http', 'https' ] ) : '';
+		return '' !== $url ? $url : null;
 	}
 
 	/**
@@ -94,6 +104,7 @@ final class ThemesQuery {
 				'sites_count'        => $active + $parent,
 				'status'             => $status,
 				'update_version'     => null !== $theme ? ( $updates[ $stylesheet ] ?? null ) : null,
+				'screenshot_url'     => null !== $theme ? self::screenshot_url( $theme['screenshot'] ) : null,
 			];
 		}
 		return $items;

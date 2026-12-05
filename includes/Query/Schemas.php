@@ -116,6 +116,8 @@ final class Schemas {
 				'sites_count'    => self::type( 'integer' ),
 				'status'         => self::enum( PluginsQuery::STATUSES ),
 				'update_version' => self::type( [ 'string', 'null' ] ),
+				'icon_url'       => self::type( [ 'string', 'null' ] ),
+				'banner_url'     => self::type( [ 'string', 'null' ] ),
 			]
 		);
 	}
@@ -138,6 +140,7 @@ final class Schemas {
 				'sites_count'        => self::type( 'integer' ),
 				'status'             => self::enum( ThemesQuery::STATUSES ),
 				'update_version'     => self::type( [ 'string', 'null' ] ),
+				'screenshot_url'     => self::type( [ 'string', 'null' ] ),
 			]
 		);
 	}
@@ -169,6 +172,7 @@ final class Schemas {
 				'sites_count'    => self::type( 'integer' ),
 				'registered_gmt' => self::date(),
 				'edit_url'       => self::type( 'string' ),
+				'avatar_url'     => self::type( [ 'string', 'null' ] ),
 			]
 		);
 	}
@@ -253,11 +257,12 @@ final class Schemas {
 				'by_rule'           => self::list_of(
 					self::object(
 						[
-							'rule'     => self::type( 'string' ),
-							'label'    => self::type( 'string' ),
-							'severity' => self::type( 'string' ),
-							'enabled'  => self::type( 'boolean' ),
-							'count'    => self::type( 'integer' ),
+							'rule'        => self::type( 'string' ),
+							'label'       => self::type( 'string' ),
+							'description' => self::type( 'string' ),
+							'severity'    => self::type( 'string' ),
+							'enabled'     => self::type( 'boolean' ),
+							'count'       => self::type( 'integer' ),
 						]
 					)
 				),
@@ -272,6 +277,7 @@ final class Schemas {
 		return self::object(
 			[
 				'pending_sites' => self::type( 'integer' ),
+				'total_sites'   => self::type( 'integer' ),
 				'networks'      => self::type( 'integer' ),
 				'plugins'       => self::counts( [ 'installed', 'network', 'unused', 'missing', 'updates' ] ),
 				'themes'        => self::counts( [ 'installed', 'unused', 'missing', 'updates' ] ),

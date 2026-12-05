@@ -31,7 +31,8 @@ final class InventoryControllerTest extends RestTestCase {
 
 		$this->assertSame( 200, $response->get_status() );
 		$data = $response->get_data();
-		$this->assertSame( [ 'pending_sites', 'networks', 'plugins', 'themes' ], array_keys( $data ) );
+		$this->assertSame( [ 'pending_sites', 'total_sites', 'networks', 'plugins', 'themes' ], array_keys( $data ) );
+		$this->assertSame( $this->plugin()->sites()->count_all( get_current_network_id() ), $data['total_sites'] );
 		$this->assertSame( (int) get_networks( [ 'count' => true ] ), $data['networks'] );
 		$this->assertSame( $pending, $data['pending_sites'] );
 		$this->assertGreaterThanOrEqual( 1, $data['pending_sites'] );
