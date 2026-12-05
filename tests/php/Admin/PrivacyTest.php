@@ -36,4 +36,12 @@ final class PrivacyTest extends TestCase {
 		$this->assertStringContainsString( 'number of published posts of each author', Privacy::text() );
 		$this->assertStringContainsString( 'e-mail address of each account', Privacy::text() );
 	}
+
+	public function test_the_text_names_the_images_loaded_by_the_browser(): void {
+		$text = Privacy::text();
+
+		$this->assertStringContainsString( 'served by WordPress.org', $text );
+		$this->assertStringContainsString( 'served by Gravatar', $text );
+		$this->assertStringContainsString( 'the server makes no request for them', $text );
+	}
 }
