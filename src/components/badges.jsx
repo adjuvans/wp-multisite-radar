@@ -1,5 +1,10 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
 
+/**
+ * Rang des gravités, de la plus grave (3) à la moins grave (1).
+ */
+export const SEVERITY_RANK = { error: 3, warning: 2, info: 1 };
+
 export function severityLabels() {
 	return {
 		error: __( 'Error', 'multisite-radar' ),

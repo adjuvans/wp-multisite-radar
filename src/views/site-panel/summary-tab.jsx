@@ -1,13 +1,14 @@
-import { ExternalLink, Notice } from '@wordpress/components';
+import { Notice } from '@wordpress/components';
+import { useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { SeverityBadge } from '../../components/badges';
+import PanelSection from '../../components/panel-section';
 import {
-	displayUrl,
 	formatBytes,
 	formatDateTime,
 	formatDisk,
 	formatNumber,
 } from '../../utils/format';
-import { siteStatuses, statusLabels } from '../sites/labels';
 
 /**
  * Tâches planifiées en retard lors de la dernière analyse.
@@ -34,9 +35,74 @@ function cronSummary( cron ) {
 	);
 }
 
+/**
+ * Capture du thème actif, cachée si elle ne se charge pas.
+ *
+ * @param {Object}  props
+ * @param {?string} props.src Adresse de la capture.
+ */
+function Screenshot( { src } ) {
+	const [ failed, setFailed ] = useState( null );
+	if ( ! src || failed === src ) {
+		return null;
+	}
+	return (
+		<img
+			className="msradar-appearance__shot"
+			src={ src }
+			alt=""
+			loading="lazy"
+			decoding="async"
+			onError={ () => setFailed( src ) }
+		/>
+	);
+}
+
+/**
+ * Répartition du stockage entre fichiers et base (écart E10 du plan 2.1), avec sa légende ; rien sans mesure.
+ *
+ * @param {Object}  props
+ * @param {?number} props.files    Octets des fichiers envoyés.
+ * @param {?number} props.database Octets des tables du site.
+ */
+export function StorageGauge( { files, database } ) {
+	const total = ( files || 0 ) + ( database || 0 );
+	if ( total === 0 ) {
+		return null;
+	}
+	const share = Math.round( ( ( files || 0 ) / total ) * 100 );
+	return (
+		<div className="msradar-gauge">
+			<div className="msradar-gauge__bar" aria-hidden="true">
+				<span
+					className="msradar-gauge__files"
+					style={ { width: `${ share }%` } }
+				/>
+				<span
+					className="msradar-gauge__database"
+					style={ { width: `${ 100 - share }%` } }
+				/>
+			</div>
+			<p className="msradar-gauge__legend" aria-hidden="true">
+				<span className="msradar-gauge__swatch msradar-gauge__swatch--files" />
+				{ __( 'Files', 'multisite-radar' ) }
+				<span className="msradar-gauge__swatch msradar-gauge__swatch--database" />
+				{ __( 'Database', 'multisite-radar' ) }
+			</p>
+		</div>
+	);
+}
+
+/**
+ * Résumé du site en quatre sections (spec 2.1 § 7) : Alertes (cartes courtes), Apparence (capture du thème actif),
+ * Stockage (jauge et mesures), Activité. Adresse, administration et statut sont dans l'en-tête (écart E12).
+ *
+ * @param {Object} props
+ * @param {Object} props.site Fiche du site (GET /sites/{id}).
+ */
 export default function SummaryTab( { site } ) {
-	const statuses = statusLabels();
 	const theme = site.extensions?.theme;
+	const alerts = site.alerts || [];
 	return (
 		<>
 			{ site.scan_error && (
@@ -60,69 +126,90 @@ export default function SummaryTab( { site } ) {
 					) }
 				</Notice>
 			) }
-			<dl className="msradar-facts">
-				<dt>{ __( 'Address', 'multisite-radar' ) }</dt>
-				<dd>
-					<ExternalLink href={ site.url }>
-						{ displayUrl( site.url ) }
-					</ExternalLink>
-				</dd>
-				<dt>{ __( 'Administration', 'multisite-radar' ) }</dt>
-				<dd>
-					<a href={ site.admin_url }>
-						{ __( 'Site dashboard', 'multisite-radar' ) }
-					</a>
-				</dd>
-				<dt>{ __( 'Status', 'multisite-radar' ) }</dt>
-				<dd>
-					{ siteStatuses( site )
-						.map( ( key ) => statuses[ key ] )
-						.join( ', ' ) }
-				</dd>
-				<dt>{ __( 'Theme', 'multisite-radar' ) }</dt>
-				<dd>{ theme?.name || site.theme?.stylesheet || '—' }</dd>
-				<dt>{ __( 'Users', 'multisite-radar' ) }</dt>
-				<dd>
-					{ sprintf(
-						/* translators: 1: number of users, 2: number of administrators. */
-						_n(
-							'%1$s, including %2$s administrator',
-							'%1$s, including %2$s administrators',
-							site.admins_count,
-							'multisite-radar'
-						),
-						formatNumber( site.users_count ),
-						formatNumber( site.admins_count )
-					) }
-				</dd>
-				<dt>{ __( 'Published content', 'multisite-radar' ) }</dt>
-				<dd>{ formatNumber( site.content_count ) }</dd>
-				<dt>{ __( 'Media', 'multisite-radar' ) }</dt>
-				<dd>{ formatNumber( site.media_count ) }</dd>
-				<dt>{ __( 'Disk', 'multisite-radar' ) }</dt>
-				<dd>
-					{ formatDisk( site.disk_bytes, site.disk_is_estimate ) }
-				</dd>
-				<dt>{ __( 'Database', 'multisite-radar' ) }</dt>
-				<dd>{ formatBytes( site.db_bytes ) }</dd>
-				<dt>{ __( 'Autoloaded options', 'multisite-radar' ) }</dt>
-				<dd>{ formatBytes( site.autoload_bytes ) }</dd>
-				<dt>{ __( 'Scheduled tasks', 'multisite-radar' ) }</dt>
-				<dd>{ cronSummary( site.cron ) }</dd>
-				<dt>{ __( 'Last activity', 'multisite-radar' ) }</dt>
-				<dd>
-					{ formatDateTime( site.last_activity_gmt ) }
-					{ site.last_content?.title
-						? ` — ${ site.last_content.title }`
-						: '' }
-				</dd>
-				<dt>{ __( 'Analysed', 'multisite-radar' ) }</dt>
-				<dd>
-					{ site.pending
-						? __( 'Pending', 'multisite-radar' )
-						: formatDateTime( site.scanned_at_gmt ) }
-				</dd>
-			</dl>
+			<PanelSection title={ __( 'Alerts', 'multisite-radar' ) }>
+				{ alerts.length === 0 ? (
+					<p>
+						{ __( 'No alert for this site.', 'multisite-radar' ) }
+					</p>
+				) : (
+					<ul className="msradar-alert-cards">
+						{ alerts.map( ( alert ) => (
+							<li
+								key={ alert.rule }
+								className={ `msradar-alert-card msradar-alert-card--${ alert.severity }` }
+							>
+								<SeverityBadge level={ alert.severity } />{ ' ' }
+								<strong>{ alert.label }</strong>
+								<p>{ alert.message }</p>
+							</li>
+						) ) }
+					</ul>
+				) }
+			</PanelSection>
+			<PanelSection title={ __( 'Appearance', 'multisite-radar' ) }>
+				<div className="msradar-appearance">
+					<Screenshot src={ theme?.screenshot_url } />
+					<dl className="msradar-facts">
+						<dt>{ __( 'Theme', 'multisite-radar' ) }</dt>
+						<dd>
+							{ theme?.name || site.theme?.stylesheet || '—' }
+						</dd>
+					</dl>
+				</div>
+			</PanelSection>
+			<PanelSection title={ __( 'Storage', 'multisite-radar' ) }>
+				<StorageGauge
+					files={ site.disk_bytes }
+					database={ site.db_bytes }
+				/>
+				<dl className="msradar-facts">
+					<dt>{ __( 'Disk', 'multisite-radar' ) }</dt>
+					<dd>
+						{ formatDisk( site.disk_bytes, site.disk_is_estimate ) }
+					</dd>
+					<dt>{ __( 'Database', 'multisite-radar' ) }</dt>
+					<dd>{ formatBytes( site.db_bytes ) }</dd>
+					<dt>{ __( 'Autoloaded options', 'multisite-radar' ) }</dt>
+					<dd>{ formatBytes( site.autoload_bytes ) }</dd>
+					<dt>{ __( 'Media', 'multisite-radar' ) }</dt>
+					<dd>{ formatNumber( site.media_count ) }</dd>
+				</dl>
+			</PanelSection>
+			<PanelSection title={ __( 'Activity', 'multisite-radar' ) }>
+				<dl className="msradar-facts">
+					<dt>{ __( 'Last activity', 'multisite-radar' ) }</dt>
+					<dd>
+						{ formatDateTime( site.last_activity_gmt ) }
+						{ site.last_content?.title
+							? ` — ${ site.last_content.title }`
+							: '' }
+					</dd>
+					<dt>{ __( 'Published content', 'multisite-radar' ) }</dt>
+					<dd>{ formatNumber( site.content_count ) }</dd>
+					<dt>{ __( 'Users', 'multisite-radar' ) }</dt>
+					<dd>
+						{ sprintf(
+							/* translators: 1: number of users, 2: number of administrators. */
+							_n(
+								'%1$s, including %2$s administrator',
+								'%1$s, including %2$s administrators',
+								site.admins_count,
+								'multisite-radar'
+							),
+							formatNumber( site.users_count ),
+							formatNumber( site.admins_count )
+						) }
+					</dd>
+					<dt>{ __( 'Scheduled tasks', 'multisite-radar' ) }</dt>
+					<dd>{ cronSummary( site.cron ) }</dd>
+					<dt>{ __( 'Analysed', 'multisite-radar' ) }</dt>
+					<dd>
+						{ site.pending
+							? __( 'Pending', 'multisite-radar' )
+							: formatDateTime( site.scanned_at_gmt ) }
+					</dd>
+				</dl>
+			</PanelSection>
 		</>
 	);
 }

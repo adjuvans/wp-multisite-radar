@@ -1,5 +1,5 @@
 import { beforeEach, expect, test, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { createRegistry, RegistryProvider } from '@wordpress/data';
 import { store as noticesStore } from '@wordpress/notices';
 import apiFetch from '@wordpress/api-fetch';
@@ -223,4 +223,51 @@ test( 'a list that is not preloaded shows a skeleton, not a spinner', () => {
 
 	expect( screen.getByText( 'Loading sites…' ) ).toBeInTheDocument();
 	expect( container.querySelector( '.components-spinner' ) ).toBeNull();
+} );
+
+test( 'the site panel offers Analyse again to managers', async () => {
+	renderView( {
+		'/multisite-radar/v1/sites/1': {
+			body: {
+				...site( 1, 'Blog RH' ),
+				icon_url: null,
+				alerts: [],
+				post_types: [],
+				taxonomies: [],
+				users: { by_role: {}, privileged: [] },
+				last_content: null,
+				options: {},
+				cron: null,
+				scan_error: null,
+				extensions: {
+					plugins_local: [],
+					network_plugins_count: 0,
+					theme: {
+						stylesheet: 'twentytwentyfive',
+						template: 'twentytwentyfive',
+						name: 'Twenty Twenty-Five',
+						version: '1.0',
+						installed: true,
+						screenshot_url: null,
+					},
+				},
+			},
+			headers: {},
+		},
+	} );
+
+	fireEvent.click( screen.getByText( 'Blog RH' ) );
+	fireEvent.click(
+		within( screen.getByRole( 'dialog' ) ).getByRole( 'button', {
+			name: 'Analyse again',
+		} )
+	);
+
+	expect( apiFetch ).toHaveBeenCalledWith(
+		expect.objectContaining( {
+			path: '/multisite-radar/v1/scan',
+			method: 'POST',
+		} )
+	);
+	await settle();
 } );

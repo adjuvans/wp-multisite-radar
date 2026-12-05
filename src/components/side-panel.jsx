@@ -2,18 +2,24 @@ import { Button } from '@wordpress/components';
 import { useEffect, useRef } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { closeSmall } from '@wordpress/icons';
+import PanelHeader from './panel-header';
 
 /**
- * Panneau latéral au-dessus de la liste (fiche d'un site, sites d'un plugin ou d'un thème).
- * Le focus va sur le titre à l'ouverture et à chaque changement de contenu, puis revient à l'élément d'origine à la
- * fermeture ; Échap ferme.
+ * Panneau latéral au-dessus de la liste (fiche d'un site, d'une extension, d'un thème ou d'un compte), avec son
+ * en-tête illustré (PanelHeader). Le focus va sur le titre à l'ouverture et à chaque changement de contenu, puis
+ * revient à l'élément d'origine à la fermeture ; Échap ferme.
  *
  * @param {Object}        props
- * @param {string}        props.title    Titre, qui nomme le dialogue.
- * @param {string|number} props.focusKey Change avec le contenu (autre site) : le focus revient alors au titre.
- * @param {?Element}      props.actions  Boutons placés avant « Close ».
- * @param {() => void}    props.onClose  Ferme le panneau.
- * @param {Element}       props.children Contenu.
+ * @param {string}        props.title         Titre, qui nomme le dialogue.
+ * @param {string|number} props.focusKey      Change avec le contenu (autre site) : le focus revient alors au titre.
+ * @param {?Element}      props.actions       Navigation, placée avant « Close » en haut à droite.
+ * @param {() => void}    props.onClose       Ferme le panneau.
+ * @param {Element}       props.children      Contenu.
+ * @param {?string}       props.banner        Bannière de l'en-tête.
+ * @param {?Element}      props.thumb         Vignette de l'en-tête.
+ * @param {?string}       props.subtitle      Sous-titre de l'en-tête.
+ * @param {?Element}      props.badges        Pastilles de l'en-tête.
+ * @param {?Element}      props.headerActions Boutons d'action de l'en-tête.
  */
 export default function SidePanel( {
 	title,
@@ -21,6 +27,11 @@ export default function SidePanel( {
 	actions = null,
 	onClose,
 	children,
+	banner = null,
+	thumb = null,
+	subtitle = null,
+	badges = null,
+	headerActions = null,
 } ) {
 	const heading = useRef();
 	const opener = useRef( null );
@@ -59,20 +70,23 @@ export default function SidePanel( {
 			onKeyDown={ onKeyDown }
 		>
 			<div className="msradar-panel__header">
-				<h2
-					id="msradar-panel-title"
-					className="msradar-panel__title"
-					tabIndex={ -1 }
-					ref={ heading }
-				>
-					{ title }
-				</h2>
-				{ actions }
-				<Button
-					icon={ closeSmall }
-					label={ __( 'Close', 'multisite-radar' ) }
-					onClick={ onClose }
+				<PanelHeader
+					title={ title }
+					titleRef={ heading }
+					banner={ banner }
+					thumb={ thumb }
+					subtitle={ subtitle }
+					badges={ badges }
+					actions={ headerActions }
 				/>
+				<div className="msradar-panel__controls">
+					{ actions }
+					<Button
+						icon={ closeSmall }
+						label={ __( 'Close', 'multisite-radar' ) }
+						onClick={ onClose }
+					/>
+				</div>
 			</div>
 			<div className="msradar-panel__body">{ children }</div>
 		</div>

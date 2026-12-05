@@ -11,7 +11,9 @@ import ErrorNotice from '../../components/error-notice';
 import Skeleton from '../../components/skeleton';
 import { useDebouncedSave, usePreferences } from '../../hooks/use-preferences';
 import { useResource } from '../../hooks/use-resource';
+import { useScan } from '../../hooks/use-scan';
 import { useUrlState } from '../../hooks/use-url-state';
+import { getConfig } from '../../admin/config';
 import { buildPath } from '../../store/paths';
 import { samePrefs } from '../../utils/view-query';
 import SitePanel from '../site-panel';
@@ -46,6 +48,8 @@ function actions( onOpen ) {
 }
 
 export default function AlertsView() {
+	const { canManage } = getConfig();
+	const scan = useScan();
 	const [ state, setState ] = useUrlState(
 		parseAlertsQuery,
 		serializeAlertsState
@@ -186,6 +190,13 @@ export default function AlertsView() {
 					onClose={ () =>
 						setState( ( current ) => ( { ...current, site: 0 } ) )
 					}
+					onRescan={
+						canManage
+							? ( id ) =>
+									scan.start( { scope: 'ids', ids: [ id ] } )
+							: null
+					}
+					isScanning={ scan.running }
 				/>
 			) }
 		</div>

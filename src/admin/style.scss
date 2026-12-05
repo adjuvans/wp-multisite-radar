@@ -194,20 +194,26 @@ $msradar-initials: (
 	display: flex;
 	flex-direction: column;
 	width: min(560px, 100%);
-	border-left: 1px solid #dcdcde;
-	background: #fff;
+	border-left: 1px solid var(--msradar-border);
+	background: var(--msradar-surface);
 	box-shadow: -4px 0 16px rgba(0, 0, 0, 0.08);
 
 	&__header {
+		position: relative;
+		border-bottom: 1px solid var(--msradar-border);
+	}
+
+	&__controls {
+		position: absolute;
+		top: 8px;
+		right: 8px;
 		display: flex;
-		align-items: center;
 		gap: 4px;
-		padding: 12px 16px;
-		border-bottom: 1px solid #dcdcde;
+		border-radius: 2px;
+		background: var(--msradar-surface);
 	}
 
 	&__title {
-		flex: 1;
 		margin: 0;
 		font-size: 18px;
 		overflow-wrap: anywhere;
@@ -1089,4 +1095,192 @@ $msradar-dashes: (
 	flex-wrap: wrap;
 	gap: 8px;
 	margin: 0 0 12px;
+}
+
+// En-tête, chiffres clés et sections des panneaux (spec 2.1 § 7).
+.msradar-panel-header {
+
+	&__banner {
+		display: block;
+		width: 100%;
+		height: 120px;
+		object-fit: cover;
+	}
+
+	&__identity {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		padding: 12px 16px 8px;
+		padding-inline-end: 132px;
+	}
+
+	&.has-banner &__identity {
+		padding-inline-end: 16px;
+	}
+
+	&__text {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__subtitle {
+		margin: 2px 0 0;
+		color: var(--msradar-muted);
+		overflow-wrap: anywhere;
+	}
+
+	&__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin: 6px 0 0;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding: 0 16px 12px;
+	}
+}
+
+.msradar-kpis {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+
+	@media (max-width: 782px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 10px 12px;
+		border: 1px solid var(--msradar-border);
+		border-radius: 4px;
+		background: var(--msradar-surface);
+	}
+
+	&__value {
+		font-size: 20px;
+		font-weight: 600;
+		line-height: 1.3;
+		overflow-wrap: anywhere;
+	}
+
+	&__label {
+		color: var(--msradar-muted);
+		font-size: 12px;
+	}
+}
+
+.msradar-panel-section {
+	margin: 0 0 20px;
+
+	&__title {
+		margin: 0 0 8px;
+		font-size: 14px;
+	}
+
+	.msradar-facts {
+		margin: 8px 0 0;
+	}
+}
+
+.msradar-alert-cards {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.msradar-alert-card {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border: 1px solid var(--msradar-border);
+	border-inline-start-width: 4px;
+	border-radius: 4px;
+
+	&--error {
+		border-inline-start-color: var(--msradar-error);
+	}
+
+	&--warning {
+		border-inline-start-color: var(--msradar-warning);
+	}
+
+	&--info {
+		border-inline-start-color: var(--msradar-info);
+	}
+
+	p {
+		margin: 4px 0 0;
+	}
+}
+
+.msradar-appearance {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 16px;
+
+	&__shot {
+		width: 160px;
+		height: 120px;
+		border: 1px solid var(--msradar-border);
+		border-radius: 4px;
+		object-fit: cover;
+	}
+
+	.msradar-facts {
+		margin: 0;
+	}
+}
+
+.msradar-gauge {
+
+	&__bar {
+		display: flex;
+		height: 10px;
+		overflow: hidden;
+		border-radius: 5px;
+		background: var(--msradar-track);
+	}
+
+	&__files,
+	&__database {
+		display: block;
+		height: 100%;
+	}
+
+	&__files,
+	&__swatch--files {
+		background: var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&__database,
+	&__swatch--database {
+		background: var(--msradar-info-text);
+	}
+
+	&__legend {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin: 6px 0 0;
+		color: var(--msradar-muted);
+		font-size: 12px;
+	}
+
+	&__swatch {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+	}
 }

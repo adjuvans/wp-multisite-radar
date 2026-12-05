@@ -150,6 +150,13 @@ export default function SitesView() {
 					onClose={ () =>
 						setState( ( current ) => ( { ...current, site: 0 } ) )
 					}
+					onRescan={
+						canManage
+							? ( id ) =>
+									startScan( { scope: 'ids', ids: [ id ] } )
+							: null
+					}
+					isScanning={ isScanning }
 				/>
 			) }
 		</div>

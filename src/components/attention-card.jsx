@@ -3,14 +3,12 @@ import { useInstanceId } from '@wordpress/compose';
 import { __, sprintf } from '@wordpress/i18n';
 import { pageUrl } from '../admin/config';
 import { formatNumber } from '../utils/format';
-import { SeverityBadge } from './badges';
+import { SEVERITY_RANK, SeverityBadge } from './badges';
 
 /**
  * Règle des mises à jour en attente (Alerts\Rules\UpdatesPendingRule) : sa carte ouvre aussi Extensions.
  */
 const UPDATES_RULE = 'updates_pending';
-
-const RANK = { error: 3, warning: 2, info: 1 };
 
 function byId( a, b ) {
 	if ( a.rule === b.rule ) {
@@ -32,7 +30,8 @@ export function attentionRules( rules = [], limit = Infinity ) {
 		.filter( ( rule ) => rule.enabled !== false && rule.count > 0 )
 		.sort(
 			( a, b ) =>
-				( RANK[ b.severity ] || 0 ) - ( RANK[ a.severity ] || 0 ) ||
+				( SEVERITY_RANK[ b.severity ] || 0 ) -
+					( SEVERITY_RANK[ a.severity ] || 0 ) ||
 				b.count - a.count ||
 				byId( a, b )
 		)

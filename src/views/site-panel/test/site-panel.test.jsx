@@ -113,6 +113,7 @@ const ITEMS = [
 function setup( {
 	siteId = 12,
 	preload = { '/multisite-radar/v1/sites/12': { body: DETAIL, headers: {} } },
+	extra = {},
 } = {} ) {
 	const registry = createRegistry();
 	registry.register( noticesStore );
@@ -120,7 +121,12 @@ function setup( {
 	const props = { onNavigate: vi.fn(), onClose: vi.fn() };
 	render(
 		<RegistryProvider value={ registry }>
-			<SitePanel siteId={ siteId } items={ ITEMS } { ...props } />
+			<SitePanel
+				siteId={ siteId }
+				items={ ITEMS }
+				{ ...props }
+				{ ...extra }
+			/>
 		</RegistryProvider>
 	);
 	return props;
@@ -427,4 +433,118 @@ test( 'the History period select has a unique, explicit id', () => {
 	expect( screen.getByRole( 'combobox', { name: 'Period' } ).id ).toBe(
 		'msradar-site-history-period'
 	);
+} );
+
+test( 'the header shows the icon, the address, the badges and the site actions', () => {
+	setup( {
+		siteId: 17,
+		preload: {
+			'/multisite-radar/v1/sites/17': {
+				body: {
+					...DETAIL,
+					id: 17,
+					icon_url: 'https://example.test/rh/icon-64.png',
+				},
+				headers: {},
+			},
+		},
+	} );
+
+	const dialog = screen.getByRole( 'dialog', { name: 'Blog RH' } );
+	const header = dialog.querySelector( '.msradar-panel-header' );
+	expect( header.querySelector( 'img' ) ).toHaveAttribute(
+		'src',
+		'https://example.test/rh/icon-64.png'
+	);
+	expect(
+		within( header ).getByText( 'example.test/rh' )
+	).toBeInTheDocument();
+	expect( within( header ).getByText( 'Warning' ) ).toHaveClass(
+		'msradar-badge--warning'
+	);
+	expect( within( header ).getByText( 'Inactive site' ) ).toHaveClass(
+		'msradar-badge'
+	);
+	expect( within( header ).getByText( 'Public' ) ).toHaveClass(
+		'msradar-badge'
+	);
+	expect(
+		within( header ).getByRole( 'link', { name: 'Site dashboard' } )
+	).toHaveAttribute( 'href', 'https://example.test/rh/wp-admin/' );
+	const visit = within( header ).getByRole( 'link', { name: /Visit site/ } );
+	expect( visit ).toHaveAttribute( 'href', 'https://example.test/rh/' );
+	expect( visit ).toHaveAttribute( 'target', '_blank' );
+	expect(
+		within( header ).queryByRole( 'button', { name: 'Analyse again' } )
+	).toBeNull();
+} );
+
+test( 'Analyse again is offered when the screen can start an analysis', () => {
+	const onRescan = vi.fn();
+	setup( { extra: { onRescan } } );
+
+	fireEvent.click( screen.getByRole( 'button', { name: 'Analyse again' } ) );
+
+	expect( onRescan ).toHaveBeenCalledWith( 12 );
+} );
+
+test( 'three key figures sit under the header', () => {
+	setup();
+
+	const tiles = document.querySelector( '.msradar-kpis' );
+	const texts = within( tiles )
+		.getAllByRole( 'listitem' )
+		.map( ( item ) => item.textContent );
+	expect( texts.slice( 0, 2 ) ).toEqual( [ '5Published content', '3Users' ] );
+	expect( texts[ 2 ] ).toMatch( /Last activity$/ );
+} );
+
+test( 'the summary is arranged in sections, with the screenshot of the active theme and a storage gauge', () => {
+	setup( {
+		siteId: 18,
+		preload: {
+			'/multisite-radar/v1/sites/18': {
+				body: {
+					...DETAIL,
+					id: 18,
+					disk_bytes: 3145728,
+					db_bytes: 1048576,
+					extensions: {
+						...DETAIL.extensions,
+						theme: {
+							...DETAIL.extensions.theme,
+							screenshot_url:
+								'https://example.test/wp-content/themes/tt5/screenshot.png',
+						},
+					},
+				},
+				headers: {},
+			},
+		},
+	} );
+
+	for ( const name of [ 'Alerts', 'Appearance', 'Storage', 'Activity' ] ) {
+		expect( screen.getByRole( 'region', { name } ) ).toBeInTheDocument();
+	}
+	expect(
+		within( screen.getByRole( 'region', { name: 'Alerts' } ) ).getByText(
+			'Inactive for 8 months'
+		)
+	).toBeInTheDocument();
+	expect(
+		screen
+			.getByRole( 'region', { name: 'Appearance' } )
+			.querySelector( 'img' )
+	).toHaveAttribute(
+		'src',
+		'https://example.test/wp-content/themes/tt5/screenshot.png'
+	);
+	expect( document.querySelector( '.msradar-gauge__files' ) ).toHaveStyle( {
+		width: '75%',
+	} );
+	expect(
+		within( screen.getByRole( 'region', { name: 'Storage' } ) ).getByText(
+			'3 MB'
+		)
+	).toBeInTheDocument();
 } );
