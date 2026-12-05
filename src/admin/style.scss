@@ -606,6 +606,12 @@ $msradar-dashes: (
 	margin: 4px 0 8px;
 }
 
+// Entre 783 et ~1050 px, l'encadré « Derniers changements » du cockpit est plus
+// étroit que le tableau : il défile dans l'encadré plutôt que la page entière.
+.msradar-events-list {
+	overflow-x: auto;
+}
+
 .msradar-events-list .components-base-control {
 	max-width: 280px;
 	margin-bottom: 12px;
