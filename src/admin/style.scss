@@ -676,3 +676,269 @@ $msradar-dashes: (
 		background: var(--wp-admin-theme-color, #3858e9);
 	}
 }
+
+// Mini-courbe (src/components/sparkline.jsx).
+.msradar-sparkline {
+	display: block;
+	width: 100%;
+	max-width: 160px;
+	height: 32px;
+
+	polyline {
+		fill: none;
+		stroke: var(--wp-admin-theme-color, #3858e9);
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+
+	&--error polyline {
+		stroke: var(--msradar-error);
+	}
+
+	&--warning polyline {
+		stroke: var(--msradar-warning);
+	}
+
+	&--info polyline {
+		stroke: var(--msradar-info);
+	}
+}
+
+// Anneau (src/components/donut.jsx).
+.msradar-donut {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin: 0;
+
+	&__ring {
+		position: relative;
+		flex: none;
+		width: 140px;
+		height: 140px;
+
+		svg {
+			width: 100%;
+			height: 100%;
+		}
+	}
+
+	&__track,
+	&__segment {
+		fill: none;
+		stroke-width: 6;
+	}
+
+	&__track {
+		stroke: var(--msradar-track);
+	}
+
+	&__segment--error {
+		stroke: var(--msradar-error);
+	}
+
+	&__segment--warning {
+		stroke: var(--msradar-warning);
+	}
+
+	&__segment--info {
+		stroke: var(--msradar-info);
+	}
+
+	&__segment--none {
+		stroke: var(--msradar-none);
+	}
+
+	&__center {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin: 0;
+		text-align: center;
+
+		strong {
+			font-size: 22px;
+			line-height: 1.2;
+		}
+
+		span {
+			color: var(--msradar-muted);
+			font-size: 12px;
+		}
+	}
+
+	&__legend {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			margin: 0 0 4px;
+		}
+	}
+
+	&__swatch {
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+	}
+
+	&__swatch--error {
+		background: var(--msradar-error);
+	}
+
+	&__swatch--warning {
+		background: var(--msradar-warning);
+	}
+
+	&__swatch--info {
+		background: var(--msradar-info);
+	}
+
+	&__swatch--none {
+		background: var(--msradar-none);
+	}
+}
+
+// Barres horizontales (src/components/bar-list.jsx).
+.msradar-barlist {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__item {
+		display: grid;
+		grid-template-columns: 24px minmax(0, 1fr) minmax(60px, 30%) auto;
+		align-items: center;
+		gap: 8px;
+		margin: 0 0 8px;
+	}
+
+	&__label {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__bar {
+		height: 8px;
+		overflow: hidden;
+		border-radius: 4px;
+		background: var(--msradar-track);
+	}
+
+	&__fill {
+		display: block;
+		height: 100%;
+		background: var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&__value {
+		color: var(--msradar-muted);
+		font-size: 12px;
+		white-space: nowrap;
+	}
+}
+
+// Carte du réseau (src/components/site-map.jsx). L'erreur porte aussi un point
+// blanc : la couleur n'est pas le seul signe (WCAG 1.4.1).
+.msradar-sitemap {
+
+	&__grid {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 2px;
+		margin: 8px 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			margin: 0;
+		}
+	}
+
+	&__cell {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		width: var(--msradar-cell, 20px);
+		height: var(--msradar-cell, 20px);
+		padding: 0;
+		border: 1px solid var(--msradar-surface);
+		border-radius: 2px;
+		background: var(--msradar-none);
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+			outline-offset: 1px;
+		}
+
+		&--info {
+			background: var(--msradar-info);
+		}
+
+		&--warning {
+			background: var(--msradar-warning);
+		}
+
+		&--error {
+			background: var(--msradar-error);
+
+			&::after {
+				content: "";
+				width: 30%;
+				height: 30%;
+				border-radius: 50%;
+				background: var(--msradar-surface);
+			}
+		}
+	}
+
+	&__caption {
+		min-height: 1.5em;
+		margin: 0;
+		color: var(--msradar-muted);
+	}
+
+	&__more {
+		margin: 4px 0 0;
+		font-weight: 600;
+	}
+
+	&__legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin: 8px 0 0;
+		padding: 0;
+		font-size: 12px;
+		list-style: none;
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+		}
+	}
+
+	&__swatch {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 12px;
+		height: 12px;
+		border-radius: 2px;
+	}
+}
