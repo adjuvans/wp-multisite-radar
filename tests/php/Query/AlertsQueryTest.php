@@ -1,6 +1,7 @@
 <?php
 namespace MultisiteRadar\Tests\Query;
 
+use MultisiteRadar\Query\AlertsQuery;
 use MultisiteRadar\Tests\TestCase;
 
 final class AlertsQueryTest extends TestCase {
@@ -158,5 +159,27 @@ final class AlertsQueryTest extends TestCase {
 		$sentences = array_column( $summary['by_rule'], 'description', 'rule' );
 		$this->assertSame( $this->plugin()->rules()->get( 'no_users' )->description(), $sentences['no_users'] );
 		$this->assertSame( [ 'rule', 'label', 'description', 'severity', 'enabled', 'count' ], array_keys( $summary['by_rule'][0] ) );
+	}
+
+	public function test_attention_keeps_enabled_rules_with_sites_by_severity_then_number_of_sites(): void {
+		$rule    = static fn ( string $id, string $severity, int $count, bool $enabled = true ): array => [
+			'rule'     => $id,
+			'severity' => $severity,
+			'count'    => $count,
+			'enabled'  => $enabled,
+		];
+		$by_rule = [
+			$rule( 'b', 'warning', 2 ),
+			$rule( 'a', 'warning', 2 ),
+			$rule( 'c', 'error', 1 ),
+			$rule( 'd', 'info', 9 ),
+			$rule( 'e', 'error', 5, false ),
+			$rule( 'f', 'error', 0 ),
+			$rule( 'g', 'warning', 7 ),
+		];
+
+		$this->assertSame( [ 'c', 'g', 'a', 'b', 'd' ], array_column( AlertsQuery::attention( $by_rule, 10 ), 'rule' ) );
+		$this->assertSame( [ 'c', 'g', 'a' ], array_column( AlertsQuery::attention( $by_rule, 3 ), 'rule' ) );
+		$this->assertSame( [], AlertsQuery::attention( [], 3 ) );
 	}
 }

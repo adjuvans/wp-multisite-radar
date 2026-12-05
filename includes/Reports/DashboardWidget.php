@@ -9,31 +9,42 @@ use MultisiteRadar\Query\AlertsQuery;
 use MultisiteRadar\Query\InventoryQuery;
 
 /**
- * Widget du tableau de bord réseau (spec §7.3), rendu en PHP : chiffres clés et cinq alertes principales.
+ * Widget du tableau de bord réseau (spec 2.1 § 8), rendu en PHP sans JavaScript : cinq tuiles avec icône, mêmes
+ * chiffres que le cockpit, puis les trois cartes « À traiter maintenant ».
  */
 final class DashboardWidget {
 
 	public const ID = 'msradar_summary';
 
-	private const TOP = 5;
+	private const CARDS = 3;
 
 	public const STYLE_HANDLE = 'msradar-dashboard-widget';
 
 	/**
-	 * Style du widget (écart E4 du plan rc.2) : tuiles en grille, pastilles de gravité aux couleurs de l'écran Alertes.
+	 * Style du widget (écart E4 du plan rc.2) : couleurs en variables CSS, tuiles en grille, cartes bordées de la
+	 * couleur de leur gravité, pastilles aux couleurs de l'écran Alertes.
 	 */
-	private const STYLE = '.msradar-widget__tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:0 0 16px;padding:0;list-style:none}'
+	private const STYLE = '.msradar-widget{--msradar-border:#dcdcde;--msradar-text:#1d2327;--msradar-muted:#50575e;--msradar-accent:var(--wp-admin-theme-color,#2271b1);--msradar-error:#d63638;--msradar-error-bg:#fcf0f1;--msradar-error-text:#8a2424;--msradar-warning:#996800;--msradar-warning-bg:#fcf9e8;--msradar-warning-text:#6d4c00;--msradar-info:#2271b1;--msradar-info-bg:#f0f6fc;--msradar-info-text:#0a4b78}'
+		. '.msradar-widget__tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:0 0 16px;padding:0;list-style:none}'
 		. '.msradar-widget__tile{margin:0}'
-		. '.msradar-widget__tile a{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #dcdcde;border-radius:4px;color:#1d2327;text-decoration:none}'
-		. '.msradar-widget__tile a:hover,.msradar-widget__tile a:focus{border-color:var(--wp-admin-theme-color,#2271b1)}'
+		. '.msradar-widget__tile a{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--msradar-border);border-radius:4px;color:var(--msradar-text);text-decoration:none}'
+		. '.msradar-widget__tile a:hover,.msradar-widget__tile a:focus{border-color:var(--msradar-accent)}'
+		. '.msradar-widget__tile .dashicons{color:var(--msradar-muted)}'
+		. '.msradar-widget__tile--error .dashicons{color:var(--msradar-error)}'
+		. '.msradar-widget__tile--warning .dashicons{color:var(--msradar-warning)}'
+		. '.msradar-widget__tile--updates .dashicons{color:var(--msradar-info)}'
 		. '.msradar-widget__value{display:block;font-size:20px;font-weight:600;line-height:1.3}'
-		. '.msradar-widget__label{display:block;color:#50575e;font-size:12px}'
-		. '.msradar-widget__alerts{margin:0;padding:0;list-style:none}'
-		. '.msradar-widget__alerts li{margin:0 0 8px}'
+		. '.msradar-widget__label,.msradar-widget__detail{display:block;color:var(--msradar-muted);font-size:12px}'
+		. '.msradar-widget__cards{margin:0;padding:0;list-style:none}'
+		. '.msradar-widget__card{margin:0 0 8px;padding:8px 12px;border:1px solid var(--msradar-border);border-inline-start-width:4px;border-radius:4px}'
+		. '.msradar-widget__card--error{border-inline-start-color:var(--msradar-error)}'
+		. '.msradar-widget__card--warning{border-inline-start-color:var(--msradar-warning)}'
+		. '.msradar-widget__card--info{border-inline-start-color:var(--msradar-info)}'
+		. '.msradar-widget__card p{margin:4px 0}'
 		. '.msradar-widget__severity{display:inline-block;margin-inline-end:6px;padding:0 6px;border-radius:2px;font-size:12px}'
-		. '.msradar-widget__severity--error{background:#fcf0f1;color:#8a2424}'
-		. '.msradar-widget__severity--warning{background:#fcf9e8;color:#6d4c00}'
-		. '.msradar-widget__severity--info{background:#f0f6fc;color:#0a4b78}'
+		. '.msradar-widget__severity--error{background:var(--msradar-error-bg);color:var(--msradar-error-text)}'
+		. '.msradar-widget__severity--warning{background:var(--msradar-warning-bg);color:var(--msradar-warning-text)}'
+		. '.msradar-widget__severity--info{background:var(--msradar-info-bg);color:var(--msradar-info-text)}'
 		. '.msradar-widget__more{margin:12px 0 0;text-align:end}';
 
 	private AlertsQuery $alerts;
@@ -62,62 +73,125 @@ final class DashboardWidget {
 		try {
 			$summary   = $this->alerts->summary( get_current_network_id() );
 			$inventory = $this->inventory->summary();
-			$top       = $this->alerts->list(
-				[
-					'orderby'  => 'severity',
-					'order'    => 'desc',
-					'per_page' => self::TOP,
-				]
-			);
 		} catch ( \Throwable $error ) {
 			do_action( 'msradar_error', __METHOD__, $error );
 			echo '<p>' . esc_html__( 'Multisite Radar could not read its data. Try again in a moment.', 'multisite-radar' ) . '</p>';
 			return;
 		}
 
-		$plugin_updates = (int) $inventory['plugins']['updates'];
-		$theme_updates  = (int) $inventory['themes']['updates'];
-		$tiles          = [
-			[ __( 'Sites', 'multisite-radar' ), (int) $summary['total_sites'], Menu::url( 'sites' ) ],
-			[ __( 'Sites with an error', 'multisite-radar' ), (int) $summary['by_severity']['error'], Menu::url( 'sites', [ 'alert_level' => 'error' ] ) ],
-			[ __( 'Sites with a warning', 'multisite-radar' ), (int) $summary['by_severity']['warning'], Menu::url( 'sites', [ 'alert_level' => 'warning' ] ) ],
-			[ __( 'Unused plugins', 'multisite-radar' ), (int) $inventory['plugins']['unused'], Menu::url( 'plugins', [ 'status' => 'unused' ] ) ],
-			[ __( 'Pending updates', 'multisite-radar' ), $plugin_updates + $theme_updates, Menu::url( 0 === $plugin_updates && $theme_updates > 0 ? 'themes' : 'plugins', [ 'has_update' => '1' ] ) ],
+		$pending = (int) $summary['pending_sites'];
+		if ( $pending > 0 ) {
+			/* translators: %d: number of sites not analysed yet. */
+			$waiting = sprintf( _n( '%d awaiting analysis', '%d awaiting analysis', $pending, 'multisite-radar' ), $pending );
+		} else {
+			$waiting = __( 'All analysed', 'multisite-radar' );
+		}
+		/* translators: 1: number of plugins, 2: number of themes. */
+		$pair    = __( 'Plugins: %1$d · Themes: %2$d', 'multisite-radar' );
+		$plugins = $inventory['plugins'];
+		$themes  = $inventory['themes'];
+		$tiles   = [
+			[
+				'key'    => 'sites',
+				'icon'   => 'dashicons-admin-multisite',
+				'label'  => __( 'Sites analysed', 'multisite-radar' ),
+				'value'  => (int) $summary['scanned_sites'],
+				'detail' => $waiting,
+				'url'    => Menu::url( 'sites' ),
+			],
+			[
+				'key'    => 'error',
+				'icon'   => 'dashicons-dismiss',
+				'label'  => __( 'Sites with errors', 'multisite-radar' ),
+				'value'  => (int) $summary['by_severity']['error'],
+				'detail' => '',
+				'url'    => Menu::url( 'sites', [ 'alert_level' => 'error' ] ),
+			],
+			[
+				'key'    => 'warning',
+				'icon'   => 'dashicons-warning',
+				'label'  => __( 'Sites with warnings', 'multisite-radar' ),
+				'value'  => (int) $summary['by_severity']['warning'],
+				'detail' => '',
+				'url'    => Menu::url( 'sites', [ 'alert_level' => 'warning' ] ),
+			],
+			[
+				'key'    => 'updates',
+				'icon'   => 'dashicons-update',
+				'label'  => __( 'Updates available', 'multisite-radar' ),
+				'value'  => (int) $plugins['updates'] + (int) $themes['updates'],
+				'detail' => sprintf( $pair, (int) $plugins['updates'], (int) $themes['updates'] ),
+				'url'    => Menu::url( 0 === (int) $plugins['updates'] && (int) $themes['updates'] > 0 ? 'themes' : 'plugins', [ 'has_update' => '1' ] ),
+			],
+			[
+				'key'    => 'unused',
+				'icon'   => 'dashicons-archive',
+				'label'  => __( 'Unused plugins and themes', 'multisite-radar' ),
+				'value'  => (int) $plugins['unused'] + (int) $themes['unused'],
+				'detail' => sprintf( $pair, (int) $plugins['unused'], (int) $themes['unused'] ),
+				'url'    => Menu::url( 0 === (int) $plugins['unused'] && (int) $themes['unused'] > 0 ? 'themes' : 'plugins', [ 'status' => 'unused' ] ),
+			],
 		];
-		echo '<ul class="msradar-widget__tiles">';
+
+		echo '<div class="msradar-widget"><ul class="msradar-widget__tiles">';
 		foreach ( $tiles as $tile ) {
 			printf(
-				'<li class="msradar-widget__tile"><a href="%1$s"><span class="msradar-widget__value">%2$s</span> <span class="msradar-widget__label">%3$s</span></a></li>',
-				esc_url( $tile[2] ),
-				esc_html( number_format_i18n( $tile[1] ) ),
-				esc_html( $tile[0] )
+				'<li class="msradar-widget__tile msradar-widget__tile--%1$s"><a href="%2$s"><span class="dashicons %3$s" aria-hidden="true"></span> <span class="msradar-widget__value">%4$s</span> <span class="msradar-widget__label">%5$s</span>',
+				esc_attr( $tile['key'] ),
+				esc_url( $tile['url'] ),
+				esc_attr( $tile['icon'] ),
+				esc_html( number_format_i18n( $tile['value'] ) ),
+				esc_html( $tile['label'] )
 			);
+			if ( '' !== $tile['detail'] ) {
+				printf( ' <span class="msradar-widget__detail">%s</span>', esc_html( $tile['detail'] ) );
+			}
+			echo '</a></li>';
 		}
 		echo '</ul>';
 
-		if ( [] === $top['items'] ) {
-			echo '<p>' . esc_html__( 'No alert on the network.', 'multisite-radar' ) . '</p>';
-		} else {
-			$severities = [
-				'error'   => __( 'Error', 'multisite-radar' ),
-				'warning' => __( 'Warning', 'multisite-radar' ),
-				'info'    => __( 'Info', 'multisite-radar' ),
-			];
-			echo '<h3>' . esc_html__( 'Main alerts', 'multisite-radar' ) . '</h3><ul class="msradar-widget__alerts">';
-			foreach ( $top['items'] as $alert ) {
-				$severity = isset( $severities[ $alert['severity'] ] ) ? (string) $alert['severity'] : 'info';
-				// Lien souligné : au milieu d'un texte, la couleur seule ne le distingue pas (WCAG 1.4.1).
-				printf(
-					'<li><span class="msradar-widget__severity msradar-widget__severity--%1$s">%2$s</span> <a href="%3$s" style="text-decoration: underline;">%4$s</a> — %5$s</li>',
-					esc_attr( $severity ),
-					esc_html( $severities[ $severity ] ),
-					esc_url( Menu::url( 'sites', [ 'site' => (int) $alert['site']['id'] ] ) ),
-					esc_html( $alert['site']['name'] ),
-					esc_html( $alert['message'] )
-				);
-			}
-			echo '</ul>';
+		$this->render_attention( (array) $summary['by_rule'] );
+
+		printf( '<p class="msradar-widget__more"><a href="%1$s">%2$s</a></p></div>', esc_url( Menu::url( 'overview' ) ), esc_html__( 'Open Multisite Radar', 'multisite-radar' ) );
+	}
+
+	/**
+	 * « À traiter maintenant » : les trois cartes les plus graves du fil d'attention (spec 2.1 § 8).
+	 *
+	 * @param array[] $by_rule by_rule de AlertsQuery::summary().
+	 */
+	private function render_attention( array $by_rule ): void {
+		echo '<h3>' . esc_html__( 'Needs attention now', 'multisite-radar' ) . '</h3>';
+		$cards = AlertsQuery::attention( $by_rule, self::CARDS );
+		if ( [] === $cards ) {
+			echo '<p>' . esc_html__( 'Nothing needs attention: no site has an alert.', 'multisite-radar' ) . '</p>';
+			return;
 		}
-		printf( '<p class="msradar-widget__more"><a href="%1$s">%2$s</a></p>', esc_url( Menu::url( 'overview' ) ), esc_html__( 'Open Multisite Radar', 'multisite-radar' ) );
+		$severities = [
+			'error'   => __( 'Error', 'multisite-radar' ),
+			'warning' => __( 'Warning', 'multisite-radar' ),
+			'info'    => __( 'Info', 'multisite-radar' ),
+		];
+		echo '<ul class="msradar-widget__cards">';
+		foreach ( $cards as $card ) {
+			$severity = isset( $severities[ $card['severity'] ] ) ? (string) $card['severity'] : 'info';
+			$title    = sprintf(
+				/* translators: 1: alert rule, 2: number of sites concerned. */
+				__( '%1$s · %2$s', 'multisite-radar' ),
+				(string) $card['label'],
+				number_format_i18n( (int) $card['count'] )
+			);
+			// Lien souligné : au milieu d'un texte, la couleur seule ne le distingue pas (WCAG 1.4.1).
+			printf(
+				'<li class="msradar-widget__card msradar-widget__card--%1$s"><span class="msradar-widget__severity msradar-widget__severity--%1$s">%2$s</span> <strong>%3$s</strong><p>%4$s</p><a href="%5$s" style="text-decoration: underline;">%6$s<span class="screen-reader-text"> (%3$s)</span></a></li>',
+				esc_attr( $severity ),
+				esc_html( $severities[ $severity ] ),
+				esc_html( $title ),
+				esc_html( (string) ( $card['description'] ?? '' ) ),
+				esc_url( Menu::url( 'alerts', [ 'rule' => (string) $card['rule'] ] ) ),
+				esc_html__( 'See the sites', 'multisite-radar' )
+			);
+		}
+		echo '</ul>';
 	}
 }

@@ -76,6 +76,35 @@ final class AlertsQuery {
 	}
 
 	/**
+	 * Règles du fil d'attention (spec 2.1 § 6) : activées, avec au moins un site, de la plus grave à la moins grave,
+	 * puis du plus grand nombre de sites au plus petit, puis par identifiant. Même ordre que attentionRules() (JS).
+	 *
+	 * @param array[] $by_rule by_rule de summary().
+	 * @param int     $limit   Règles au plus.
+	 * @return array[]
+	 */
+	public static function attention( array $by_rule, int $limit ): array {
+		$rules = array_values(
+			array_filter(
+				$by_rule,
+				static fn ( array $rule ): bool => ! empty( $rule['enabled'] ) && (int) ( $rule['count'] ?? 0 ) > 0
+			)
+		);
+		usort(
+			$rules,
+			static function ( array $a, array $b ): int {
+				$by_level = Severity::level( (string) $b['severity'] ) <=> Severity::level( (string) $a['severity'] );
+				if ( 0 !== $by_level ) {
+					return $by_level;
+				}
+				$by_count = (int) $b['count'] <=> (int) $a['count'];
+				return 0 !== $by_count ? $by_count : strcmp( (string) $a['rule'], (string) $b['rule'] );
+			}
+		);
+		return array_slice( $rules, 0, max( 0, $limit ) );
+	}
+
+	/**
 	 * Liste site × règle du réseau courant. La gravité est celle des réglages actuels de la règle :
 	 * elle sert au filtre, au tri et à l'affichage. Les règles désactivées n'apparaissent pas.
 	 *

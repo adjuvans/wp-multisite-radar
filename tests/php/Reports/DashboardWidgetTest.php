@@ -1,7 +1,14 @@
 <?php
 namespace MultisiteRadar\Tests\Reports;
 
+use MultisiteRadar\Alerts\Alert;
+use MultisiteRadar\Alerts\AlertEvaluator;
+use MultisiteRadar\Alerts\AlertFormatter;
+use MultisiteRadar\Alerts\RuleInterface;
+use MultisiteRadar\Alerts\RuleRegistry;
+use MultisiteRadar\Query\AlertsQuery;
 use MultisiteRadar\Reports\DashboardWidget;
+use MultisiteRadar\Storage\SiteRecord;
 use MultisiteRadar\Tests\TestCase;
 
 final class DashboardWidgetTest extends TestCase {
@@ -48,35 +55,97 @@ final class DashboardWidgetTest extends TestCase {
 		$this->assertTrue( isset( $GLOBALS['wp_meta_boxes']['dashboard-network']['normal']['core'][ DashboardWidget::ID ] ) );
 	}
 
-	public function test_it_shows_the_key_figures_and_the_main_alerts_escaped(): void {
+	public function test_five_tiles_with_an_icon_lead_to_the_filtered_screens(): void {
 		$html = $this->render();
 
-		$this->assertStringContainsString( 'Sites with an error', $html );
-		$this->assertStringContainsString( 'R&amp;D &lt;script&gt;', $html );
-		$this->assertStringNotContainsString( '<script>', $html );
-		$this->assertStringContainsString( 'site=5201', $html );
-		$this->assertStringContainsString( 'page=multisite-radar', $html );
-	}
-
-	public function test_the_links_inside_a_sentence_are_underlined(): void {
-		$html = $this->render();
-
-		$this->assertMatchesRegularExpression( '/<a href="[^"]*site=5201[^"]*" style="text-decoration: underline;">/', $html );
-	}
-
-	public function test_each_tile_leads_to_the_filtered_screen(): void {
-		$html = $this->render();
-
-		$this->assertSame( 5, substr_count( $html, 'class="msradar-widget__tile"' ) );
+		$this->assertStringContainsString( '<div class="msradar-widget">', $html );
+		$this->assertSame( 5, substr_count( $html, 'class="msradar-widget__tile ' ) );
+		$this->assertSame( 5, preg_match_all( '/<span class="dashicons dashicons-[a-z0-9-]+" aria-hidden="true"><\/span>/', $html ) );
+		foreach ( [ 'Sites analysed', 'Sites with errors', 'Sites with warnings', 'Updates available', 'Unused plugins and themes' ] as $label ) {
+			$this->assertStringContainsString( $label, $html );
+		}
 		foreach ( [ 'alert_level=error', 'alert_level=warning', 'status=unused', 'has_update=1', 'page=multisite-radar-sites' ] as $fragment ) {
 			$this->assertStringContainsString( $fragment, $html );
 		}
+		$this->assertStringContainsString( 'page=multisite-radar', $html );
 	}
 
-	public function test_main_alerts_carry_their_severity(): void {
+	public function test_needs_attention_shows_the_most_severe_rules_as_cards(): void {
+		$rule = $this->plugin()->rules()->get( 'no_users' );
+
 		$html = $this->render();
 
-		$this->assertMatchesRegularExpression( '/<span class="msradar-widget__severity msradar-widget__severity--(error|warning|info)">[^<]+<\/span>/', $html );
+		$this->assertStringContainsString( 'Needs attention now', $html );
+		$this->assertMatchesRegularExpression( '/<strong>' . preg_quote( esc_html( $rule->label() ), '/' ) . ' · \d+<\/strong>/', $html );
+		$this->assertStringContainsString( esc_html( $rule->description() ), $html );
+		$this->assertMatchesRegularExpression( '/<span class="msradar-widget__severity msradar-widget__severity--error">[^<]+<\/span>/', $html );
+		$this->assertLessThanOrEqual( 3, substr_count( $html, 'class="msradar-widget__card ' ) );
+	}
+
+	public function test_the_label_and_the_sentence_of_a_rule_are_escaped(): void {
+		$add = static function ( array $rules ): array {
+			$rules[] = new class() implements RuleInterface {
+				public function id(): string {
+					return 'markup';
+				}
+				public function label(): string {
+					return 'Rule <b>x</b>';
+				}
+				public function description(): string {
+					return 'Sentence <i>y</i>';
+				}
+				public function default_severity(): string {
+					return 'error';
+				}
+				public function params_schema(): array {
+					return [ 'type' => 'object' ];
+				}
+				public function default_params(): array {
+					return [];
+				}
+				public function evaluate( SiteRecord $site, array $params, int $now ): ?Alert {
+					return null;
+				}
+				public function message( array $args ): string {
+					return '';
+				}
+			};
+			return $rules;
+		};
+		$this->make_record( 5202, [ 'scanned_at' => '2026-09-01 00:00:00', 'alert_level' => 3, 'alerts_count' => 1, 'alert_rules' => ',markup,' ] );
+		add_filter( 'msradar_alert_rules', $add );
+		try {
+			$rules  = RuleRegistry::create_default();
+			$widget = new DashboardWidget(
+				new AlertsQuery( $this->plugin()->sites(), $rules, new AlertEvaluator( $rules, $this->plugin()->settings() ), new AlertFormatter( $rules ) ),
+				$this->plugin()->inventory_query()
+			);
+			ob_start();
+			$widget->render();
+			$html = (string) ob_get_clean();
+		} finally {
+			remove_filter( 'msradar_alert_rules', $add );
+		}
+
+		$this->assertStringContainsString( 'Rule &lt;b&gt;x&lt;/b&gt;', $html );
+		$this->assertStringContainsString( 'Sentence &lt;i&gt;y&lt;/i&gt;', $html );
+		$this->assertStringNotContainsString( '<b>', $html );
+		$this->assertStringNotContainsString( '<i>', $html );
+	}
+
+	public function test_the_links_inside_a_card_are_underlined_and_lead_to_the_alerts_of_the_rule(): void {
+		$html = $this->render();
+
+		$this->assertMatchesRegularExpression( '/<a href="[^"]*page=multisite-radar-alerts[^"]*rule=no_users[^"]*" style="text-decoration: underline;">/', $html );
+	}
+
+	public function test_without_alert_the_widget_says_so_in_one_sentence(): void {
+		$this->plugin()->sites()->delete( 5201 );
+
+		$html = $this->render();
+
+		$this->assertStringContainsString( 'Nothing needs attention: no site has an alert.', $html );
+		$this->assertSame( 0, substr_count( $html, 'class="msradar-widget__card ' ) );
 	}
 
 	public function test_its_style_is_loaded_with_the_widget_only(): void {
@@ -88,6 +157,7 @@ final class DashboardWidgetTest extends TestCase {
 
 		$this->assertTrue( wp_style_is( DashboardWidget::STYLE_HANDLE, 'enqueued' ) );
 		$this->assertStringContainsString( '.msradar-widget__tiles', implode( '', (array) wp_styles()->get_data( DashboardWidget::STYLE_HANDLE, 'after' ) ) );
+		$this->assertStringContainsString( '--msradar-error', implode( '', (array) wp_styles()->get_data( DashboardWidget::STYLE_HANDLE, 'after' ) ) );
 	}
 
 	public function test_a_failed_read_shows_a_message_instead_of_breaking_the_dashboard(): void {
