@@ -44,6 +44,50 @@ export function eventTypes() {
 	];
 }
 
+/**
+ * Pastille de chaque type de changement (version compacte : Vue d'ensemble, fiche d'un site) : libellé et ton.
+ *
+ * @return {Object<string, Array<string>>} Type => [ libellé, ton ].
+ */
+export function eventBadges() {
+	return {
+		site_created: [ __( 'Site created', 'multisite-radar' ), 'success' ],
+		site_deleted: [ __( 'Site deleted', 'multisite-radar' ), 'error' ],
+		plugin_activated: [
+			__( 'Plugin activated', 'multisite-radar' ),
+			'success',
+		],
+		plugin_deactivated: [
+			__( 'Plugin deactivated', 'multisite-radar' ),
+			'',
+		],
+		theme_switched: [ __( 'Theme switched', 'multisite-radar' ), 'info' ],
+		alert_raised: [ __( 'New alert', 'multisite-radar' ), 'warning' ],
+		alert_resolved: [
+			__( 'Alert resolved', 'multisite-radar' ),
+			'success',
+		],
+	};
+}
+
+function EventBadge( { type } ) {
+	const badge = eventBadges()[ type ];
+	if ( ! badge ) {
+		return null;
+	}
+	return (
+		<span
+			className={
+				badge[ 1 ]
+					? `msradar-badge msradar-badge--${ badge[ 1 ] }`
+					: 'msradar-badge'
+			}
+		>
+			{ badge[ 0 ] }
+		</span>
+	);
+}
+
 function SiteCell( { site } ) {
 	if ( ! site ) {
 		return __( 'Whole network', 'multisite-radar' );
@@ -152,7 +196,16 @@ export default function EventsList( {
 										<SiteCell site={ event.site } />
 									</td>
 								) }
-								<td>{ event.message }</td>
+								<td>
+									{ compact && (
+										<>
+											<EventBadge
+												type={ event.type }
+											/>{ ' ' }
+										</>
+									) }
+									<span>{ event.message }</span>
+								</td>
 							</tr>
 						) ) }
 					</tbody>

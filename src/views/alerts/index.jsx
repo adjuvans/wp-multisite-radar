@@ -2,8 +2,10 @@ import { Button } from '@wordpress/components';
 import { useCallback, useMemo, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import { closeSmall, info, wordpress } from '@wordpress/icons';
-import { pageUrl } from '../../admin/config';
-import AttentionCard, { attentionRules } from '../../components/attention-card';
+import AttentionCard, {
+	attentionExtra,
+	attentionRules,
+} from '../../components/attention-card';
 import { DataViews } from '../../components/data-views';
 import ErrorNotice from '../../components/error-notice';
 import Skeleton from '../../components/skeleton';
@@ -42,11 +44,6 @@ function actions( onOpen ) {
 		},
 	];
 }
-
-/**
- * Règle des mises à jour en attente (Alerts\Rules\UpdatesPendingRule) : sa carte ouvre aussi Extensions.
- */
-const UPDATES_RULE = 'updates_pending';
 
 export default function AlertsView() {
 	const [ state, setState ] = useUrlState(
@@ -90,7 +87,6 @@ export default function AlertsView() {
 			} ) ),
 		[ setState ]
 	);
-	const pluginsWithUpdate = pageUrl( 'plugins', { has_update: '1' } );
 
 	const onChangeView = ( next ) => {
 		setState( ( current ) => fromAlertsView( next, current ) );
@@ -117,17 +113,7 @@ export default function AlertsView() {
 								rule={ rule }
 								selected={ state.rule.includes( rule.rule ) }
 								onSelect={ () => toggleRule( rule.rule ) }
-								extra={
-									rule.rule === UPDATES_RULE &&
-									pluginsWithUpdate ? (
-										<a href={ pluginsWithUpdate }>
-											{ __(
-												'Open Plugins',
-												'multisite-radar'
-											) }
-										</a>
-									) : null
-								}
+								extra={ attentionExtra( rule ) }
 							/>
 						</li>
 					) ) }

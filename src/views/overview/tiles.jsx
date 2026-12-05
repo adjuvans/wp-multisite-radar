@@ -1,17 +1,34 @@
-import { Card, CardBody, CardHeader } from '@wordpress/components';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { archive, caution, error, globe, Icon, update } from '@wordpress/icons';
 import { pageUrl } from '../../admin/config';
-import { SeverityBadge } from '../../components/badges';
+import Sparkline from '../../components/sparkline';
 import { formatNumber } from '../../utils/format';
 
-const LEVELS = { error: 3, warning: 2, info: 1 };
+function pair( plugins, themes ) {
+	return sprintf(
+		/* translators: 1: number of plugins, 2: number of themes. */
+		__( 'Plugins: %1$d · Themes: %2$d', 'multisite-radar' ),
+		plugins,
+		themes
+	);
+}
 
-export function Tiles( { summary, inventory = null } ) {
+/**
+ * Les cinq tuiles du cockpit (spec 2.1 § 5.1), chacune un lien vers l'écran filtré. La tuile des avertissements
+ * porte la mini-courbe des 30 derniers jours (écart E2 du plan 2.1), absente tant qu'il n'y a pas d'historique.
+ *
+ * @param {Object}  props
+ * @param {Object}  props.summary   GET /alerts/summary.
+ * @param {?Object} props.inventory GET /inventory/summary, null pendant le chargement.
+ * @param {?Object} props.trend     GET /reports/trends?days=30, null pendant le chargement.
+ */
+export function Tiles( { summary, inventory = null, trend = null } ) {
 	const tiles = [
 		{
 			key: 'sites',
-			label: __( 'Sites', 'multisite-radar' ),
-			value: summary.total_sites,
+			icon: globe,
+			label: __( 'Sites analysed', 'multisite-radar' ),
+			value: summary.scanned_sites,
 			detail:
 				summary.pending_sites > 0
 					? sprintf(
@@ -29,53 +46,55 @@ export function Tiles( { summary, inventory = null } ) {
 		},
 		{
 			key: 'error',
+			icon: error,
 			label: __( 'Sites with errors', 'multisite-radar' ),
 			value: summary.by_severity.error,
 			href: pageUrl( 'sites', { alert_level: 'error' } ),
 		},
 		{
 			key: 'warning',
+			icon: caution,
 			label: __( 'Sites with warnings', 'multisite-radar' ),
 			value: summary.by_severity.warning,
 			href: pageUrl( 'sites', { alert_level: 'warning' } ),
-		},
-		{
-			key: 'info',
-			label: __( 'Sites with information', 'multisite-radar' ),
-			value: summary.by_severity.info,
-			href: pageUrl( 'sites', { alert_level: 'info' } ),
+			chart: trend ? (
+				<Sparkline
+					values={ trend.points.map(
+						( point ) => point.alerts_warning ?? null
+					) }
+					days={ trend.days }
+					tone="warning"
+				/>
+			) : null,
 		},
 	];
 	if ( inventory ) {
 		const { plugins, themes } = inventory;
 		tiles.push(
 			{
-				key: 'unused-plugins',
-				label: __( 'Unused plugins', 'multisite-radar' ),
-				value: plugins.unused,
-				href: pageUrl( 'plugins', { status: 'unused' } ),
-			},
-			{
-				key: 'unused-themes',
-				label: __( 'Unused themes', 'multisite-radar' ),
-				value: themes.unused,
-				href: pageUrl( 'themes', { status: 'unused' } ),
-			},
-			{
 				key: 'updates',
+				icon: update,
 				label: __( 'Updates available', 'multisite-radar' ),
 				value: plugins.updates + themes.updates,
-				detail: sprintf(
-					/* translators: 1: number of plugins with an update, 2: number of themes with an update. */
-					__( 'Plugins: %1$d · Themes: %2$d', 'multisite-radar' ),
-					plugins.updates,
-					themes.updates
-				),
+				detail: pair( plugins.updates, themes.updates ),
 				href: pageUrl(
 					plugins.updates === 0 && themes.updates > 0
 						? 'themes'
 						: 'plugins',
 					{ has_update: '1' }
+				),
+			},
+			{
+				key: 'unused',
+				icon: archive,
+				label: __( 'Unused plugins and themes', 'multisite-radar' ),
+				value: plugins.unused + themes.unused,
+				detail: pair( plugins.unused, themes.unused ),
+				href: pageUrl(
+					plugins.unused === 0 && themes.unused > 0
+						? 'themes'
+						: 'plugins',
+					{ status: 'unused' }
 				),
 			}
 		);
@@ -88,6 +107,10 @@ export function Tiles( { summary, inventory = null } ) {
 					className={ `msradar-tile msradar-tile--${ tile.key }` }
 				>
 					<a className="msradar-tile__link" href={ tile.href }>
+						<Icon
+							icon={ tile.icon }
+							className="msradar-tile__icon"
+						/>
 						<span className="msradar-tile__value">
 							{ formatNumber( tile.value ) }
 						</span>
@@ -99,60 +122,10 @@ export function Tiles( { summary, inventory = null } ) {
 								{ tile.detail }
 							</span>
 						) }
+						{ tile.chart }
 					</a>
 				</li>
 			) ) }
 		</ul>
-	);
-}
-
-export function ToReview( { rules } ) {
-	const items = ( rules || [] )
-		.filter( ( rule ) => rule.enabled !== false && rule.count > 0 )
-		.sort(
-			( a, b ) =>
-				( LEVELS[ b.severity ] || 0 ) - ( LEVELS[ a.severity ] || 0 ) ||
-				b.count - a.count
-		);
-	return (
-		<Card className="msradar-to-review">
-			<CardHeader>
-				<h2>{ __( 'To review', 'multisite-radar' ) }</h2>
-			</CardHeader>
-			<CardBody>
-				{ items.length === 0 ? (
-					<p>
-						{ __( 'No alert on the network.', 'multisite-radar' ) }
-					</p>
-				) : (
-					<ul className="msradar-to-review__list">
-						{ items.map( ( rule ) => (
-							<li key={ rule.rule }>
-								<SeverityBadge level={ rule.severity } />{ ' ' }
-								<a
-									href={ pageUrl( 'sites', {
-										rule: rule.rule,
-									} ) }
-								>
-									{ rule.label }
-								</a>{ ' ' }
-								<span className="msradar-to-review__count">
-									{ sprintf(
-										/* translators: %d: number of sites. */
-										_n(
-											'%d site',
-											'%d sites',
-											rule.count,
-											'multisite-radar'
-										),
-										rule.count
-									) }
-								</span>
-							</li>
-						) ) }
-					</ul>
-				) }
-			</CardBody>
-		</Card>
 	);
 }

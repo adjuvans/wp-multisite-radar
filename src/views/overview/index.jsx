@@ -6,9 +6,15 @@ import Skeleton from '../../components/skeleton';
 import { useResource } from '../../hooks/use-resource';
 import { useScan } from '../../hooks/use-scan';
 import { buildPath } from '../../store/paths';
-import { AlertsTrend, RecentChanges } from './history';
+import { RecentChanges } from './history';
+import {
+	NeedsAttention,
+	NetworkHealth,
+	NetworkMap,
+	TopPlugins,
+} from './panels';
 import { ScanPanel } from './scan-panel';
-import { Tiles, ToReview } from './tiles';
+import { Tiles } from './tiles';
 
 function FirstRun( { total, scan, canManage } ) {
 	return (
@@ -43,11 +49,16 @@ function FirstRun( { total, scan, canManage } ) {
 	);
 }
 
+/**
+ * Vue d'ensemble en cockpit (spec 2.1 § 5.1) : cinq tuiles ; « À traiter maintenant » et la carte du réseau ;
+ * santé du réseau, extensions les plus utilisées et derniers changements ; puis la ligne d'analyse.
+ */
 export default function OverviewView() {
 	const { canManage } = getConfig();
 	const summary = useResource( buildPath( '/alerts/summary' ) );
 	const status = useResource( buildPath( '/scan/status' ) );
 	const inventory = useResource( buildPath( '/inventory/summary' ) );
+	const trends = useResource( buildPath( '/reports/trends', { days: 30 } ) );
 	const scan = useScan();
 	const data = summary.data;
 	const firstRun =
@@ -61,6 +72,7 @@ export default function OverviewView() {
 				error={ inventory.error }
 				onRetry={ inventory.retry }
 			/>
+			<ErrorNotice error={ trends.error } onRetry={ trends.retry } />
 			{ firstRun && (
 				<FirstRun
 					total={ data.total_sites }
@@ -74,17 +86,27 @@ export default function OverviewView() {
 					label={ __( 'Loading the overview…', 'multisite-radar' ) }
 				/>
 			) }
-			{ data && <Tiles summary={ data } inventory={ inventory.data } /> }
-			<div className="msradar-overview__columns">
-				{ data && <ToReview rules={ data.by_rule } /> }
-				<ScanPanel
-					status={ status.data }
-					scan={ scan }
-					canManage={ canManage }
+			{ data && (
+				<Tiles
+					summary={ data }
+					inventory={ inventory.data }
+					trend={ trends.data }
 				/>
-				<RecentChanges />
-				<AlertsTrend />
+			) }
+			<div className="msradar-overview__row msradar-overview__row--two">
+				{ data && <NeedsAttention rules={ data.by_rule } /> }
+				<NetworkMap />
 			</div>
+			<div className="msradar-overview__row msradar-overview__row--three">
+				{ data && <NetworkHealth summary={ data } /> }
+				<TopPlugins />
+				<RecentChanges />
+			</div>
+			<ScanPanel
+				status={ status.data }
+				scan={ scan }
+				canManage={ canManage }
+			/>
 		</div>
 	);
 }

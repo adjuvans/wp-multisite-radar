@@ -1,8 +1,14 @@
 import { Button } from '@wordpress/components';
 import { useInstanceId } from '@wordpress/compose';
 import { __, sprintf } from '@wordpress/i18n';
+import { pageUrl } from '../admin/config';
 import { formatNumber } from '../utils/format';
 import { SeverityBadge } from './badges';
+
+/**
+ * Règle des mises à jour en attente (Alerts\Rules\UpdatesPendingRule) : sa carte ouvre aussi Extensions.
+ */
+const UPDATES_RULE = 'updates_pending';
 
 const RANK = { error: 3, warning: 2, info: 1 };
 
@@ -31,6 +37,21 @@ export function attentionRules( rules = [], limit = Infinity ) {
 				byId( a, b )
 		)
 		.slice( 0, limit );
+}
+
+/**
+ * Action supplémentaire d'une carte (écran Alertes et Vue d'ensemble) : la carte des mises à jour en attente ouvre
+ * aussi Extensions, filtré sur celles qui ont une mise à jour.
+ *
+ * @param {Object} rule Entrée de by_rule.
+ * @return {?Element} Le lien, ou undefined.
+ */
+export function attentionExtra( rule ) {
+	const href = pageUrl( 'plugins', { has_update: '1' } );
+	if ( rule.rule !== UPDATES_RULE || ! href ) {
+		return undefined;
+	}
+	return <a href={ href }>{ __( 'Open Plugins', 'multisite-radar' ) }</a>;
 }
 
 /**

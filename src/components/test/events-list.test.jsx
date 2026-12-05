@@ -203,3 +203,27 @@ test( 'the list of another site starts again from the first page', async () => {
 		);
 	} );
 } );
+
+test( 'the compact list shows a badge for each kind of change', () => {
+	setup(
+		EVENTS,
+		{ perPage: 5, compact: true },
+		'/multisite-radar/v1/events?page=1&per_page=5'
+	);
+
+	expect( screen.getByText( 'Plugin activated' ) ).toHaveClass(
+		'msradar-badge--success'
+	);
+	expect( screen.getByText( 'New alert' ) ).toHaveClass(
+		'msradar-badge--warning'
+	);
+	expect(
+		screen.getByText( 'Plugin Akismet network activated.' )
+	).toBeInTheDocument();
+} );
+
+test( 'the full list keeps a plain change column', () => {
+	setup();
+
+	expect( screen.queryByText( 'Plugin activated' ) ).toBeNull();
+} );
