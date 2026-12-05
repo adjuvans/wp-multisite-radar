@@ -6,15 +6,7 @@ import {
 	getPluginsFields,
 	PLUGIN_EXPORT_COLUMNS,
 } from './fields';
-
-function panelNote( plugin ) {
-	return plugin.network_active
-		? __(
-				'Network activated: every site of the network loads this plugin.',
-				'multisite-radar'
-			)
-		: null;
-}
+import PluginPanel from './panel';
 
 export default function PluginsView() {
 	const fields = useMemo( () => getPluginsFields(), [] );
@@ -29,7 +21,7 @@ export default function PluginsView() {
 				empty: __( 'No plugin matches this view.', 'multisite-radar' ),
 				loading: __( 'Loading plugins…', 'multisite-radar' ),
 			} }
-			panelNote={ panelNote }
+			panel={ PluginPanel }
 		/>
 	);
 }

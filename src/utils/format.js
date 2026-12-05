@@ -42,6 +42,22 @@ export function formatNumber( value ) {
 		: new Intl.NumberFormat( locale() ).format( value );
 }
 
+/**
+ * Pourcentage entier déjà arrondi, écrit avec son signe (« 25% ») ; « — » sans valeur.
+ *
+ * @param {?number} value Pourcentage arrondi.
+ */
+export function formatPercent( value ) {
+	if ( value === null || value === undefined ) {
+		return EMPTY;
+	}
+	return sprintf(
+		/* translators: %s: a percentage. */
+		__( '%s%%', 'multisite-radar' ),
+		formatNumber( value )
+	);
+}
+
 export function formatBytes( bytes ) {
 	if ( bytes === null || bytes === undefined ) {
 		return EMPTY;

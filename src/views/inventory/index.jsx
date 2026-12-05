@@ -5,7 +5,6 @@ import { listView } from '@wordpress/icons';
 import { DataViews } from '../../components/data-views';
 import ErrorNotice from '../../components/error-notice';
 import ExportMenu from '../../components/export-menu';
-import ExtensionSitesPanel from '../../components/extension-sites-panel';
 import Skeleton from '../../components/skeleton';
 import { useDebouncedSave, usePreferences } from '../../hooks/use-preferences';
 import { useResource } from '../../hooks/use-resource';
@@ -15,7 +14,6 @@ import { columnsFor, exportLink } from '../../utils/export';
 import { samePrefs } from '../../utils/view-query';
 import { withPageMax } from './fields';
 import {
-	extensionSitesPath,
 	fromInventoryView,
 	INVENTORY_STATUSES,
 	inventoryExportArgs,
@@ -36,8 +34,7 @@ import {
  * @param {string[]} props.defaultFields Champs visibles par défaut.
  * @param {Object}   props.exportColumns { fixed: string[], byField: Object<string, string[]> }.
  * @param {Object}   props.labels        { search, empty, loading }.
- * @param {Function} props.panelNote     ( item ) => texte au-dessus de la liste des sites, ou null.
- * @param {Function} props.describeSite  ( item, site ) => précision sur un site, ou null.
+ * @param {Function} props.panel         Panneau d'un élément : ( { item, totalSites, onClose } ) => élément.
  */
 export default function InventoryView( {
 	resource,
@@ -45,8 +42,7 @@ export default function InventoryView( {
 	defaultFields,
 	exportColumns,
 	labels,
-	panelNote = () => null,
-	describeSite = () => null,
+	panel: Panel,
 } ) {
 	const statuses = INVENTORY_STATUSES[ resource ];
 	const [ state, setState ] = useUrlState(
@@ -168,14 +164,10 @@ export default function InventoryView( {
 				}
 			/>
 			{ open && (
-				<ExtensionSitesPanel
+				<Panel
 					key={ open.id }
-					title={ open.name }
-					path={ ( args ) =>
-						extensionSitesPath( resource, open.id, args )
-					}
-					note={ panelNote( open ) }
-					describe={ ( site ) => describeSite( open, site ) }
+					item={ open }
+					totalSites={ summary.data?.total_sites || 0 }
 					onClose={ () => setOpen( null ) }
 				/>
 			) }

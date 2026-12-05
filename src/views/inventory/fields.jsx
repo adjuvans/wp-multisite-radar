@@ -1,5 +1,5 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
-import { formatNumber } from '../../utils/format';
+import { formatNumber, formatPercent } from '../../utils/format';
 import { UPDATE_AVAILABLE } from './query';
 
 /**
@@ -220,4 +220,19 @@ export function updateField() {
 				'—'
 			),
 	};
+}
+
+/**
+ * Part des sites du réseau qui utilisent l'élément (écart E3 du plan 2.1), plafonnée à 100 %.
+ *
+ * @param {number} count Sites qui l'utilisent.
+ * @param {number} total Sites du réseau (total_sites de GET /inventory/summary).
+ */
+export function networkShare( count, total ) {
+	if ( ! total ) {
+		return '—';
+	}
+	return formatPercent(
+		Math.min( 100, Math.round( ( count / total ) * 100 ) )
+	);
 }

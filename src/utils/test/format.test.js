@@ -6,6 +6,7 @@ import {
 	formatDay,
 	formatDisk,
 	formatNumber,
+	formatPercent,
 	formatRelative,
 	parseGmt,
 } from '../format';
@@ -71,4 +72,10 @@ test( 'a snapshot day keeps its calendar date in a timezone behind UTC', () => {
 
 test( 'a missing day is shown as a dash', () => {
 	expect( formatDay( null ) ).toBe( '—' );
+} );
+
+test( 'a rounded percentage is written with its sign, and a missing one is a dash', () => {
+	expect( formatPercent( 25 ) ).toBe( '25%' );
+	expect( formatPercent( 0 ) ).toBe( '0%' );
+	expect( formatPercent( null ) ).toBe( '—' );
 } );

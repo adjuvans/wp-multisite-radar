@@ -337,13 +337,14 @@ $msradar-initials: (
 		display: flex;
 		flex-wrap: wrap;
 		gap: 4px 8px;
+		align-items: center;
 		padding: 8px 0;
-		border-bottom: 1px solid #f0f0f1;
+		border-bottom: 1px solid var(--msradar-track);
 	}
 
 	&__url,
 	&__detail {
-		color: #50575e;
+		color: var(--msradar-muted);
 		font-size: 12px;
 	}
 

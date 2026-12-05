@@ -37,6 +37,7 @@ function renderView( pending = 0, { networks = 1, withSummary = true } = {} ) {
 		'/multisite-radar/v1/inventory/summary': {
 			body: {
 				pending_sites: pending,
+				total_sites: 12,
 				networks,
 				plugins: {
 					installed: 2,
@@ -59,6 +60,9 @@ function renderView( pending = 0, { networks = 1, withSummary = true } = {} ) {
 					} ),
 					plugin( 'my plugin/my.plugin', 'My plugin', {
 						update_version: '2.0',
+						icon_url: 'https://ps.w.org/my-plugin/assets/icon.svg',
+						banner_url:
+							'https://ps.w.org/my-plugin/assets/banner-772x250.png',
 					} ),
 				],
 				headers: { 'X-WP-Total': '2', 'X-WP-TotalPages': '1' },
@@ -181,4 +185,39 @@ test( 'a network activated plugin says so in its panel', async () => {
 		)
 	).toBeInTheDocument();
 	await settle();
+} );
+
+test( 'the panel of a plugin shows its banner, icon, badges and three key figures', async () => {
+	renderView();
+
+	fireEvent.click( screen.getByText( 'My plugin' ) );
+
+	const dialog = screen.getByRole( 'dialog', { name: 'My plugin' } );
+	const header = dialog.querySelector( '.msradar-panel-header' );
+	expect(
+		header.querySelector( '.msradar-panel-header__banner' )
+	).toHaveAttribute(
+		'src',
+		'https://ps.w.org/my-plugin/assets/banner-772x250.png'
+	);
+	expect(
+		header.querySelector( '.msradar-panel-header__identity img' )
+	).toHaveAttribute( 'src', 'https://ps.w.org/my-plugin/assets/icon.svg' );
+	expect(
+		within( header ).getByText( 'my plugin/my.plugin.php · version 1.0' )
+	).toBeInTheDocument();
+	expect(
+		within( header ).getByText( 'Active · 1 site' )
+	).toBeInTheDocument();
+	expect( within( header ).getByText( '→ 2.0' ) ).toBeInTheDocument();
+	expect(
+		within( dialog.querySelector( '.msradar-kpis' ) )
+			.getAllByRole( 'listitem' )
+			.map( ( item ) => item.textContent )
+	).toEqual( [ '1Sites', '8%Share of the network', '…Sites with alerts' ] );
+	await settle();
+	expect( apiFetch ).toHaveBeenCalledWith( {
+		path: '/multisite-radar/v1/sites?alert_level=error%2Cwarning%2Cinfo&page=1&per_page=1&plugin=my%20plugin%2Fmy.plugin.php',
+		parse: false,
+	} );
 } );

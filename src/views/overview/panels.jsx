@@ -14,7 +14,7 @@ import Skeleton from '../../components/skeleton';
 import Thumb from '../../components/thumb';
 import { useResource } from '../../hooks/use-resource';
 import { buildPath } from '../../store/paths';
-import { formatNumber } from '../../utils/format';
+import { formatNumber, formatPercent } from '../../utils/format';
 
 /**
  * Les cinq extensions les plus utilisées (même chemin que Admin\Preload, vue overview).
@@ -142,15 +142,7 @@ export function NetworkHealth( { summary } ) {
 						'Analysed sites by highest alert',
 						'multisite-radar'
 					) }
-					center={
-						share === null
-							? '—'
-							: sprintf(
-									/* translators: %s: a percentage. */
-									__( '%s%%', 'multisite-radar' ),
-									formatNumber( share )
-								)
-					}
+					center={ share === null ? '—' : formatPercent( share ) }
 					centerLabel={ __( 'without alert', 'multisite-radar' ) }
 					segments={ [
 						{

@@ -209,3 +209,66 @@ test( 'Pager keeps a disabled Next focusable and inert', () => {
 	fireEvent.click( next );
 	expect( onChange ).not.toHaveBeenCalled();
 } );
+
+test( 'ExtensionSitesPanel shows its key figures and the icon of each site', () => {
+	const path = ( args ) =>
+		`/multisite-radar/v1/plugins/akismet/akismet/sites?page=${ args.page }&per_page=${ args.per_page }`;
+	const preload = {
+		[ path( { page: 1, per_page: 20 } ) ]: {
+			body: [
+				{
+					id: 2,
+					name: 'Blog RH',
+					url: 'https://example.test/rh/',
+					icon_url: 'https://example.test/rh/icon-64.png',
+				},
+				{
+					id: 3,
+					name: 'Atelier',
+					url: 'https://example.test/atelier/',
+					icon_url: null,
+				},
+			],
+			headers: { 'X-WP-Total': '2', 'X-WP-TotalPages': '1' },
+		},
+	};
+	window.msradarAdmin = { pages: {} };
+	const registry = createRegistry();
+	registry.register( createCoreStore( preload ) );
+	render(
+		<RegistryProvider value={ registry }>
+			<ExtensionSitesPanel
+				title="Akismet"
+				path={ path }
+				kpis={ [
+					{ key: 'sites', label: 'Sites', value: '2' },
+					{
+						key: 'share',
+						label: 'Share of the network',
+						value: '17%',
+					},
+					{ key: 'alerts', label: 'Sites with alerts', value: '1' },
+				] }
+				onClose={ vi.fn() }
+			/>
+		</RegistryProvider>
+	);
+
+	const dialog = screen.getByRole( 'dialog', { name: 'Akismet' } );
+	expect(
+		within( dialog.querySelector( '.msradar-kpis' ) ).getAllByRole(
+			'listitem'
+		)
+	).toHaveLength( 3 );
+	const section = within( dialog ).getByRole( 'region', {
+		name: 'Sites using it',
+	} );
+	const rows = section.querySelectorAll( '.msradar-site-list li' );
+	expect( rows[ 0 ].querySelector( 'img' ) ).toHaveAttribute(
+		'src',
+		'https://example.test/rh/icon-64.png'
+	);
+	expect(
+		rows[ 1 ].querySelector( '.msradar-thumb--initials' )
+	).toHaveTextContent( 'A' );
+} );

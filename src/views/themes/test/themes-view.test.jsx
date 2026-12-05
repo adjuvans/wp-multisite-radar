@@ -23,6 +23,8 @@ const THEME = {
 	sites_count: 3,
 	status: 'used',
 	update_version: null,
+	screenshot_url:
+		'https://example.test/wp-content/themes/parent-theme/screenshot.png',
 };
 
 function renderView() {
@@ -31,6 +33,7 @@ function renderView() {
 		'/multisite-radar/v1/inventory/summary': {
 			body: {
 				pending_sites: 0,
+				total_sites: 12,
 				networks: 1,
 				plugins: {
 					installed: 0,
@@ -56,6 +59,7 @@ function renderView() {
 						parent_count: 0,
 						sites_count: 0,
 						status: 'unused',
+						screenshot_url: null,
 					},
 				],
 				headers: { 'X-WP-Total': '2', 'X-WP-TotalPages': '1' },
@@ -136,4 +140,33 @@ test( 'the panel tells which sites use the theme as a parent', () => {
 	expect(
 		within( dialog ).getAllByText( /Parent of the active theme/ )
 	).toHaveLength( 1 );
+} );
+
+test( 'the panel of a theme shows its screenshot as a banner and three key figures', () => {
+	renderView();
+
+	fireEvent.click( screen.getByText( 'Parent Theme' ) );
+
+	const dialog = screen.getByRole( 'dialog', { name: 'Parent Theme' } );
+	expect(
+		dialog.querySelector( '.msradar-panel-header__banner' )
+	).toHaveAttribute(
+		'src',
+		'https://example.test/wp-content/themes/parent-theme/screenshot.png'
+	);
+	expect( within( dialog ).getByText( 'Version 1.0' ) ).toBeInTheDocument();
+	expect(
+		within( dialog.querySelector( '.msradar-panel-header' ) ).getByText(
+			'Used · 3 sites'
+		)
+	).toBeInTheDocument();
+	expect(
+		within( dialog.querySelector( '.msradar-kpis' ) )
+			.getAllByRole( 'listitem' )
+			.map( ( item ) => item.textContent )
+	).toEqual( [
+		'3Sites',
+		'25%Share of the network',
+		'1Through a child theme',
+	] );
 } );
