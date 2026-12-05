@@ -961,6 +961,12 @@ $msradar-dashes: (
 			outline-offset: 1px;
 		}
 
+		// Repris par la pastille « No alert » de la légende, qui n'a pas la
+		// classe de base.
+		&--none {
+			background: var(--msradar-none);
+		}
+
 		&--info {
 			background: var(--msradar-info);
 		}
