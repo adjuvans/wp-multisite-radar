@@ -99,8 +99,11 @@ test( 'renders the preloaded plugins without any request (spec 1.4, criterion 2)
 
 	expect( screen.getByText( 'My plugin' ) ).toBeInTheDocument();
 	expect( screen.getByText( 'my plugin/my.plugin.php' ) ).toBeInTheDocument();
-	expect( screen.getByText( 'Network activated' ) ).toBeInTheDocument();
-	expect( screen.getByText( 'Active on some sites' ) ).toBeInTheDocument();
+	expect(
+		screen.getByText( 'Network activated · 12 sites' )
+	).toBeInTheDocument();
+	expect( screen.getByText( 'Active · 1 site' ) ).toBeInTheDocument();
+	expect( screen.getByText( '→ 2.0' ) ).toBeInTheDocument();
 	expect( screen.getByText( 'Version 2.0 available' ) ).toBeInTheDocument();
 	expect(
 		screen.queryByText( /have not been analysed yet/ )

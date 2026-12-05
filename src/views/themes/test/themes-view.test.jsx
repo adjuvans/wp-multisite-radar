@@ -116,6 +116,7 @@ test( 'renders the preloaded themes with their use as a parent', async () => {
 
 	expect( screen.getByText( 'Parent Theme' ) ).toBeInTheDocument();
 	expect( screen.getByText( '3 (1 as parent)' ) ).toBeInTheDocument();
+	expect( screen.getByText( 'Used · 3 sites' ) ).toBeInTheDocument();
 	expect( screen.getByText( 'Unused' ) ).toBeInTheDocument();
 	await act( async () => {
 		await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );

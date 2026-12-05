@@ -650,3 +650,29 @@ $msradar-dashes: (
 	gap: 10px;
 	min-width: 0;
 }
+
+// Colonne « Sites » d'Extensions et de Thèmes : barre proportionnelle au plus
+// grand nombre de la page, puis le nombre.
+.msradar-sites-bar {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+
+	&__track {
+		width: 64px;
+		height: 6px;
+		overflow: hidden;
+		border-radius: 3px;
+		background: var(--msradar-track);
+
+		&.is-empty {
+			box-shadow: inset 0 0 0 1px var(--msradar-border);
+		}
+	}
+
+	&__fill {
+		display: block;
+		height: 100%;
+		background: var(--wp-admin-theme-color, #3858e9);
+	}
+}

@@ -13,6 +13,7 @@ import { useUrlState } from '../../hooks/use-url-state';
 import { buildPath } from '../../store/paths';
 import { columnsFor, exportLink } from '../../utils/export';
 import { samePrefs } from '../../utils/view-query';
+import { withPageMax } from './fields';
 import {
 	extensionSitesPath,
 	fromInventoryView,
@@ -63,6 +64,7 @@ export default function InventoryView( {
 	const list = useResource(
 		viewPrefs ? inventoryPath( resource, state, viewPrefs ) : null
 	);
+	const data = useMemo( () => withPageMax( list.data || [] ), [ list.data ] );
 	const view = useMemo(
 		() => toInventoryView( state, viewPrefs, defaultFields ),
 		[ state, viewPrefs, defaultFields ]
@@ -124,7 +126,7 @@ export default function InventoryView( {
 			<ErrorNotice error={ summary.error } onRetry={ summary.retry } />
 			<ErrorNotice error={ list.error } onRetry={ list.retry } />
 			<DataViews
-				data={ list.data || [] }
+				data={ data }
 				fields={ fields }
 				view={ view }
 				onChangeView={ onChangeView }

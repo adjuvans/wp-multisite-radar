@@ -1,4 +1,5 @@
 import { __, _x, sprintf } from '@wordpress/i18n';
+import Thumb from '../../components/thumb';
 import { formatNumber } from '../../utils/format';
 import {
 	ExtensionTitle,
@@ -40,6 +41,14 @@ export function themeStatusLabels() {
 	};
 }
 
+export const THEME_TONES = {
+	used: 'success',
+	unused: 'warning',
+	missing: 'error',
+};
+
+export const THEME_USED = [ 'used' ];
+
 export function getThemesFields() {
 	return [
 		{
@@ -49,7 +58,18 @@ export function getThemesFields() {
 			enableHiding: false,
 			filterBy: false,
 			render: ( { item } ) => (
-				<ExtensionTitle name={ item.name } detail={ item.stylesheet } />
+				<ExtensionTitle
+					name={ item.name }
+					detail={ item.stylesheet }
+					thumb={
+						<Thumb
+							src={ item.screenshot_url }
+							name={ item.name }
+							id={ item.id }
+							shape="wide"
+						/>
+					}
+				/>
 			),
 		},
 		versionField(),
@@ -72,11 +92,12 @@ export function getThemesFields() {
 					? __( 'Yes', 'multisite-radar' )
 					: __( 'No', 'multisite-radar' ),
 		},
-		statusField( themeStatusLabels(), {
-			used: 'success',
-			unused: 'warning',
-			missing: 'error',
-		} ),
+		statusField(
+			themeStatusLabels(),
+			THEME_TONES,
+			themeStatusLabels(),
+			THEME_USED
+		),
 		sitesCountField( ( { item } ) =>
 			item.parent_count > 0
 				? sprintf(

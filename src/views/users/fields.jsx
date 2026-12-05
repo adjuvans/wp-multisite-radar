@@ -1,4 +1,5 @@
 import { __, _n, sprintf } from '@wordpress/i18n';
+import Thumb from '../../components/thumb';
 import { formatNumber } from '../../utils/format';
 import { DateCell } from '../sites/fields';
 import { SUPER_ADMINS } from './query';
@@ -60,6 +61,17 @@ export function getUsersFields( { canSeeEmails = false } = {} ) {
 			label: __( 'Login', 'multisite-radar' ),
 			enableHiding: false,
 			filterBy: false,
+			render: ( { item } ) => (
+				<span className="msradar-with-thumb">
+					<Thumb
+						src={ item.avatar_url }
+						name={ item.display_name || item.login }
+						id={ item.id }
+						shape="round"
+					/>
+					<span>{ item.login }</span>
+				</span>
+			),
 		},
 		{
 			id: 'display_name',

@@ -4,6 +4,7 @@ import {
 	SeverityBadge,
 	severityLabels,
 } from '../../components/badges';
+import Thumb from '../../components/thumb';
 import {
 	displayUrl,
 	formatBytes,
@@ -17,10 +18,13 @@ import { REGISTRY_STATUSES, STATUSES } from './query';
 
 export function SiteTitle( { item } ) {
 	return (
-		<span className="msradar-site-title">
-			<span className="msradar-site-title__name">{ item.name }</span>
-			<span className="msradar-site-title__url">
-				{ displayUrl( item.url ) }
+		<span className="msradar-with-thumb">
+			<Thumb src={ item.icon_url } name={ item.name } id={ item.id } />
+			<span className="msradar-site-title">
+				<span className="msradar-site-title__name">{ item.name }</span>
+				<span className="msradar-site-title__url">
+					{ displayUrl( item.url ) }
+				</span>
 			</span>
 		</span>
 	);

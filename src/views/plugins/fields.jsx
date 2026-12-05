@@ -1,4 +1,5 @@
 import { __, _x } from '@wordpress/i18n';
+import Thumb from '../../components/thumb';
 import {
 	ExtensionTitle,
 	sitesCountField,
@@ -37,6 +38,24 @@ export function pluginStatusLabels() {
 	};
 }
 
+export const PLUGIN_TONES = {
+	network: 'success',
+	local: 'success',
+	unused: 'warning',
+	missing: 'error',
+};
+
+export const PLUGIN_USED = [ 'network', 'local' ];
+
+/**
+ * Libellés courts des pastilles : « Active · 9 sites » plutôt que « Active on some sites · 9 sites ».
+ */
+export function pluginBadgeLabels() {
+	return {
+		local: _x( 'Active', 'plugin status', 'multisite-radar' ),
+	};
+}
+
 export function getPluginsFields() {
 	return [
 		{
@@ -46,16 +65,26 @@ export function getPluginsFields() {
 			enableHiding: false,
 			filterBy: false,
 			render: ( { item } ) => (
-				<ExtensionTitle name={ item.name } detail={ item.file } />
+				<ExtensionTitle
+					name={ item.name }
+					detail={ item.file }
+					thumb={
+						<Thumb
+							src={ item.icon_url }
+							name={ item.name }
+							id={ item.id }
+						/>
+					}
+				/>
 			),
 		},
 		versionField(),
-		statusField( pluginStatusLabels(), {
-			network: 'success',
-			local: 'success',
-			unused: 'warning',
-			missing: 'error',
-		} ),
+		statusField(
+			pluginStatusLabels(),
+			PLUGIN_TONES,
+			pluginBadgeLabels(),
+			PLUGIN_USED
+		),
 		sitesCountField(),
 		updateField(),
 	];
