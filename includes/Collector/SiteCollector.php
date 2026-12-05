@@ -387,9 +387,9 @@ final class SiteCollector {
 	}
 
 	/**
-	 * Dossier d'envoi du site, mesuré dans un budget de temps. C'est le seul endroit où le collecteur change de site
-	 * (spec §3.3) : wp_upload_dir() dépend des options du site. Le site principal ne compte pas sites/, où vivent les
-	 * autres sites, comme get_dirsize() du cœur.
+	 * Dossier d'envoi du site, mesuré dans un budget de temps. Avec read_icon(), c'est l'un des deux seuls endroits où
+	 * le collecteur change de site (spec §3.3) : wp_upload_dir() dépend des options du site. Le site principal ne compte
+	 * pas sites/, où vivent les autres sites, comme get_dirsize() du cœur.
 	 *
 	 * @return array{bytes: int|null, estimate: bool}
 	 */
