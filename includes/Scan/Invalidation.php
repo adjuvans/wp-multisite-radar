@@ -41,7 +41,8 @@ final class Invalidation {
 		add_action( 'add_user_to_blog', [ $this, 'on_user_added' ], 10, 3 );
 		add_action( 'remove_user_from_blog', [ $this, 'on_user_removed' ], 10, 2 );
 		add_action( 'wpmu_delete_user', [ $this, 'on_network_user_deleted' ] );
-		foreach ( [ 'blogname', 'blog_public', 'siteurl', 'home' ] as $option ) {
+		// site_icon : l'icône du site est relevée par l'analyse (colonne icon_url).
+		foreach ( [ 'blogname', 'blog_public', 'siteurl', 'home', 'site_icon' ] as $option ) {
 			add_action( 'update_option_' . $option, [ $this, 'mark_current_site' ] );
 		}
 		// Quota d'envoi propre au site, lu à l'analyse (alerte disk_quota).

@@ -108,6 +108,16 @@ final class InvalidationTest extends TestCase {
 		$this->assertTrue( $this->dirty( $this->site_id ) );
 	}
 
+	public function test_changing_the_site_icon_marks_the_site(): void {
+		$attachment = self::factory()->attachment->create();
+		update_blog_option( $this->site_id, 'site_icon', $attachment );
+		$this->assertTrue( $this->dirty( $this->site_id ) );
+
+		$this->mark_all_clean();
+		update_blog_option( $this->site_id, 'site_icon', 0 );
+		$this->assertTrue( $this->dirty( $this->site_id ) );
+	}
+
 	public function test_publishing_updates_last_activity_without_marking(): void {
 		switch_to_blog( $this->site_id );
 		self::factory()->post->create( [ 'post_status' => 'publish' ] );
