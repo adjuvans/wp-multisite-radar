@@ -1088,10 +1088,11 @@ $msradar-dashes: (
 }
 
 // Fil d'attention (src/components/attention-card.jsx), écran Alertes et Vue
-// d'ensemble.
+// d'ensemble. auto-fit : les cartes se partagent la largeur, sans colonne vide
+// à droite quand il y a moins de cartes que de colonnes possibles.
 .msradar-attention-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 	gap: 12px;
 	margin: 0 0 16px;
 	padding: 0;
