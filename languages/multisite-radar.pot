@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-05T15:45:40+00:00\n"
+"POT-Creation-Date: 2026-12-05T16:00:57+00:00\n"
 "Project-Id-Version: Multisite Radar 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/multisite-radar\n"
 "X-Domain: multisite-radar\n"
@@ -19,7 +19,7 @@ msgstr ""
 #: includes/Abilities/Registrar.php:46
 #: includes/Admin/Menu.php:57
 #: includes/Admin/Menu.php:82
-#: includes/Reports/DashboardWidget.php:69
+#: includes/Reports/DashboardWidget.php:72
 msgid "Multisite Radar"
 msgstr ""
 
@@ -181,7 +181,7 @@ msgstr ""
 #: build/admin/reports.js:6
 #: build/admin/settings.js:2
 #: build/admin/sites.js:2
-#: includes/Reports/DashboardWidget.php:171
+#: includes/Reports/DashboardWidget.php:174
 msgid "Error"
 msgstr ""
 
@@ -190,7 +190,7 @@ msgstr ""
 #: build/admin/reports.js:6
 #: build/admin/settings.js:2
 #: build/admin/sites.js:2
-#: includes/Reports/DashboardWidget.php:172
+#: includes/Reports/DashboardWidget.php:175
 msgid "Warning"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgstr ""
 #: build/admin/overview.js:3
 #: build/admin/settings.js:2
 #: build/admin/sites.js:2
-#: includes/Reports/DashboardWidget.php:173
+#: includes/Reports/DashboardWidget.php:176
 msgid "Info"
 msgstr ""
 
@@ -226,20 +226,20 @@ msgstr ""
 
 #: build/admin/alerts.js:9
 #: build/admin/overview.js:4
-#: includes/Reports/DashboardWidget.php:199
+#: includes/Reports/DashboardWidget.php:202
 msgid "Open Plugins"
 msgstr ""
 
 #: build/admin/alerts.js:9
 #: build/admin/overview.js:4
-#: includes/Reports/DashboardWidget.php:192
+#: includes/Reports/DashboardWidget.php:195
 msgid "See the sites"
 msgstr ""
 
 #. translators: 1: alert rule, 2: number of sites concerned.
 #: build/admin/alerts.js:10
 #: build/admin/overview.js:5
-#: includes/Reports/DashboardWidget.php:180
+#: includes/Reports/DashboardWidget.php:183
 #, js-format,php-format
 msgid "%1$s · %2$s"
 msgstr ""
@@ -1974,7 +1974,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin/overview.js:8
-#: includes/Reports/DashboardWidget.php:164
+#: includes/Reports/DashboardWidget.php:167
 msgid "Needs attention now"
 msgstr ""
 
@@ -1985,7 +1985,7 @@ msgid "See all (%s)"
 msgstr ""
 
 #: build/admin/overview.js:9
-#: includes/Reports/DashboardWidget.php:167
+#: includes/Reports/DashboardWidget.php:170
 msgid "Nothing needs attention: no site has an alert."
 msgstr ""
 
@@ -2093,19 +2093,19 @@ msgstr[1] ""
 
 #. translators: 1: number of plugins, 2: number of themes.
 #: build/admin/overview.js:14
-#: includes/Reports/DashboardWidget.php:90
+#: includes/Reports/DashboardWidget.php:93
 #, js-format,php-format
 msgid "Plugins: %1$d · Themes: %2$d"
 msgstr ""
 
 #: build/admin/overview.js:14
-#: includes/Reports/DashboardWidget.php:97
+#: includes/Reports/DashboardWidget.php:100
 msgid "Sites analysed"
 msgstr ""
 
 #. translators: %d: number of sites not analysed yet.
 #: build/admin/overview.js:15
-#: includes/Reports/DashboardWidget.php:85
+#: includes/Reports/DashboardWidget.php:88
 #, js-format,php-format
 msgid "%d awaiting analysis"
 msgid_plural "%d awaiting analysis"
@@ -2113,27 +2113,27 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin/overview.js:15
-#: includes/Reports/DashboardWidget.php:87
+#: includes/Reports/DashboardWidget.php:90
 msgid "All analysed"
 msgstr ""
 
 #: build/admin/overview.js:15
-#: includes/Reports/DashboardWidget.php:105
+#: includes/Reports/DashboardWidget.php:108
 msgid "Sites with errors"
 msgstr ""
 
 #: build/admin/overview.js:15
-#: includes/Reports/DashboardWidget.php:113
+#: includes/Reports/DashboardWidget.php:116
 msgid "Sites with warnings"
 msgstr ""
 
 #: build/admin/overview.js:15
-#: includes/Reports/DashboardWidget.php:121
+#: includes/Reports/DashboardWidget.php:124
 msgid "Updates available"
 msgstr ""
 
 #: build/admin/overview.js:15
-#: includes/Reports/DashboardWidget.php:129
+#: includes/Reports/DashboardWidget.php:132
 msgid "Unused plugins and themes"
 msgstr ""
 
@@ -2812,7 +2812,7 @@ msgid "Inline"
 msgstr ""
 
 #: includes/Abilities/Ability.php:50
-#: includes/Reports/DashboardWidget.php:78
+#: includes/Reports/DashboardWidget.php:81
 #: includes/Rest/Controller.php:44
 msgid "Multisite Radar could not read its data. Try again in a moment."
 msgstr ""
@@ -3381,7 +3381,7 @@ msgstr ""
 msgid "Alert resolved: %s."
 msgstr ""
 
-#: includes/Reports/DashboardWidget.php:155
+#: includes/Reports/DashboardWidget.php:158
 #: includes/Reports/Digest.php:310
 msgid "Open Multisite Radar"
 msgstr ""
