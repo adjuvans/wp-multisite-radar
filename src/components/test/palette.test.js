@@ -59,3 +59,37 @@ test( 'every colour variable used by the stylesheet is defined', () => {
 		)
 	).toEqual( [] );
 } );
+
+// Première définition du jeton (celle de .msradar-app), #rgb développé en #rrggbb.
+function token( name ) {
+	const hex = scss.match(
+		new RegExp( `${ name }:\\s*#([0-9a-f]{6}|[0-9a-f]{3})\\b`, 'i' )
+	)[ 1 ];
+	return (
+		'#' +
+		( hex.length === 3
+			? [ ...hex ].map( ( digit ) => digit + digit ).join( '' )
+			: hex )
+	);
+}
+
+test.each( [ '--msradar-error', '--msradar-warning', '--msradar-info' ] )(
+	'the shape drawn on a %s map cell has a contrast of at least 3:1 (WCAG 1.4.11)',
+	( name ) => {
+		const mark = luminance( token( '--msradar-surface' ) );
+		const cell = luminance( token( name ) );
+		expect(
+			( Math.max( mark, cell ) + 0.05 ) /
+				( Math.min( mark, cell ) + 0.05 )
+		).toBeGreaterThanOrEqual( 3 );
+	}
+);
+
+test.each( [ 'dot', 'bar', 'ring' ] )(
+	'the stylesheet draws the %s shape of the network map',
+	( shape ) => {
+		expect( scss ).toMatch(
+			new RegExp( `\\.msradar-sitemap__mark--${ shape }::after\\s*\\{` )
+		);
+	}
+);

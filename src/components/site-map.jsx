@@ -8,6 +8,25 @@ import { severityLabels } from './badges';
  */
 export const SITE_LEVELS = [ 'none', 'info', 'warning', 'error' ];
 
+/**
+ * Forme blanche dessinée sur la case de chaque gravité, reprise par la légende : la couleur n'est pas le seul signe
+ * (WCAG 1.4.1). Point plein pour l'erreur, barre pour l'avertissement, rond creux pour l'information, rien sans alerte.
+ */
+export const SITE_SHAPES = {
+	error: 'dot',
+	warning: 'bar',
+	info: 'ring',
+	none: 'plain',
+};
+
+/**
+ * Classes d'une case ou d'une pastille de la légende : couleur et forme de la gravité.
+ *
+ * @param {string} key Gravité (SITE_LEVELS).
+ */
+const levelClasses = ( key ) =>
+	`msradar-sitemap__cell--${ key } msradar-sitemap__mark--${ SITE_SHAPES[ key ] }`;
+
 const LARGEST = 28;
 const SMALLEST = 10;
 const FEW = 50;
@@ -35,9 +54,10 @@ export function cellSize( count ) {
 }
 
 /**
- * Carte du réseau (spec 2.1 § 5.2) : une case par site, colorée selon sa gravité la plus haute, dans une liste de
- * boutons. Chaque bouton s'appelle « <site>: <gravité> » ; survol et focus l'écrivent sous la carte ; clic ou Entrée
- * ouvre la fiche. Un lien vers la liste des sites précède la carte ; une légende écrit les gravités.
+ * Carte du réseau (spec 2.1 § 5.2) : une case par site, colorée et marquée d'une forme selon sa gravité la plus haute,
+ * dans une liste de boutons. Chaque bouton s'appelle « <site>: <gravité> » ; survol et focus l'écrivent sous la carte ;
+ * clic ou Entrée ouvre la fiche. Un lien vers la liste des sites précède la carte ; une légende écrit les gravités, avec
+ * les mêmes couleurs et formes.
  *
  * @param {Object}               props
  * @param {Array}                props.sites   Cases [ id, nom, level ] de GET /overview/map ; seules les 2 000 premières sont dessinées.
@@ -79,8 +99,8 @@ export default function SiteMap( { sites: allSites, total, listUrl, onOpen } ) {
 					<li key={ site[ 0 ] }>
 						<button
 							type="button"
-							className={ `msradar-sitemap__cell msradar-sitemap__cell--${ level(
-								site
+							className={ `msradar-sitemap__cell ${ levelClasses(
+								level( site )
 							) }` }
 							aria-label={ name( site ) }
 							title={ name( site ) }
@@ -112,7 +132,9 @@ export default function SiteMap( { sites: allSites, total, listUrl, onOpen } ) {
 				{ [ 'error', 'warning', 'info', 'none' ].map( ( key ) => (
 					<li key={ key }>
 						<span
-							className={ `msradar-sitemap__swatch msradar-sitemap__cell--${ key }` }
+							className={ `msradar-sitemap__swatch ${ levelClasses(
+								key
+							) }` }
 							aria-hidden="true"
 						/>
 						{ labels[ key ] }

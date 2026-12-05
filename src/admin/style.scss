@@ -987,8 +987,10 @@ $msradar-dashes: (
 	}
 }
 
-// Carte du réseau (src/components/site-map.jsx). L'erreur porte aussi un point
-// blanc : la couleur n'est pas le seul signe (WCAG 1.4.1).
+// Carte du réseau (src/components/site-map.jsx). Chaque gravité porte aussi
+// une forme blanche (SITE_SHAPES), reprise par la légende : la couleur n'est
+// pas le seul signe (WCAG 1.4.1). Contraste du blanc sur chaque aplat ≥ 3:1
+// (vérifié par src/components/test/palette.test.js).
 .msradar-sitemap {
 
 	&__grid {
@@ -1039,14 +1041,6 @@ $msradar-dashes: (
 
 		&--error {
 			background: var(--msradar-error);
-
-			&::after {
-				content: "";
-				width: 30%;
-				height: 30%;
-				border-radius: 50%;
-				background: var(--msradar-surface);
-			}
 		}
 	}
 
@@ -1078,13 +1072,47 @@ $msradar-dashes: (
 	}
 
 	&__swatch {
+		--msradar-cell: 12px;
+
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		box-sizing: border-box;
 		width: 12px;
 		height: 12px;
 		border-radius: 2px;
 	}
+}
+
+// Formes des gravités, en proportion de la case (10 à 28 px) ou de la pastille
+// de la légende (12 px). Sans alerte (plain) : aucune forme.
+.msradar-sitemap__mark--dot::after,
+.msradar-sitemap__mark--bar::after,
+.msradar-sitemap__mark--ring::after {
+	content: "";
+	box-sizing: border-box;
+}
+
+.msradar-sitemap__mark--dot::after {
+	width: 40%;
+	height: 40%;
+	border-radius: 50%;
+	background: var(--msradar-surface);
+}
+
+.msradar-sitemap__mark--bar::after {
+	width: 60%;
+	height: max(2px, 20%);
+	background: var(--msradar-surface);
+}
+
+.msradar-sitemap__mark--ring::after {
+	width: 50%;
+	height: 50%;
+	border-width: max(1px, calc(var(--msradar-cell, 20px) * 0.08));
+	border-style: solid;
+	border-color: var(--msradar-surface);
+	border-radius: 50%;
 }
 
 // Fil d'attention (src/components/attention-card.jsx), écran Alertes et Vue

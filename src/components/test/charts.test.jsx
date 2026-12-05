@@ -225,3 +225,43 @@ test( 'SiteMap with a single site draws one full-size cell and no remainder', ()
 			.style.getPropertyValue( '--msradar-cell' )
 	).toBe( '28px' );
 } );
+
+const shapeOf = ( element ) =>
+	[ ...element.classList ]
+		.find( ( name ) => name.startsWith( 'msradar-sitemap__mark--' ) )
+		?.slice( 'msradar-sitemap__mark--'.length );
+
+test( 'SiteMap gives each severity its own shape, the same in the cells and in the legend (WCAG 1.4.1)', () => {
+	const { container } = render(
+		<SiteMap
+			sites={ [
+				[ 1, 'Zero', 0 ],
+				[ 2, 'One', 1 ],
+				[ 3, 'Two', 2 ],
+				[ 4, 'Three', 3 ],
+			] }
+			total={ 4 }
+			listUrl=""
+			onOpen={ vi.fn() }
+		/>
+	);
+
+	const cells = within(
+		screen.getByRole( 'list', { name: 'Sites by highest alert' } )
+	)
+		.getAllByRole( 'button' )
+		.map( shapeOf );
+	expect( cells.every( Boolean ) ).toBe( true );
+	expect( new Set( cells ).size ).toBe( 4 );
+
+	const legend = [
+		...container.querySelectorAll( '.msradar-sitemap__swatch' ),
+	].map( shapeOf );
+	// Légende : erreur, avertissement, information, sans alerte.
+	expect( legend ).toEqual( [
+		cells[ 3 ],
+		cells[ 2 ],
+		cells[ 1 ],
+		cells[ 0 ],
+	] );
+} );
