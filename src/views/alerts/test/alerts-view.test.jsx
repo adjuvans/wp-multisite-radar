@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { createRegistry, RegistryProvider } from '@wordpress/data';
 import { store as noticesStore } from '@wordpress/notices';
 import apiFetch from '@wordpress/api-fetch';
@@ -151,4 +151,197 @@ test( 'a click on a row opens the site panel without leaving the Alerts screen',
 	).toBeInTheDocument();
 	expect( window.location.search ).toContain( 'page=multisite-radar-alerts' );
 	expect( window.location.search ).toContain( 'site=2' );
+} );
+
+const PLUGINS_URL =
+	'https://example.test/wp-admin/network/admin.php?page=multisite-radar-plugins';
+
+const RULES = [
+	{
+		rule: 'high_media',
+		label: 'Many media files',
+		description: 'The site holds many media files.',
+		severity: 'info',
+		enabled: true,
+		count: 2,
+	},
+	{
+		rule: 'inactive',
+		label: 'Inactive site',
+		description: 'Nothing was published for months.',
+		severity: 'warning',
+		enabled: true,
+		count: 4,
+	},
+	{
+		rule: 'no_users',
+		label: 'Site without users',
+		description: 'No user account is attached to the site.',
+		severity: 'error',
+		enabled: true,
+		count: 1,
+	},
+	{
+		rule: 'updates_pending',
+		label: 'Pending updates',
+		description: 'A plugin or theme has an update available.',
+		severity: 'warning',
+		enabled: true,
+		count: 6,
+	},
+	{
+		rule: 'search_hidden',
+		label: 'Hidden from search engines',
+		description: 'Disabled rule.',
+		severity: 'error',
+		enabled: false,
+		count: 3,
+	},
+	{
+		rule: 'no_admin',
+		label: 'Site without administrator',
+		description: 'No site has it.',
+		severity: 'error',
+		enabled: true,
+		count: 0,
+	},
+];
+
+function cardsPreload() {
+	const preload = alertsPreload();
+	preload[ '/multisite-radar/v1/alerts/summary' ] = {
+		body: { by_rule: RULES },
+		headers: {},
+	};
+	return preload;
+}
+
+function renderAlerts( preload, query = '' ) {
+	window.history.replaceState(
+		null,
+		'',
+		`/wp-admin/network/admin.php?page=multisite-radar-alerts${ query }`
+	);
+	window.msradarAdmin = {
+		view: 'alerts',
+		canManage: true,
+		pages: { plugins: PLUGINS_URL },
+		preload,
+	};
+	const registry = createRegistry();
+	registry.register( noticesStore );
+	registry.register( createCoreStore( preload ) );
+	return render(
+		<RegistryProvider value={ registry }>
+			<AlertsView />
+		</RegistryProvider>
+	);
+}
+
+async function settle() {
+	await act( async () => {
+		await new Promise( ( resolve ) => setTimeout( resolve, 0 ) );
+	} );
+}
+
+function cardOf( title ) {
+	return screen
+		.getByRole( 'heading', { name: title } )
+		.closest( '.msradar-attention' );
+}
+
+test( 'the attention cards show the rules with sites, the most severe first', async () => {
+	renderAlerts( cardsPreload() );
+
+	const grid = screen.getByRole( 'list', { name: 'Alert rules with sites' } );
+	expect(
+		within( grid )
+			.getAllByRole( 'heading' )
+			.map( ( heading ) => heading.textContent )
+	).toEqual( [
+		'Site without users · 1',
+		'Pending updates · 6',
+		'Inactive site · 4',
+		'Many media files · 2',
+	] );
+	expect(
+		within( grid ).getByText( 'No user account is attached to the site.' )
+	).toBeInTheDocument();
+	await settle();
+} );
+
+test( 'a card filters the table by its rule; a second click, or its pill, removes the filter', async () => {
+	renderAlerts( cardsPreload() );
+	const card = cardOf( 'Site without users · 1' );
+	const button = within( card ).getByRole( 'button', {
+		name: 'See the sites',
+	} );
+
+	fireEvent.click( button );
+	expect( window.location.search ).toContain( 'rule=no_users' );
+	expect( button ).toHaveAttribute( 'aria-pressed', 'true' );
+	expect( card ).toHaveClass( 'is-selected' );
+	expect(
+		screen.getByRole( 'button', {
+			name: 'Remove the filter: Site without users',
+		} )
+	).toHaveTextContent( 'Site without users' );
+
+	fireEvent.click( button );
+	expect( window.location.search ).not.toContain( 'rule=' );
+	expect(
+		screen.queryByRole( 'button', { name: /^Remove the filter/ } )
+	).toBeNull();
+
+	fireEvent.click( button );
+	fireEvent.click(
+		screen.getByRole( 'button', {
+			name: 'Remove the filter: Site without users',
+		} )
+	);
+	expect( window.location.search ).not.toContain( 'rule=' );
+	expect( button ).not.toHaveAttribute( 'aria-pressed', 'true' );
+	await settle();
+} );
+
+test( 'a rule filter from the address highlights its cards, one pill per rule, and removing one keeps the other', async () => {
+	renderAlerts( cardsPreload(), '&rule=inactive,no_users' );
+
+	expect(
+		screen
+			.getAllByRole( 'button', { name: 'See the sites' } )
+			.filter(
+				( button ) => button.getAttribute( 'aria-pressed' ) === 'true'
+			)
+	).toHaveLength( 2 );
+	expect(
+		screen.getByRole( 'button', {
+			name: 'Remove the filter: Inactive site',
+		} )
+	).toBeInTheDocument();
+
+	fireEvent.click(
+		screen.getByRole( 'button', {
+			name: 'Remove the filter: Site without users',
+		} )
+	);
+
+	expect( window.location.search ).toContain( 'rule=inactive' );
+	expect( window.location.search ).not.toContain( 'no_users' );
+	expect( cardOf( 'Inactive site · 4' ) ).toHaveClass( 'is-selected' );
+	await settle();
+} );
+
+test( 'the pending updates card also opens the plugins that have an update', async () => {
+	renderAlerts( cardsPreload() );
+
+	expect(
+		within( cardOf( 'Pending updates · 6' ) ).getByRole( 'link', {
+			name: 'Open Plugins',
+		} )
+	).toHaveAttribute( 'href', `${ PLUGINS_URL }&has_update=1` );
+	expect(
+		screen.getAllByRole( 'link', { name: 'Open Plugins' } )
+	).toHaveLength( 1 );
+	await settle();
 } );

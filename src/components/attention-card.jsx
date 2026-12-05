@@ -1,0 +1,94 @@
+import { Button } from '@wordpress/components';
+import { useInstanceId } from '@wordpress/compose';
+import { __, sprintf } from '@wordpress/i18n';
+import { formatNumber } from '../utils/format';
+import { SeverityBadge } from './badges';
+
+const RANK = { error: 3, warning: 2, info: 1 };
+
+function byId( a, b ) {
+	if ( a.rule === b.rule ) {
+		return 0;
+	}
+	return a.rule < b.rule ? -1 : 1;
+}
+
+/**
+ * Règles du fil d'attention (spec 2.1 § 6) : activées, avec au moins un site, de la plus grave à la moins grave, puis
+ * du plus grand nombre de sites au plus petit, puis par identifiant. Même ordre que AlertsQuery::attention() (PHP).
+ *
+ * @param {Array}  rules by_rule de GET /alerts/summary.
+ * @param {number} limit Nombre de règles au plus.
+ * @return {Array} Nouveau tableau.
+ */
+export function attentionRules( rules = [], limit = Infinity ) {
+	return rules
+		.filter( ( rule ) => rule.enabled !== false && rule.count > 0 )
+		.sort(
+			( a, b ) =>
+				( RANK[ b.severity ] || 0 ) - ( RANK[ a.severity ] || 0 ) ||
+				b.count - a.count ||
+				byId( a, b )
+		)
+		.slice( 0, limit );
+}
+
+/**
+ * Carte du fil d'attention (spec 2.1 § 3) : bord de la couleur de la gravité, gravité écrite, « <règle> · <nombre> »,
+ * la phrase de la règle (écart E1 du plan 2.1) et l'action « See the sites ».
+ *
+ * @param {Object}                  props
+ * @param {Object}                  props.rule     Entrée de by_rule.
+ * @param {boolean}                 props.selected La règle filtre le tableau.
+ * @param {(function(): void)|null} props.onSelect Bascule le filtre (écran Alertes) ; sans elle, l'action est un lien.
+ * @param {string}                  props.href     Adresse de l'action quand elle est un lien.
+ * @param {?Element}                props.extra    Action supplémentaire.
+ */
+export default function AttentionCard( {
+	rule,
+	selected = false,
+	onSelect = null,
+	href = '',
+	extra = null,
+} ) {
+	const titleId = useInstanceId( AttentionCard, 'msradar-attention-title' );
+	const action = __( 'See the sites', 'multisite-radar' );
+	return (
+		<div
+			className={ `msradar-attention msradar-attention--${ rule.severity }${
+				selected ? ' is-selected' : ''
+			}` }
+		>
+			<SeverityBadge level={ rule.severity } />
+			<h3 id={ titleId } className="msradar-attention__title">
+				{ sprintf(
+					/* translators: 1: alert rule, 2: number of sites concerned. */
+					__( '%1$s · %2$s', 'multisite-radar' ),
+					rule.label,
+					formatNumber( rule.count )
+				) }
+			</h3>
+			{ rule.description && (
+				<p className="msradar-attention__text">{ rule.description }</p>
+			) }
+			<div className="msradar-attention__actions">
+				{ onSelect ? (
+					<Button
+						variant="secondary"
+						size="compact"
+						aria-pressed={ selected }
+						aria-describedby={ titleId }
+						onClick={ onSelect }
+					>
+						{ action }
+					</Button>
+				) : (
+					<a href={ href } aria-describedby={ titleId }>
+						{ action }
+					</a>
+				) }
+				{ extra }
+			</div>
+		</div>
+	);
+}
