@@ -33,8 +33,8 @@ final class SchemaTest extends TestCase {
 
 		$this->assertTrue( Schema::install() );
 
-		$this->assertSame( 5, Schema::VERSION );
-		$this->assertSame( 5, (int) get_site_option( Schema::OPTION ) );
+		$this->assertSame( 6, Schema::VERSION );
+		$this->assertSame( 6, (int) get_site_option( Schema::OPTION ) );
 		$this->assertNotNull( $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', Schema::sites_table(), 'siteurl' ) ) );
 	}
 
@@ -61,5 +61,15 @@ final class SchemaTest extends TestCase {
 			$wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', Schema::authors_table() ) )
 		);
 		$this->assertContains( Schema::authors_table(), Schema::tables() );
+	}
+	public function test_version_6_adds_the_icon_of_each_site(): void {
+		global $wpdb;
+
+		$column = $wpdb->get_row( $wpdb->prepare( 'SHOW COLUMNS FROM %i LIKE %s', Schema::sites_table(), 'icon_url' ), ARRAY_A );
+
+		$this->assertIsArray( $column );
+		$this->assertSame( 'varchar(255)', $column['Type'] );
+		$this->assertSame( 'NO', $column['Null'] );
+		$this->assertSame( '', $column['Default'] );
 	}
 }

@@ -145,6 +145,7 @@ final class EventsQuery {
 			'name'      => '' !== trim( $name ) ? $name : sprintf( __( 'Site #%d', 'multisite-radar' ), $site_id ),
 			'url'       => '' !== $address ? set_url_scheme( 'http://' . $address ) : '',
 			'admin_url' => '',
+			'icon_url'  => null,
 		];
 	}
 

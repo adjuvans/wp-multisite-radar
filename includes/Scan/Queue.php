@@ -274,6 +274,7 @@ final class Queue {
 	public function on_upgraded( $version = 0, $previous = 0 ): void {
 		$this->schedule();
 		// 3 : mesures de M4 ; 5 : contenus publiés par auteur (rc.2). Une analyse complète les remplit.
+		// 6 : l'icône du site (2.1) attend l'analyse suivante de chaque site, sans analyse complète.
 		if ( (int) $previous < 5 ) {
 			$this->request_full_scan( get_current_network_id() );
 		}

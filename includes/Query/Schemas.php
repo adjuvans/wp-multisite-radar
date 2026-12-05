@@ -185,6 +185,7 @@ final class Schemas {
 					'id'        => self::type( 'integer' ),
 					'name'      => self::type( 'string' ),
 					'admin_url' => self::type( 'string' ),
+					'icon_url'  => self::type( [ 'string', 'null' ] ),
 					'roles'     => self::list_of(
 						self::object(
 							[
@@ -374,6 +375,7 @@ final class Schemas {
 			'name'      => self::type( 'string' ),
 			'url'       => self::type( 'string' ),
 			'admin_url' => self::type( 'string' ),
+			'icon_url'  => self::type( [ 'string', 'null' ] ),
 		];
 	}
 

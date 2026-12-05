@@ -94,6 +94,7 @@ final class AlertsQueryTest extends TestCase {
 					'name'      => 'Beta',
 					'url'       => 'https://beta.test/',
 					'admin_url' => 'https://beta.test/wp-admin/',
+					'icon_url'  => null,
 				],
 				'rule'     => 'inactive',
 				'label'    => 'Inactive site',

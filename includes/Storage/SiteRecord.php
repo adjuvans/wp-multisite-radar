@@ -11,7 +11,7 @@ final class SiteRecord {
 	private const INT_FIELDS             = [ 'site_id', 'network_id', 'users_count', 'admins_count', 'content_count', 'media_count', 'alert_level', 'alerts_count' ];
 	private const NULLABLE_INT_FIELDS    = [ 'disk_bytes', 'db_bytes', 'autoload_bytes' ];
 	private const BOOL_FIELDS            = [ 'is_public', 'is_archived', 'is_spam', 'is_deleted', 'disk_is_estimate', 'dirty' ];
-	private const STRING_FIELDS          = [ 'name', 'url', 'siteurl', 'theme_stylesheet', 'theme_template', 'alert_rules', 'registry_status' ];
+	private const STRING_FIELDS          = [ 'name', 'url', 'siteurl', 'icon_url', 'theme_stylesheet', 'theme_template', 'alert_rules', 'registry_status' ];
 	private const NULLABLE_STRING_FIELDS = [ 'last_activity_gmt', 'dirty_since', 'scanned_at' ];
 
 	/**
@@ -21,6 +21,7 @@ final class SiteRecord {
 		'name'             => 255,
 		'url'              => 255,
 		'siteurl'          => 255,
+		'icon_url'         => 255,
 		'theme_stylesheet' => 191,
 		'theme_template'   => 191,
 		'alert_rules'      => 255,
@@ -32,6 +33,10 @@ final class SiteRecord {
 	public string $name               = '';
 	public string $url                = '';
 	public string $siteurl            = '';
+	/**
+	 * Adresse de l'icône du site en 64 px, relevée par l'analyse ; vide sans icône.
+	 */
+	public string $icon_url = '';
 	public bool $is_public            = true;
 	public bool $is_archived          = false;
 	public bool $is_spam              = false;

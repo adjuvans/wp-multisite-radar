@@ -91,6 +91,7 @@ final class SiteCollector {
 		$record->network_id        = $network_id;
 		$record->name              = PlainText::from_html( self::string_option( $options, 'blogname' ) );
 		$record->siteurl           = $siteurl;
+		$record->icon_url          = $this->read_icon( $site_id );
 		$record->url               = '' !== $home ? $home : ( '' !== $siteurl ? $siteurl : 'http://' . $site->domain . $site->path );
 		$record->is_public         = '1' === (string) $site->public;
 		$record->is_archived       = '1' === (string) $site->archived;
@@ -368,6 +369,21 @@ final class SiteCollector {
 			'title'    => (string) $row['post_title'],
 			'date_gmt' => $date,
 		];
+	}
+
+	/**
+	 * Adresse de l'icône du site en 64 px (réglage « Icône du site »), lue dans son contexte comme measure_disk().
+	 * Chaîne vide sans icône, pour une adresse qui n'est pas en http(s), ou si elle dépasse la colonne : jamais une
+	 * adresse tronquée.
+	 */
+	private function read_icon( int $site_id ): string {
+		switch_to_blog( $site_id );
+		try {
+			$url = esc_url_raw( (string) get_site_icon_url( 64 ), [ 'http', 'https' ] );
+		} finally {
+			restore_current_blog();
+		}
+		return mb_strlen( $url ) <= 255 ? $url : '';
 	}
 
 	/**

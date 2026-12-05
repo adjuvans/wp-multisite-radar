@@ -13,9 +13,10 @@ final class Schema {
 	/**
 	 * 1 : tables de M1 ; 2 : colonne siteurl (M2) ; 3 : mesures de M4, remplies par une analyse complète ;
 	 * 4 : tables msradar_events et msradar_snapshots (M6), sans nouvelle analyse (écart E2 du plan M6) ;
-	 * 5 : table msradar_site_authors (rc.2), remplie par une analyse complète.
+	 * 5 : table msradar_site_authors (rc.2), remplie par une analyse complète ;
+	 * 6 : colonne icon_url de msradar_sites (2.1), remplie à l'analyse suivante de chaque site, sans analyse complète.
 	 */
-	public const VERSION = 5;
+	public const VERSION = 6;
 	public const OPTION  = 'msradar_db_version';
 
 	public static function sites_table(): string {
@@ -71,6 +72,7 @@ network_id bigint(20) unsigned NOT NULL DEFAULT 1,
 name varchar(255) NOT NULL DEFAULT '',
 url varchar(255) NOT NULL DEFAULT '',
 siteurl varchar(255) NOT NULL DEFAULT '',
+icon_url varchar(255) NOT NULL DEFAULT '',
 is_public tinyint(1) NOT NULL DEFAULT 1,
 is_archived tinyint(1) NOT NULL DEFAULT 0,
 is_spam tinyint(1) NOT NULL DEFAULT 0,

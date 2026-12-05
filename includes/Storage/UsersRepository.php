@@ -228,7 +228,7 @@ final class UsersRepository {
 	 * Sites d'un compte, par identifiant croissant, avec ses rôles, le nom et l'adresse relevés par l'analyse
 	 * (vides pour un site jamais analysé), le domaine et le chemin.
 	 *
-	 * @return array<int, array{site_id: int, name: string, siteurl: string, domain: string, path: string, roles: string[]}>
+	 * @return array<int, array{site_id: int, name: string, siteurl: string, icon_url: string, domain: string, path: string, roles: string[]}>
 	 * @throws \RuntimeException Si la lecture échoue.
 	 */
 	public function sites_of( int $user_id ): array {
@@ -237,7 +237,7 @@ final class UsersRepository {
 
 	/**
 	 * @param int[] $ids
-	 * @return array<int, array<int, array{site_id: int, name: string, siteurl: string, domain: string, path: string, roles: string[]}>> Compte => site => appartenance.
+	 * @return array<int, array<int, array{site_id: int, name: string, siteurl: string, icon_url: string, domain: string, path: string, roles: string[]}>> Compte => site => appartenance.
 	 * @throws \RuntimeException Si la lecture échoue.
 	 */
 	private function memberships_of( array $ids ): array {
@@ -250,7 +250,7 @@ final class UsersRepository {
 		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The joined fragments are fixed strings with placeholders (self::membership()); the IN list holds one %d per id.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				'SELECT m.user_id, b.blog_id, b.domain, b.path, s.name, s.siteurl, m.meta_value FROM %i AS m ' . $membership['join'] . ' LEFT JOIN %i AS s ON s.site_id = b.blog_id WHERE ' . $membership['where'] . ' AND m.user_id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ') ORDER BY m.user_id ASC, b.blog_id ASC',
+				'SELECT m.user_id, b.blog_id, b.domain, b.path, s.name, s.siteurl, s.icon_url, m.meta_value FROM %i AS m ' . $membership['join'] . ' LEFT JOIN %i AS s ON s.site_id = b.blog_id WHERE ' . $membership['where'] . ' AND m.user_id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ') ORDER BY m.user_id ASC, b.blog_id ASC',
 				array_merge( [ $wpdb->usermeta ], $membership['join_params'], [ Schema::sites_table() ], $membership['where_params'], $ids )
 			),
 			ARRAY_A
@@ -268,12 +268,13 @@ final class UsersRepository {
 				continue;
 			}
 			$out[ $user ][ $site ] = [
-				'site_id' => $site,
-				'name'    => (string) ( $row['name'] ?? '' ),
-				'siteurl' => (string) ( $row['siteurl'] ?? '' ),
-				'domain'  => (string) $row['domain'],
-				'path'    => (string) $row['path'],
-				'roles'   => self::role_slugs( $row['meta_value'], $known ),
+				'site_id'  => $site,
+				'name'     => (string) ( $row['name'] ?? '' ),
+				'siteurl'  => (string) ( $row['siteurl'] ?? '' ),
+				'icon_url' => (string) ( $row['icon_url'] ?? '' ),
+				'domain'   => (string) $row['domain'],
+				'path'     => (string) $row['path'],
+				'roles'    => self::role_slugs( $row['meta_value'], $known ),
 			];
 		}
 		return $out;

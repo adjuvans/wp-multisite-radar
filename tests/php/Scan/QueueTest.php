@@ -580,4 +580,13 @@ final class QueueTest extends TestCase {
 
 		$this->assertFalse( $this->plugin()->sites()->find( $site_id )->dirty );
 	}
+	public function test_upgrading_from_version_5_to_6_requests_no_full_scan(): void {
+		$site_id = self::factory()->blog->create();
+		$this->plugin()->sites()->seed_from_blogs( get_current_network_id() );
+		$this->mark_all_clean();
+
+		$this->queue->on_upgraded( 6, 5 );
+
+		$this->assertFalse( $this->plugin()->sites()->find( $site_id )->dirty, 'The icon waits for the next analysis of each site.' );
+	}
 }

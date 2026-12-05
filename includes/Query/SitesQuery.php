@@ -159,7 +159,7 @@ final class SitesQuery {
 	 * Le nom de repli est construit ici, dans la langue du lecteur : le collecteur stocke le nom brut, même vide.
 	 * Le nom est décodé aussi ici : les lignes enregistrées avant la 2.0.0-beta.2 gardent le titre échappé par le cœur.
 	 *
-	 * @return array{id: int, name: string, url: string, admin_url: string}
+	 * @return array{id: int, name: string, url: string, admin_url: string, icon_url: string|null}
 	 */
 	public static function identity( SiteRecord $record ): array {
 		$base = self::absolute( '' !== $record->siteurl ? $record->siteurl : $record->url );
@@ -173,6 +173,7 @@ final class SitesQuery {
 			'name'      => $name,
 			'url'       => self::absolute( $record->url ),
 			'admin_url' => '' !== $base ? trailingslashit( $base ) . 'wp-admin/' : '',
+			'icon_url'  => '' !== $record->icon_url ? $record->icon_url : null,
 		];
 	}
 

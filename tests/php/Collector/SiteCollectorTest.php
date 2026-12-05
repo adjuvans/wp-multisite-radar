@@ -166,6 +166,45 @@ final class SiteCollectorTest extends TestCase {
 		$this->assertSame( 'Café <Lab> "Ouest"', $this->collect( $site_id )->name );
 	}
 
+	public function test_the_icon_of_the_site_is_read_in_its_context_at_64_px(): void {
+		$site_id = self::factory()->blog->create();
+		$current = get_current_blog_id();
+		$seen    = [];
+		$filter  = static function ( $url, $size ) use ( &$seen ) {
+			$seen[] = [ get_current_blog_id(), (int) $size ];
+			return 'https://cdn.example.test/icon-' . get_current_blog_id() . '.png';
+		};
+		add_filter( 'get_site_icon_url', $filter, 10, 2 );
+		try {
+			$record = $this->collect( $site_id );
+		} finally {
+			remove_filter( 'get_site_icon_url', $filter, 10 );
+		}
+
+		$this->assertSame( 'https://cdn.example.test/icon-' . $site_id . '.png', $record->icon_url );
+		$this->assertContains( [ $site_id, 64 ], $seen );
+		$this->assertSame( $current, get_current_blog_id(), 'The collector goes back to the current site.' );
+	}
+
+	public function test_a_site_without_icon_or_with_an_unusable_address_stores_none(): void {
+		$site_id = self::factory()->blog->create();
+		$this->assertSame( '', $this->collect( $site_id )->icon_url );
+
+		$addresses = [
+			'javascript:alert(1)',
+			'https://cdn.example.test/' . str_repeat( 'a', 260 ) . '.png',
+		];
+		foreach ( $addresses as $address ) {
+			$filter = static fn () => $address;
+			add_filter( 'get_site_icon_url', $filter );
+			try {
+				$this->assertSame( '', $this->collect( $site_id )->icon_url, $address );
+			} finally {
+				remove_filter( 'get_site_icon_url', $filter );
+			}
+		}
+	}
+
 	public function test_counts_users_by_role_and_lists_privileged_accounts(): void {
 		$site_id = self::factory()->blog->create();
 		$before  = $this->collect( $site_id );

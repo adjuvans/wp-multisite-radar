@@ -31,7 +31,7 @@ final class SitesRepository {
 	/**
 	 * Colonnes lues par les listes : tout sauf data, le JSON détaillé, lu seulement par find() et find_many().
 	 */
-	private const LIST_COLUMNS = 'site_id, network_id, name, url, siteurl, is_public, is_archived, is_spam, is_deleted, theme_stylesheet, theme_template, users_count, admins_count, content_count, media_count, disk_bytes, disk_is_estimate, db_bytes, autoload_bytes, last_activity_gmt, alert_level, alerts_count, alert_rules, registry_status, dirty, dirty_since, scanned_at';
+	private const LIST_COLUMNS = 'site_id, network_id, name, url, siteurl, icon_url, is_public, is_archived, is_spam, is_deleted, theme_stylesheet, theme_template, users_count, admins_count, content_count, media_count, disk_bytes, disk_is_estimate, db_bytes, autoload_bytes, last_activity_gmt, alert_level, alerts_count, alert_rules, registry_status, dirty, dirty_since, scanned_at';
 
 	private const STATUS_CLAUSES = [
 		'public'   => '(is_public = 1 AND is_archived = 0 AND is_spam = 0 AND is_deleted = 0)',

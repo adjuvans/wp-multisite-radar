@@ -279,4 +279,20 @@ final class SitesQueryTest extends TestCase {
 		);
 		$this->assertNull( $query->get( 192 )['cron'], 'Analysed before 2.0.0-beta.4.' );
 	}
+	public function test_the_identity_of_a_site_carries_its_icon(): void {
+		$this->make_record(
+			171,
+			[
+				'name'       => 'With icon',
+				'icon_url'   => 'https://cdn.example.test/icon.png',
+				'scanned_at' => '2026-09-01 00:00:00',
+			]
+		);
+		$this->make_record( 172, [ 'name' => 'Without icon' ] );
+
+		$this->assertSame( 'https://cdn.example.test/icon.png', $this->query->get( 171 )['icon_url'] );
+		$this->assertNull( $this->query->get( 172 )['icon_url'] );
+		$listed = $this->query->list( [ 'include' => [ 171 ] ] )['items'];
+		$this->assertSame( 'https://cdn.example.test/icon.png', $listed[0]['icon_url'], 'Lists read the column too.' );
+	}
 }

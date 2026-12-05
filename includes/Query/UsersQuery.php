@@ -144,6 +144,7 @@ final class UsersQuery {
 				'id'        => $site['site_id'],
 				'name'      => '' !== $site['name'] ? $site['name'] : $site['domain'] . untrailingslashit( $site['path'] ),
 				'admin_url' => '' !== $site['siteurl'] ? trailingslashit( $site['siteurl'] ) . 'wp-admin/' : get_admin_url( $site['site_id'] ),
+				'icon_url'  => '' !== $site['icon_url'] ? $site['icon_url'] : null,
 				'roles'     => array_map(
 					static fn ( string $role ): array => [
 						'role'  => $role,

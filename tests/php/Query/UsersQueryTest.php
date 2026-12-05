@@ -452,4 +452,19 @@ final class UsersQueryTest extends TestCase {
 		$this->assertSame( 2, $detail['sites_total'] );
 		$this->assertCount( 1, $detail['sites'] );
 	}
+	public function test_the_sites_of_an_account_carry_their_icon(): void {
+		$this->make_record(
+			$this->site_a,
+			[
+				'name'       => 'Site A',
+				'icon_url'   => 'https://cdn.example.test/a.png',
+				'scanned_at' => '2026-09-01 00:00:00',
+			]
+		);
+
+		$icons = array_column( $this->query()->get( $this->multi, false )['sites'], 'icon_url', 'id' );
+
+		$this->assertSame( 'https://cdn.example.test/a.png', $icons[ $this->site_a ] );
+		$this->assertNull( $icons[ $this->site_b ], 'A site never analysed has no icon.' );
+	}
 }
