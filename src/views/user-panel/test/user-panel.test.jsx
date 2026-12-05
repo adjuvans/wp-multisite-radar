@@ -1,5 +1,5 @@
 import { expect, test, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createRegistry, RegistryProvider } from '@wordpress/data';
 import apiFetch from '@wordpress/api-fetch';
 import { createCoreStore } from '../../../store';
@@ -67,7 +67,9 @@ test( 'the account panel shows the identity, the sites with their role and how m
 		'href',
 		'https://example.test/rh/wp-admin/'
 	);
-	expect( screen.getByText( /Editor/ ) ).toBeInTheDocument();
+	expect( screen.getAllByText( /Editor/ ).length ).toBeGreaterThanOrEqual(
+		2
+	);
 	expect( screen.getByText( 'And 2 more sites.' ) ).toBeInTheDocument();
 	expect(
 		screen.getByRole( 'link', { name: 'Edit the account' } )
@@ -112,4 +114,68 @@ test( 'while the next account loads, the panel shows its title and a skeleton, n
 	expect(
 		screen.queryByRole( 'link', { name: 'Edit the account' } )
 	).not.toBeInTheDocument();
+} );
+
+test( 'the header shows the round avatar, the e-mail and the role badges; three key figures follow', () => {
+	renderPanel( {
+		...ACCOUNT,
+		super_admin: true,
+		avatar_url: 'https://secure.gravatar.com/avatar/abc?s=96',
+	} );
+
+	const dialog = screen.getByRole( 'dialog', { name: 'Jo Martin' } );
+	const header = dialog.querySelector( '.msradar-panel-header' );
+	expect( header.querySelector( 'img' ) ).toHaveClass(
+		'msradar-thumb--round'
+	);
+	expect(
+		within( header ).getByText( 'jo@example.test' )
+	).toBeInTheDocument();
+	expect( within( header ).getByText( 'Super admin' ) ).toHaveClass(
+		'msradar-badge'
+	);
+	expect( within( header ).getByText( 'Editor' ) ).toHaveClass(
+		'msradar-badge'
+	);
+	expect( within( header ).getByText( 'Subscriber' ) ).toHaveClass(
+		'msradar-badge'
+	);
+	expect(
+		within( dialog.querySelector( '.msradar-kpis' ) )
+			.getAllByRole( 'listitem' )
+			.map( ( item ) => item.textContent )
+	).toEqual( [ '4Sites', '5Published content', '2026Registered in' ] );
+} );
+
+test( 'each site of the account shows its icon, its role and its published content', () => {
+	renderPanel( {
+		...ACCOUNT,
+		sites: ACCOUNT.sites.map( ( site, index ) => ( {
+			...site,
+			icon_url:
+				index === 0 ? 'https://example.test/rh/icon-64.png' : null,
+		} ) ),
+	} );
+
+	const items = within(
+		screen.getByRole( 'region', { name: 'Sites' } )
+	).getAllByRole( 'listitem' );
+	expect( items[ 0 ].querySelector( 'img' ) ).toHaveAttribute(
+		'src',
+		'https://example.test/rh/icon-64.png'
+	);
+	expect( items[ 0 ] ).toHaveTextContent( 'Editor · 5 published' );
+	expect(
+		items[ 1 ].querySelector( '.msradar-thumb--initials' )
+	).toHaveTextContent( 'A' );
+} );
+
+test( 'without avatar the header shows round initials', () => {
+	renderPanel( { ...ACCOUNT, avatar_url: null } );
+
+	const initials = document.querySelector(
+		'.msradar-panel-header .msradar-thumb--initials'
+	);
+	expect( initials ).toHaveClass( 'msradar-thumb--round' );
+	expect( initials ).toHaveTextContent( 'JM' );
 } );
