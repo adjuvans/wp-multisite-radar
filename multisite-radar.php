@@ -3,7 +3,7 @@
  * Plugin Name:       Multisite Radar
  * Plugin URI:        https://adjuvans.fr/produits/multisite-radar/
  * Description:       Network-wide audit for WordPress Multisite: sites, content types, users, plugins, themes and health alerts.
- * Version:           2.0.0
+ * Version:           2.1.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            ADJUVANS
@@ -23,7 +23,7 @@ if ( defined( 'MSRADAR_VERSION' ) ) {
 	return;
 }
 
-define( 'MSRADAR_VERSION', '2.0.0' );
+define( 'MSRADAR_VERSION', '2.1.0' );
 define( 'MSRADAR_FILE', __FILE__ );
 define( 'MSRADAR_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MSRADAR_URL', plugin_dir_url( __FILE__ ) );

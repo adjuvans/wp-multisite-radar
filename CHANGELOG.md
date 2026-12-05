@@ -1,5 +1,19 @@
 # Changelog — Multisite Radar
 
+## [2.1.0] - 2026-12-05
+
+### Refonte visuelle
+- Vignettes devant chaque nom : icône du site (relevée par l'analyse, colonne `icon_url`, schéma 6, sans analyse complète à la mise à niveau), icône et bannière des extensions (transient `update_plugins`), capture des thèmes, avatar des comptes (si les avatars sont activés). Sans image, des initiales sur un aplat de couleur stable. Le serveur ne fait aucune nouvelle requête : le navigateur charge les images, comme les écrans de WordPress.
+- Tableaux illustrés : barre proportionnelle du nombre de sites (Extensions, Thèmes), pastilles qui disent le nombre de sites (« Activée · 9 sites ») et la version visée (« → 5.8 »).
+- Vue d'ensemble en cockpit : cinq tuiles avec icône (mini-courbe des avertissements sur 30 jours), « À traiter maintenant », carte du réseau (`GET /overview/map`, 2 000 cases au plus, en cache), santé du réseau, extensions les plus utilisées, derniers changements avec leur pastille, ligne d'analyse.
+- Alertes : une carte par règle, de la plus grave à la moins grave ; un clic filtre le tableau, un second clic ou la pastille retire le filtre ; la carte des mises à jour ouvre aussi Extensions, filtré sur les extensions qui ont une mise à jour, et propose ce même lien « Ouvrir Extensions » dans le cockpit et dans le widget.
+- Panneaux du site, d'une extension, d'un thème et d'un compte : en-tête illustré, trois chiffres clés, détail en sections (part du réseau, sites avec alerte, jauge de stockage, capture du thème actif). Bouton « Réanalyser » dans la fiche d'un site.
+- Widget du tableau de bord réseau : cinq tuiles avec icône et les trois cartes « À traiter maintenant ».
+- Le texte de confidentialité et le readme nomment WordPress.org et Gravatar.
+
+### Divers
+- L'adresse du plugin (en-tête `Plugin URI`) mène à la page du produit : https://adjuvans.fr/produits/multisite-radar/.
+
 ## [2.0.0] - 2026-12-05
 
 Première version publique, destinée à WordPress.org et au dépôt ADJUVANS. Elle reprend la 2.0.0-rc.5 sans changement de code ; seules la version, les captures d'écran et le journal du readme (une seule entrée pour la 2.0.0) changent.

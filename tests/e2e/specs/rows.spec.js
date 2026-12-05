@@ -56,7 +56,7 @@ test.describe( 'A click anywhere in a row opens the detail (rc.2 spec 2.1)', () 
 			panel.getByRole( 'link', { name: 'Edit the account' } )
 		).toBeVisible();
 		await expect(
-			panel.locator( '.msradar-list li' ).first()
+			panel.locator( '.msradar-site-list li' ).first()
 		).toBeVisible();
 	} );
 } );

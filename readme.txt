@@ -4,7 +4,7 @@ Tags: multisite, network, audit, inventory, admin
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -104,15 +104,23 @@ Deleting the plugin in Network Admin > Plugins removes its tables, its network o
 
 == Screenshots ==
 
-1. Overview: network figures, sites to review, recent changes and alerts of the last 30 days.
+1. Overview: key figures, what needs attention now, a map of the whole network, network health, most used plugins and recent changes.
 2. Sites: every site of the network with its theme, users, content, activity and alerts, with filters and CSV or JSON export.
 3. Side panel of a site: content types with the plugin or theme that registers them.
-4. Alerts: one line per site and rule, by severity.
+4. Alerts: one card per rule with sites, which filters the table of sites below.
 5. Plugins: the sites that use each plugin, network-activated plugins and unused plugins.
 6. Reports: trends of the network and journal of changes.
 7. Settings: switch an alert rule off, change its severity or its threshold.
 
 == Changelog ==
+
+= 2.1.0 =
+* Every site, plugin, theme and account is shown with its icon, screenshot or avatar, or with coloured initials. Your browser loads the images, as on the WordPress screens; the server makes no request for them.
+* Plugins and themes: a bar shows how many sites use each one, and the badges say on how many sites and to which version.
+* The overview becomes a cockpit: five tiles, what needs attention now, a map of the whole network, network health, the most used plugins and the recent changes.
+* The Alerts screen opens on one card per rule; a click filters the table, a second click removes the filter.
+* The panels of sites, plugins, themes and accounts have an illustrated header, three key figures and sections.
+* The network dashboard widget shows five tiles with icons and the three most severe alert rules.
 
 = 2.0.0 =
 First public release, and a complete rewrite of Network Plugin Utilities 1.x.

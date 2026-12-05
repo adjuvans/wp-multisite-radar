@@ -48,7 +48,7 @@ async function open( admin, page, query ) {
 test( '1. Overview', async ( { admin, page } ) => {
 	await open( admin, page, 'page=multisite-radar' );
 	await expect(
-		page.locator( '.msradar-alerts-trend svg.msradar-trend__chart' )
+		page.locator( '#msradar-app .msradar-sitemap__grid' )
 	).toBeVisible();
 	await shoot( page, 1, true );
 } );

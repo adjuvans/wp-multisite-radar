@@ -11,9 +11,9 @@ test.describe( 'Overview → filtered sites → site panel → export (spec 11.2
 			'page=multisite-radar'
 		);
 
-		await page.getByRole( 'link', { name: 'Site without users' } ).click();
+		await page.getByRole( 'link', { name: /Sites with errors/ } ).click();
 		await expect( page ).toHaveURL(
-			/page=multisite-radar-sites.*rule=no_users/
+			/page=multisite-radar-sites.*alert_level=error/
 		);
 		await expect(
 			page
