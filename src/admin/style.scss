@@ -365,6 +365,10 @@ $msradar-initials: (
 	}
 }
 
+// Tuiles du cockpit : cinq sur une ligne au-delà de 1 280 px ; en dessous,
+// grille de six colonnes, trois tuiles puis deux plus larges (jamais une tuile
+// seule sur sa ligne) ; une colonne sous 782 px. Sans inventaire, les trois
+// tuiles restent sur une ligne.
 .msradar-tiles {
 	display: grid;
 	grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -374,11 +378,24 @@ $msradar-initials: (
 	list-style: none;
 
 	@media (max-width: 1280px) {
-		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+
+		> li {
+			grid-column: span 2;
+		}
+
+		> li:nth-child(n + 4) {
+			grid-column: span 3;
+		}
 	}
 
 	@media (max-width: 782px) {
 		grid-template-columns: minmax(0, 1fr);
+
+		> li,
+		> li:nth-child(n + 4) {
+			grid-column: auto;
+		}
 	}
 }
 

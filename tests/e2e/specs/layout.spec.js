@@ -140,3 +140,35 @@ test( 'with every Users column shown, the table fits from 1280 px and published 
 		} );
 	}
 } );
+
+test( 'the five Overview tiles never leave one tile alone on its row', async ( {
+	admin,
+	page,
+} ) => {
+	await admin.visitAdminPage( 'network/admin.php', 'page=multisite-radar' );
+	const tiles = page.locator( '#msradar-app .msradar-tiles > li' );
+	await expect( tiles ).toHaveCount( 5 );
+
+	// Nombre de tuiles par ligne, de haut en bas.
+	const rows = async () => {
+		const tops = await tiles.evaluateAll( ( items ) =>
+			items.map( ( item ) =>
+				Math.round( item.getBoundingClientRect().top )
+			)
+		);
+		return [ ...new Set( tops ) ].map(
+			( top ) => tops.filter( ( value ) => value === top ).length
+		);
+	};
+
+	for ( const [ width, expected ] of [
+		[ 1440, [ 5 ] ],
+		[ 1280, [ 3, 2 ] ],
+		[ 1024, [ 3, 2 ] ],
+		[ 783, [ 3, 2 ] ],
+		[ 700, [ 1, 1, 1, 1, 1 ] ],
+	] ) {
+		await page.setViewportSize( { width, height: 900 } );
+		await expect.poll( rows ).toEqual( expected );
+	}
+} );
