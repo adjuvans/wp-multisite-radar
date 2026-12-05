@@ -192,4 +192,29 @@ final class PluginsQueryTest extends TestCase {
 		$this->assertNull( $items['gamma/gamma.php']['icon_url'], 'Absent from the update check.' );
 		$this->assertNull( $items['gamma/gamma.php']['banner_url'] );
 	}
+
+	public function test_the_update_entry_wins_over_no_update_for_plugin_images(): void {
+		set_site_transient(
+			'update_plugins',
+			(object) [
+				'response'  => [
+					'alpha/alpha.php' => (object) [
+						'icons'   => [ 'svg' => 'https://ps.w.org/alpha/assets/icon-new.svg' ],
+						'banners' => [ 'low' => 'https://ps.w.org/alpha/assets/banner-new.png' ],
+					],
+				],
+				'no_update' => [
+					'alpha/alpha.php' => (object) [
+						'icons'   => [ 'svg' => 'https://ps.w.org/alpha/assets/icon-old.svg' ],
+						'banners' => [ 'low' => 'https://ps.w.org/alpha/assets/banner-old.png' ],
+					],
+				],
+			]
+		);
+
+		$items = $this->query()->all();
+
+		$this->assertSame( 'https://ps.w.org/alpha/assets/icon-new.svg', $items['alpha/alpha.php']['icon_url'] );
+		$this->assertSame( 'https://ps.w.org/alpha/assets/banner-new.png', $items['alpha/alpha.php']['banner_url'] );
+	}
 }
