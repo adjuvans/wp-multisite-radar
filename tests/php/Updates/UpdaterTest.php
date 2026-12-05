@@ -37,7 +37,7 @@ final class UpdaterTest extends TestCase {
 						'tested'       => '7.1',
 						'requires_php' => '7.4',
 						'last_updated' => '2026-12-04',
-						'homepage'     => 'https://github.com/adjuvans/wp-multisite-radar',
+						'homepage'     => 'https://adjuvans.fr/produits/multisite-radar/',
 						'sections'     => [ 'changelog' => '<h4>' . $version . '</h4>' ],
 						'banners'      => [ 'low' => 'https://repo.example.test/multisite-radar/banner-772x250.png' ],
 						'icons'        => [ '1x' => 'https://repo.example.test/multisite-radar/icon-128x128.png' ],

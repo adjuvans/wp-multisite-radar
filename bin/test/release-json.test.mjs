@@ -6,7 +6,7 @@ import { buildRelease, inline, readmeToHtml } from '../release-json.mjs';
 const PLUGIN = `<?php
 /**
  * Plugin Name:       Multisite Radar
- * Plugin URI:        https://github.com/adjuvans/wp-multisite-radar
+ * Plugin URI:        https://adjuvans.fr/produits/multisite-radar/
  * Version:           2.1.0-rc.1
  */`;
 
@@ -59,7 +59,7 @@ test( 'describes the version from the readme and the plugin header', () => {
 		tested: '7.1',
 		requires_php: '7.4',
 		last_updated: '2026-12-04',
-		homepage: 'https://github.com/adjuvans/wp-multisite-radar',
+		homepage: 'https://adjuvans.fr/produits/multisite-radar/',
 	} );
 	expect( release.icons[ '1x' ] ).toBe(
 		'https://repo.adjuvans.fr/wp-multisite-radar/icon-128x128.png?ver=2.1.0-rc.1'
