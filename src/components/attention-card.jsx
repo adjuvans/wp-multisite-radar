@@ -58,11 +58,13 @@ export function attentionExtra( rule ) {
  * la phrase de la règle (écart E1 du plan 2.1) et l'action « See the sites ».
  *
  * @param {Object}                  props
- * @param {Object}                  props.rule     Entrée de by_rule.
- * @param {boolean}                 props.selected La règle filtre le tableau.
- * @param {(function(): void)|null} props.onSelect Bascule le filtre (écran Alertes) ; sans elle, l'action est un lien.
- * @param {string}                  props.href     Adresse de l'action quand elle est un lien.
- * @param {?Element}                props.extra    Action supplémentaire.
+ * @param {Object}                  props.rule         Entrée de by_rule.
+ * @param {boolean}                 props.selected     La règle filtre le tableau.
+ * @param {(function(): void)|null} props.onSelect     Bascule le filtre (écran Alertes) ; sans elle, l'action est un lien.
+ * @param {string}                  props.href         Adresse de l'action quand elle est un lien.
+ * @param {?Element}                props.extra        Action supplémentaire.
+ * @param {number}                  props.headingLevel Niveau du titre : 2 sur l'écran Alertes (aucun titre au-dessus),
+ *                                                     3 sous un encadré titré (Vue d'ensemble).
  */
 export default function AttentionCard( {
 	rule,
@@ -70,7 +72,9 @@ export default function AttentionCard( {
 	onSelect = null,
 	href = '',
 	extra = null,
+	headingLevel = 3,
 } ) {
+	const Heading = headingLevel === 2 ? 'h2' : 'h3';
 	const titleId = useInstanceId( AttentionCard, 'msradar-attention-title' );
 	const action = __( 'See the sites', 'multisite-radar' );
 	return (
@@ -80,14 +84,14 @@ export default function AttentionCard( {
 			}` }
 		>
 			<SeverityBadge level={ rule.severity } />
-			<h3 id={ titleId } className="msradar-attention__title">
+			<Heading id={ titleId } className="msradar-attention__title">
 				{ sprintf(
 					/* translators: 1: alert rule, 2: number of sites concerned. */
 					__( '%1$s · %2$s', 'multisite-radar' ),
 					rule.label,
 					formatNumber( rule.count )
 				) }
-			</h3>
+			</Heading>
 			{ rule.description && (
 				<p className="msradar-attention__text">{ rule.description }</p>
 			) }

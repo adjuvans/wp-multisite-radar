@@ -254,9 +254,10 @@ test( 'the attention cards show the rules with sites, the most severe first', as
 	renderAlerts( cardsPreload() );
 
 	const grid = screen.getByRole( 'list', { name: 'Alert rules with sites' } );
+	// Titres de niveau 2 : rien n'est au-dessus d'eux sur l'écran Alertes.
 	expect(
 		within( grid )
-			.getAllByRole( 'heading' )
+			.getAllByRole( 'heading', { level: 2 } )
 			.map( ( heading ) => heading.textContent )
 	).toEqual( [
 		'Site without users · 1',

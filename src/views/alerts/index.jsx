@@ -118,6 +118,7 @@ export default function AlertsView() {
 								selected={ state.rule.includes( rule.rule ) }
 								onSelect={ () => toggleRule( rule.rule ) }
 								extra={ attentionExtra( rule ) }
+								headingLevel={ 2 }
 							/>
 						</li>
 					) ) }

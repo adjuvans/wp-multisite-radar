@@ -76,3 +76,24 @@ test( 'a selectable card is a toggle button and shows that it is selected', () =
 	fireEvent.click( button );
 	expect( onSelect ).toHaveBeenCalledTimes( 1 );
 } );
+
+test( 'a card title is a level 3 heading by default, or the level it is given', () => {
+	const { rerender } = render(
+		<AttentionCard rule={ NO_USERS } href="https://example.test/alerts" />
+	);
+	expect(
+		screen.getByRole( 'heading', { level: 3 } ).tagName.toLowerCase()
+	).toBe( 'h3' );
+
+	rerender(
+		<AttentionCard
+			rule={ NO_USERS }
+			href="https://example.test/alerts"
+			headingLevel={ 2 }
+		/>
+	);
+	expect(
+		screen.getByRole( 'heading', { level: 2 } ).tagName.toLowerCase()
+	).toBe( 'h2' );
+	expect( screen.queryByRole( 'heading', { level: 3 } ) ).toBeNull();
+} );
