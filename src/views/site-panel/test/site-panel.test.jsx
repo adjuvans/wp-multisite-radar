@@ -10,7 +10,7 @@ import {
 import { createRegistry, RegistryProvider } from '@wordpress/data';
 import { store as noticesStore } from '@wordpress/notices';
 import apiFetch from '@wordpress/api-fetch';
-import { createCoreStore } from '../../../store';
+import { createCoreStore, STORE_NAME } from '../../../store';
 import SitePanel from '..';
 
 vi.mock( '@wordpress/api-fetch', () => ( { default: vi.fn() } ) );
@@ -129,7 +129,7 @@ function setup( {
 			/>
 		</RegistryProvider>
 	);
-	return props;
+	return { ...props, registry };
 }
 
 beforeEach( () => {
@@ -547,4 +547,74 @@ test( 'the summary is arranged in sections, with the screenshot of the active th
 			'3 MB'
 		)
 	).toBeInTheDocument();
+} );
+
+test( 'the panel stays in place while the site is analysed again', () => {
+	const { registry } = setup( { extra: { onRescan: vi.fn() } } );
+
+	fireEvent.click( screen.getByRole( 'tab', { name: 'Content' } ) );
+	const button = screen.getByRole( 'button', { name: 'Analyse again' } );
+	button.focus();
+
+	act( () => {
+		registry.dispatch( STORE_NAME ).invalidate( '/multisite-radar/v1' );
+	} );
+
+	expect( screen.getByRole( 'button', { name: 'Analyse again' } ) ).toBe(
+		button
+	);
+	expect( button ).toHaveFocus();
+	expect( screen.getByRole( 'tab', { name: 'Content' } ) ).toHaveAttribute(
+		'aria-selected',
+		'true'
+	);
+	expect( document.querySelector( '.msradar-kpis' ) ).not.toBeNull();
+} );
+
+test( 'the header badge follows the most serious alert of the site', () => {
+	setup( {
+		siteId: 19,
+		preload: {
+			'/multisite-radar/v1/sites/19': {
+				body: {
+					...DETAIL,
+					id: 19,
+					alert_level: 'none',
+					alerts: [
+						{
+							rule: 'no_users',
+							severity: 'error',
+							label: 'Site without users',
+							message: 'x',
+						},
+					],
+				},
+				headers: {},
+			},
+		},
+	} );
+
+	const header = document.querySelector( '.msradar-panel-header' );
+	expect( within( header ).getByText( 'Error' ) ).toHaveClass(
+		'msradar-badge--error'
+	);
+} );
+
+test( 'the storage gauge needs both measures', () => {
+	setup( {
+		siteId: 20,
+		preload: {
+			'/multisite-radar/v1/sites/20': {
+				body: {
+					...DETAIL,
+					id: 20,
+					disk_bytes: 3145728,
+					db_bytes: null,
+				},
+				headers: {},
+			},
+		},
+	} );
+
+	expect( document.querySelector( '.msradar-gauge' ) ).toBeNull();
 } );

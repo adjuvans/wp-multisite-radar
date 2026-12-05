@@ -74,7 +74,7 @@ function HeaderBadges( { site } ) {
 	const top = topAlert( site.alerts || [] );
 	return (
 		<>
-			<SeverityBadge level={ site.alert_level } />
+			<SeverityBadge level={ top ? top.severity : site.alert_level } />
 			{ top && (
 				<>
 					{ ' ' }
@@ -156,7 +156,12 @@ export default function SitePanel( {
 	isScanning = false,
 } ) {
 	const site = useResource( buildPath( `/sites/${ siteId }` ) );
-	const data = site.isFresh ? site.data : null;
+	// Après une réanalyse (invalidate), la réponse du même site reste affichée jusqu'à la nouvelle : l'en-tête, le
+	// focus et l'onglet courant ne bougent pas. Un autre site, lui, repasse par le squelette.
+	const data =
+		site.data && ( site.isFresh || site.data.id === siteId )
+			? site.data
+			: null;
 
 	const index = items.findIndex( ( item ) => item.id === siteId );
 	const row = index >= 0 ? items[ index ] : null;

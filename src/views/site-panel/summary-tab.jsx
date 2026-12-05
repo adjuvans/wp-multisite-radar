@@ -59,18 +59,21 @@ function Screenshot( { src } ) {
 }
 
 /**
- * Répartition du stockage entre fichiers et base (écart E10 du plan 2.1), avec sa légende ; rien sans mesure.
+ * Répartition du stockage entre fichiers et base (écart E10 du plan 2.1), avec sa légende ; rien tant qu'une des deux mesures manque.
  *
  * @param {Object}  props
  * @param {?number} props.files    Octets des fichiers envoyés.
  * @param {?number} props.database Octets des tables du site.
  */
 export function StorageGauge( { files, database } ) {
-	const total = ( files || 0 ) + ( database || 0 );
+	if ( ! Number.isFinite( files ) || ! Number.isFinite( database ) ) {
+		return null;
+	}
+	const total = files + database;
 	if ( total === 0 ) {
 		return null;
 	}
-	const share = Math.round( ( ( files || 0 ) / total ) * 100 );
+	const share = Math.round( ( files / total ) * 100 );
 	return (
 		<div className="msradar-gauge">
 			<div className="msradar-gauge__bar" aria-hidden="true">

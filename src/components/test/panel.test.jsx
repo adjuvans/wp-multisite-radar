@@ -43,6 +43,23 @@ test( 'a banner that fails to load disappears without leaving an empty frame', (
 	expect( container.firstChild ).not.toHaveClass( 'has-banner' );
 } );
 
+test( 'a new banner address is tried again after a failure', () => {
+	const { container, rerender } = render(
+		<PanelHeader title="Akismet" banner="https://ps.w.org/gone.png" />
+	);
+	fireEvent.error( container.querySelector( 'img' ) );
+
+	rerender(
+		<PanelHeader title="Akismet" banner="https://ps.w.org/back.png" />
+	);
+
+	expect( container.querySelector( 'img' ) ).toHaveAttribute(
+		'src',
+		'https://ps.w.org/back.png'
+	);
+	expect( container.firstChild ).toHaveClass( 'has-banner' );
+} );
+
 test( 'KpiTiles writes each figure with its label', () => {
 	render(
 		<KpiTiles

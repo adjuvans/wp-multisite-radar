@@ -345,3 +345,41 @@ test( 'the pending updates card also opens the plugins that have an update', asy
 	).toHaveLength( 1 );
 	await settle();
 } );
+
+test( 'the site panel of the Alerts screen offers Analyse again to managers', async () => {
+	const preload = alertsPreload();
+	preload[ '/multisite-radar/v1/sites/2' ] = {
+		body: {
+			id: 2,
+			name: 'Site vide',
+			url: 'https://example.test/vide/',
+			admin_url: 'https://example.test/vide/wp-admin/',
+			status: { public: true, archived: false, spam: false },
+			alert_level: 'error',
+			alerts: [],
+			extensions: { plugins_local: [], theme: null },
+			users: { by_role: {}, privileged: [] },
+			post_types: [],
+			taxonomies: [],
+		},
+		headers: {},
+	};
+	renderAlerts( preload, '&site=2' );
+	await settle();
+	apiFetch.mockClear();
+
+	fireEvent.click(
+		within( screen.getByRole( 'dialog' ) ).getByRole( 'button', {
+			name: 'Analyse again',
+		} )
+	);
+
+	expect( apiFetch ).toHaveBeenCalledWith(
+		expect.objectContaining( {
+			path: '/multisite-radar/v1/scan',
+			method: 'POST',
+			data: expect.objectContaining( { scope: 'ids', ids: [ 2 ] } ),
+		} )
+	);
+	await settle();
+} );
