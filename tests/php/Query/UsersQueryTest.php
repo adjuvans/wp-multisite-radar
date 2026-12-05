@@ -452,6 +452,7 @@ final class UsersQueryTest extends TestCase {
 		$this->assertSame( 2, $detail['sites_total'] );
 		$this->assertCount( 1, $detail['sites'] );
 	}
+
 	public function test_the_sites_of_an_account_carry_their_icon(): void {
 		$this->make_record(
 			$this->site_a,

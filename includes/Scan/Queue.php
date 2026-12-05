@@ -266,7 +266,7 @@ final class Queue {
 
 	/**
 	 * Les colonnes ajoutées jusqu'à la version 3 du schéma ne se remplissent qu'à l'analyse : tout le réseau courant
-	 * est alors marqué. La version 4 n'ajoute que les tables de l'historique (écart E2 du plan M6) ; la version 5 relève les contenus par auteur.
+	 * est alors marqué. La version 4 n'ajoute que les tables de l'historique (écart E2 du plan M6) ; la version 5 relève les contenus par auteur ; la version 6 (icône du site) ne relance pas d'analyse complète : chaque site la relève à sa prochaine analyse.
 	 *
 	 * @param mixed $version  Version de schéma installée.
 	 * @param mixed $previous Version avant la mise à niveau (0 : inconnue ou première installation).

@@ -580,6 +580,7 @@ final class QueueTest extends TestCase {
 
 		$this->assertFalse( $this->plugin()->sites()->find( $site_id )->dirty );
 	}
+
 	public function test_upgrading_from_version_5_to_6_requests_no_full_scan(): void {
 		$site_id = self::factory()->blog->create();
 		$this->plugin()->sites()->seed_from_blogs( get_current_network_id() );

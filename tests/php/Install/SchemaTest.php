@@ -62,6 +62,7 @@ final class SchemaTest extends TestCase {
 		);
 		$this->assertContains( Schema::authors_table(), Schema::tables() );
 	}
+
 	public function test_version_6_adds_the_icon_of_each_site(): void {
 		global $wpdb;
 

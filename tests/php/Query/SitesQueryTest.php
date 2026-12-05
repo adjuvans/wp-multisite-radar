@@ -279,6 +279,7 @@ final class SitesQueryTest extends TestCase {
 		);
 		$this->assertNull( $query->get( 192 )['cron'], 'Analysed before 2.0.0-beta.4.' );
 	}
+
 	public function test_the_identity_of_a_site_carries_its_icon(): void {
 		$this->make_record(
 			171,
