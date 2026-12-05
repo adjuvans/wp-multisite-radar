@@ -73,14 +73,18 @@ test.describe( 'Visual redesign (2.1 spec)', () => {
 		} ) => {
 			await page.setViewportSize( { width, height: 900 } );
 			const pages = [
-				[ 'multisite-radar', true ],
-				[ 'multisite-radar-alerts', true ],
-				[ 'multisite-radar-sites', false ],
-				[ 'multisite-radar-plugins', false ],
-				[ 'multisite-radar-themes', false ],
-				[ 'multisite-radar-users', false ],
+				'multisite-radar',
+				'multisite-radar-alerts',
+				'multisite-radar-sites',
+				'multisite-radar-plugins',
+				'multisite-radar-themes',
+				'multisite-radar-users',
 			];
-			for ( const [ slug, checkOverflow ] of pages ) {
+			// Défilement horizontal de chaque page ; seuls le cockpit et les Alertes sont tenus à zéro (les tableaux
+			// DataViews défilent dans leur conteneur, couverts par layout.spec.js).
+			const checked = [ 'multisite-radar', 'multisite-radar-alerts' ];
+			const overflows = [];
+			for ( const slug of pages ) {
 				await admin.visitAdminPage(
 					'network/admin.php',
 					`page=${ slug }`
@@ -88,19 +92,22 @@ test.describe( 'Visual redesign (2.1 spec)', () => {
 				await expect(
 					page.locator( '#msradar-app .msradar-skeleton' )
 				).toHaveCount( 0 );
-				if ( checkOverflow ) {
-					const overflow = await page.evaluate(
+				overflows.push( [
+					slug,
+					await page.evaluate(
 						() =>
 							document.documentElement.scrollWidth -
 							document.documentElement.clientWidth
-					);
-					expect( overflow, slug ).toBeLessThanOrEqual( 0 );
-				}
+					),
+				] );
 				await page.screenshot( {
 					path: test.info().outputPath( `${ slug }-${ width }.png` ),
 					fullPage: true,
 				} );
 			}
+			expect(
+				overflows.filter( ( [ slug ] ) => checked.includes( slug ) )
+			).toEqual( checked.map( ( slug ) => [ slug, 0 ] ) );
 
 			await admin.visitAdminPage(
 				'network/admin.php',
