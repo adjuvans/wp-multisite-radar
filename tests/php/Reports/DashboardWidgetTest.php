@@ -139,6 +139,19 @@ final class DashboardWidgetTest extends TestCase {
 		$this->assertMatchesRegularExpression( '/<a href="[^"]*page=multisite-radar-alerts[^"]*rule=no_users[^"]*" style="text-decoration: underline;">/', $html );
 	}
 
+	public function test_only_the_pending_updates_card_links_to_the_filtered_plugins(): void {
+		$this->make_record( 5203, [ 'scanned_at' => '2026-09-01 00:00:00', 'alert_level' => 2, 'alerts_count' => 1, 'alert_rules' => ',updates_pending,' ] );
+
+		$html  = $this->render();
+		$cards = array_values( array_filter( explode( '<li class="msradar-widget__card ', $html ), static fn ( string $part ): bool => false !== strpos( $part, 'rule=' ) ) );
+
+		$this->assertCount( 2, $cards );
+		$with = array_filter( $cards, static fn ( string $card ): bool => false !== strpos( $card, 'rule=updates_pending' ) );
+		$this->assertCount( 1, $with );
+		$this->assertMatchesRegularExpression( '/<a href="[^"]*page=multisite-radar-plugins[^"]*has_update=1[^"]*" style="text-decoration: underline;">Open Plugins<\/a>/', (string) reset( $with ) );
+		$this->assertSame( 1, substr_count( $html, 'Open Plugins' ) );
+	}
+
 	public function test_without_alert_the_widget_says_so_in_one_sentence(): void {
 		$this->plugin()->sites()->delete( 5201 );
 

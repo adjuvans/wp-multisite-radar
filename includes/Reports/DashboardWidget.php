@@ -183,7 +183,7 @@ final class DashboardWidget {
 			);
 			// Lien souligné : au milieu d'un texte, la couleur seule ne le distingue pas (WCAG 1.4.1).
 			printf(
-				'<li class="msradar-widget__card msradar-widget__card--%1$s"><span class="msradar-widget__severity msradar-widget__severity--%1$s">%2$s</span> <strong>%3$s</strong><p>%4$s</p><a href="%5$s" style="text-decoration: underline;">%6$s<span class="screen-reader-text"> (%3$s)</span></a></li>',
+				'<li class="msradar-widget__card msradar-widget__card--%1$s"><span class="msradar-widget__severity msradar-widget__severity--%1$s">%2$s</span> <strong>%3$s</strong><p>%4$s</p><a href="%5$s" style="text-decoration: underline;">%6$s<span class="screen-reader-text"> (%3$s)</span></a>',
 				esc_attr( $severity ),
 				esc_html( $severities[ $severity ] ),
 				esc_html( $title ),
@@ -191,6 +191,15 @@ final class DashboardWidget {
 				esc_url( Menu::url( 'alerts', [ 'rule' => (string) $card['rule'] ] ) ),
 				esc_html__( 'See the sites', 'multisite-radar' )
 			);
+			if ( 'updates_pending' === $card['rule'] ) {
+				// Spec 2.1 § 6 : la carte des mises à jour propose aussi l'écran Extensions filtré.
+				printf(
+					' <a href="%1$s" style="text-decoration: underline;">%2$s</a>',
+					esc_url( Menu::url( 'plugins', [ 'has_update' => '1' ] ) ),
+					esc_html__( 'Open Plugins', 'multisite-radar' )
+				);
+			}
+			echo '</li>';
 		}
 		echo '</ul>';
 	}
