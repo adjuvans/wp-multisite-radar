@@ -19,15 +19,15 @@ Tout se trouve dans l'administration du réseau, menu « Multisite Radar » : Vu
 - **Images** : icône du site, icône de l'extension, capture du thème, avatar du compte, ou à défaut des initiales sur un aplat de couleur stable. Le navigateur charge les images, comme sur les écrans de WordPress ; le serveur ne fait aucune requête pour elles.
 - **Historique et rapports** : journal des changements, relevés quotidiens, courbes de tendance, récapitulatif hebdomadaire par e-mail, widget du tableau de bord réseau (cinq tuiles et trois cartes « À traiter maintenant »).
 - **Ligne de commande et assistants IA** : commandes WP-CLI et abilities en lecture seule (détail ci-dessous).
-- **Menu des sites du réseau** (module facultatif) : bloc « Network sites », shortcode et éléments de menu de navigation, avec les alias de la 1.x.
+- **Menu des sites du réseau** (module facultatif) : bloc « Sites du réseau », shortcode et éléments de menu de navigation, avec les alias de la 1.x.
 
 ## Prérequis et installation
 
 WordPress 6.9 ou plus en multisite, PHP 7.4 ou plus.
 
-**Paquet ADJUVANS (recommandé)** : prendre le ZIP du paquet ADJUVANS (publié sur `repo.adjuvans.fr`, ou construit par `make dist`), puis Administration du réseau > Extensions > Ajouter une extension > Téléverser une extension, et activer l'extension sur le réseau. Les mises à jour arrivent ensuite comme pour toute extension : écran « Mises à jour » du réseau, en un clic ou automatiquement.
+**Paquet ADJUVANS (recommandé)** : prendre le ZIP du paquet ADJUVANS (publié sur https://repo.adjuvans.fr/wp-multisite-radar/, voir aussi la [page du produit](https://adjuvans.fr/produits/multisite-radar/), ou construit par `make dist`), puis Administration du réseau > Extensions > Ajouter une extension > Téléverser une extension, et activer l'extension sur le réseau. Les mises à jour arrivent ensuite comme pour toute extension : écran « Mises à jour » du réseau, en un clic ou automatiquement.
 
-**Installation manuelle** : copier le dossier `multisite-radar` dans `wp-content/plugins/`, puis l'activer sur le réseau.
+**Installation manuelle** : copier le dossier `multisite-radar` contenu dans le ZIP dans `wp-content/plugins/`, puis l'activer sur le réseau. Depuis une copie du dépôt cloné, construire d'abord l'interface avec `npm install && npm run build`, puis compiler les traductions françaises avec `make i18n` (WP-CLI requis) ; Composer n'est pas nécessaire à l'exécution, le plugin ayant son propre chargeur de classes. Plus simple : `make dist` produit le ZIP.
 
 Ouvrir ensuite Administration du réseau > Multisite Radar : la première analyse se lance depuis la Vue d'ensemble et continue en arrière-plan (WP-Cron) ; `wp multisite-radar scan --all` la fait d'une traite.
 

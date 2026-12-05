@@ -52,7 +52,7 @@ The first screen is a cockpit:
 
 = Alerts =
 
-The Alerts screen opens on one card per rule, from the most severe. A click on a card filters the table of sites below; a second click removes the filter.
+The Alerts screen opens on one card per rule, from the most severe. A click on a card filters the table of alerts below; a second click removes the filter.
 
 Eleven rules are built in:
 
@@ -95,10 +95,10 @@ An optional module adds a "Network sites" block, a shortcode and navigation menu
 
 * Multisite Radar collects nothing from visitors.
 * The package published on WordPress.org makes no external request.
-* The packages distributed by ADJUVANS ask repo.adjuvans.fr for new versions twice a day. The request carries only the usual WordPress user agent (WordPress version and network address).
+* The packages distributed by ADJUVANS ask repo.adjuvans.fr for new versions twice a day, and when a network administrator asks for it. The request carries only the usual WordPress user agent (WordPress version and network address).
 * To build its inventory, the plugin keeps in the network database a copy of data that WordPress already holds, such as the user IDs and logins of administrators and editors, the number of published posts of each author on each site, and a history of the changes of the network for the retention period set in its settings.
 * The Users screen shows the e-mail address of each account to the network administrators who can manage users. It reads it from WordPress and never copies it.
-* The screens show the icons and banners of plugins, served by WordPress.org, and the avatars of user accounts, served by Gravatar. The browser of the administrator loads them, as on the Plugins, Updates and Users screens of WordPress. The server makes no request for them.
+* The screens show the icons and banners of plugins, from the addresses WordPress received with its update checks (WordPress.org for the plugins hosted there), and the avatars of user accounts, served by Gravatar unless the network uses another avatar service. The browser of the administrator loads them, as on the Plugins, Updates and Users screens of WordPress. The server makes no request for them.
 * A text for your privacy policy is suggested in the privacy policy guide.
 * Deleting the plugin deletes all its data.
 
@@ -159,7 +159,7 @@ The server makes no request for images. Your browser loads them: plugin icons an
 
 = Does it send data anywhere? =
 
-The package published on WordPress.org makes no external request. The packages distributed by ADJUVANS ask repo.adjuvans.fr for new versions twice a day; the request carries only the usual WordPress user agent. If you enable the weekly summary, it is sent with `wp_mail()` to the addresses you choose.
+The package published on WordPress.org makes no external request. The packages distributed by ADJUVANS ask repo.adjuvans.fr for new versions twice a day, and when a network administrator asks for it; the request carries only the usual WordPress user agent. If you enable the weekly summary, it is sent with `wp_mail()` to the addresses you choose.
 
 = How are the ADJUVANS packages updated? =
 
@@ -176,9 +176,9 @@ Deleting the plugin in Network Admin > Plugins removes its tables, its network o
 == Screenshots ==
 
 1. Overview: key figures, what needs attention now, a map of the whole network, network health, the most used plugins and the recent changes.
-2. Sites: every site of the network with its icon, theme, users, content, activity and alerts, with filters and CSV or JSON export.
+2. Sites: every site of the network with its icon or initials, theme, users, content, activity and alerts, with filters and CSV or JSON export.
 3. Detail panel of a site: key figures, then its content types with the plugin or theme that registers them.
-4. Alerts: one card per rule with the number of sites; a click filters the table of sites below.
+4. Alerts: one card per rule with the number of sites; a click filters the table of alerts below.
 5. Plugins: the sites that use each plugin, network-activated plugins and unused plugins.
 6. Reports: trends of the network, journal of changes and weekly e-mail summary.
 7. Settings: switch an alert rule off, change its severity or its threshold.
