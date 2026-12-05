@@ -279,4 +279,43 @@ final class SitesRepositoryTest extends TestCase {
 		);
 		$this->assertSame( [ 'parent' => 1 ], $counts['parent'] );
 	}
+
+	/**
+	 * Génération du groupe de cache des sites (clé de la carte du réseau), relue après une écriture.
+	 *
+	 * @param callable $write Écriture sur la table des sites.
+	 */
+	private function generation_changes( callable $write ): bool {
+		$before = wp_cache_get_last_changed( SitesRepository::CACHE_GROUP );
+		usleep( 2 );
+		$write();
+		return wp_cache_get_last_changed( SitesRepository::CACHE_GROUP ) !== $before;
+	}
+
+	public function test_deleting_a_row_invalidates_the_map_cache(): void {
+		$this->sites->insert_pending( 502, get_current_network_id(), 'https://example.org/b/' );
+
+		$this->assertTrue( $this->generation_changes( fn () => $this->sites->delete( 502 ) ) );
+	}
+
+	public function test_inserting_a_pending_row_invalidates_the_map_cache(): void {
+		$this->assertTrue(
+			$this->generation_changes( fn () => $this->sites->insert_pending( 503, get_current_network_id(), 'https://example.org/c/' ) )
+		);
+	}
+
+	public function test_seeding_new_rows_invalidates_the_map_cache_and_seeding_nothing_does_not(): void {
+		$site_id = self::factory()->blog->create();
+		$this->sites->delete( $site_id );
+
+		$this->assertTrue( $this->generation_changes( fn () => $this->sites->seed_from_blogs( get_current_network_id() ) ) );
+		$this->assertFalse( $this->generation_changes( fn () => $this->sites->seed_from_blogs( get_current_network_id() ) ) );
+	}
+
+	public function test_deleting_orphans_invalidates_the_map_cache_and_finding_none_does_not(): void {
+		$this->sites->insert_pending( 987654, get_current_network_id(), 'https://example.org/gone/' );
+
+		$this->assertTrue( $this->generation_changes( fn () => $this->sites->delete_orphans() ) );
+		$this->assertFalse( $this->generation_changes( fn () => $this->sites->delete_orphans() ) );
+	}
 }
