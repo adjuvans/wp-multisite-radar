@@ -228,6 +228,18 @@ $msradar-initials: (
 		flex: 1;
 		overflow-y: auto;
 		padding: 16px;
+
+		// Le titre de la section suivante collait à l'avis (panneau d'une
+		// extension activée sur le réseau).
+		> .components-notice {
+			margin: 0 0 16px;
+		}
+	}
+
+	// Le premier titre d'un onglet (Résumé) collait au soulignement de l'onglet
+	// actif ; les onglets qui avaient déjà leur marge la gardent.
+	&__tabs .components-tab-panel__tab-content > :first-child {
+		margin-top: 16px;
 	}
 }
 
