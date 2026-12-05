@@ -21,12 +21,15 @@ final class DashboardWidget {
 	public const STYLE_HANDLE = 'msradar-dashboard-widget';
 
 	/**
-	 * Style du widget (écart E4 du plan rc.2) : couleurs en variables CSS, tuiles en grille, cartes bordées de la
+	 * Style du widget (écart E4 du plan rc.2) : couleurs en variables CSS, tuiles en grille (la première sur toute la
+	 * largeur, les quatre autres deux par deux : aucune tuile ne reste seule sur sa ligne), cartes bordées de la
 	 * couleur de leur gravité, pastilles aux couleurs de l'écran Alertes.
 	 */
 	private const STYLE = '.msradar-widget{--msradar-border:#dcdcde;--msradar-text:#1d2327;--msradar-muted:#50575e;--msradar-accent:var(--wp-admin-theme-color,#2271b1);--msradar-error:#d63638;--msradar-error-bg:#fcf0f1;--msradar-error-text:#8a2424;--msradar-warning:#996800;--msradar-warning-bg:#fcf9e8;--msradar-warning-text:#6d4c00;--msradar-info:#2271b1;--msradar-info-bg:#f0f6fc;--msradar-info-text:#0a4b78}'
-		. '.msradar-widget__tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:0 0 16px;padding:0;list-style:none}'
-		. '.msradar-widget__tile{margin:0}'
+		. '.msradar-widget__tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px;padding:0;list-style:none}'
+		. '.msradar-widget__tile{margin:0;min-width:0}'
+		. '.msradar-widget__tile:first-child{grid-column:1/-1}'
+		. '.msradar-widget__tile:first-child a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}'
 		. '.msradar-widget__tile a{display:block;height:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--msradar-border);border-radius:4px;color:var(--msradar-text);text-decoration:none}'
 		. '.msradar-widget__tile a:hover,.msradar-widget__tile a:focus{border-color:var(--msradar-accent)}'
 		. '.msradar-widget__tile .dashicons{color:var(--msradar-muted)}'
