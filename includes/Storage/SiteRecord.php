@@ -33,10 +33,6 @@ final class SiteRecord {
 	public string $name               = '';
 	public string $url                = '';
 	public string $siteurl            = '';
-	/**
-	 * Adresse de l'icône du site en 64 px, relevée par l'analyse ; vide sans icône.
-	 */
-	public string $icon_url = '';
 	public bool $is_public            = true;
 	public bool $is_archived          = false;
 	public bool $is_spam              = false;
@@ -57,6 +53,11 @@ final class SiteRecord {
 	public string $alert_rules        = '';
 	public string $registry_status    = 'missing';
 	public array $data                = [];
+
+	/**
+	 * Adresse de l'icône du site en 64 px, relevée par l'analyse ; vide sans icône.
+	 */
+	public string $icon_url = '';
 
 	/**
 	 * Contenus publiés par auteur (identifiant => nombre), relevés par SiteCollector et rangés par AuthorsRepository :
