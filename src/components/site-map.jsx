@@ -13,6 +13,9 @@ const SMALLEST = 10;
 const FEW = 50;
 const MANY = 2000;
 
+// Nombre maximal de cases dessinées, même si l'API en renvoyait davantage.
+const MAP_LIMIT = 2000;
+
 /**
  * Côté d'une case, en pixels : 28 jusqu'à 50 sites, 10 à partir de 2 000, en échelle logarithmique entre les deux.
  *
@@ -37,12 +40,13 @@ export function cellSize( count ) {
  * ouvre la fiche. Un lien vers la liste des sites précède la carte ; une légende écrit les gravités.
  *
  * @param {Object}               props
- * @param {Array}                props.sites   Cases [ id, nom, level ] de GET /overview/map.
+ * @param {Array}                props.sites   Cases [ id, nom, level ] de GET /overview/map ; seules les 2 000 premières sont dessinées.
  * @param {number}               props.total   Nombre de sites du réseau.
  * @param {string}               props.listUrl Adresse de la liste des sites ('' : pas de lien).
  * @param {(id: number) => void} props.onOpen  Ouvre la fiche d'un site.
  */
-export default function SiteMap( { sites, total, listUrl, onOpen } ) {
+export default function SiteMap( { sites: allSites, total, listUrl, onOpen } ) {
+	const sites = allSites.slice( 0, MAP_LIMIT );
 	const [ active, setActive ] = useState( null );
 	const labels = severityLabels();
 	const level = ( site ) => SITE_LEVELS[ site[ 2 ] ] || 'none';

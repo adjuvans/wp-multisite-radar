@@ -185,3 +185,43 @@ test( 'SiteMap cells shrink from 28 to 10 px as the network grows', () => {
 			.style.getPropertyValue( '--msradar-cell' )
 	).toBe( '28px' );
 } );
+
+test( 'SiteMap draws at most 2,000 cells and counts the others', () => {
+	const many = Array.from( { length: 2500 }, ( _, index ) => [
+		index + 1,
+		`Site ${ index + 1 }`,
+		0,
+	] );
+	render(
+		<SiteMap sites={ many } total={ 2500 } listUrl="" onOpen={ vi.fn() } />
+	);
+
+	expect(
+		within(
+			screen.getByRole( 'list', { name: 'Sites by highest alert' } )
+		).getAllByRole( 'button' )
+	).toHaveLength( 2000 );
+	expect( screen.getByText( '+ 500 sites' ) ).toBeInTheDocument();
+} );
+
+test( 'SiteMap with a single site draws one full-size cell and no remainder', () => {
+	render(
+		<SiteMap
+			sites={ [ [ 7, 'Seul', 1 ] ] }
+			total={ 1 }
+			listUrl=""
+			onOpen={ vi.fn() }
+		/>
+	);
+
+	expect( screen.getAllByRole( 'button' ) ).toHaveLength( 1 );
+	expect(
+		screen.getByRole( 'button', { name: 'Seul: Info' } )
+	).toBeInTheDocument();
+	expect( screen.queryByText( /^\+ / ) ).toBeNull();
+	expect(
+		screen
+			.getByRole( 'list', { name: 'Sites by highest alert' } )
+			.style.getPropertyValue( '--msradar-cell' )
+	).toBe( '28px' );
+} );
