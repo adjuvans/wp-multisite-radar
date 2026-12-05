@@ -4,7 +4,7 @@ Tags: multisite, network, audit, inventory, admin
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0-rc.4
+Stable tag: 2.0.0-rc.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -113,6 +113,11 @@ Deleting the plugin in Network Admin > Plugins removes its tables, its network o
 7. Settings: switch an alert rule off, change its severity or its threshold.
 
 == Changelog ==
+
+= 2.0.0-rc.5 =
+* Users: with every column shown, the table fits the screen from 1280 px wide; the published content column no longer hides under the Actions column.
+* The analysis counter also counts the sites analysed in the background, and keeps waiting while they progress.
+* Account panel: content published on sites the account is not a member of gets its own line, and the panel total matches the list.
 
 = 2.0.0-rc.4 =
 * A "Check for updates" button next to the version badge, on every screen of the plugin, shows the result in place.

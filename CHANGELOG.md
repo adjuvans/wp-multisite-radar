@@ -1,6 +1,6 @@
 # Changelog — Multisite Radar
 
-## [Unreleased]
+## [2.0.0-rc.5] - 2026-12-05
 
 ### Corrections de la recette de la rc.4
 - Comptes : avec toutes les colonnes affichées, le tableau tient dans l'écran dès 1280 px. La colonne « Contenus publiés » passait sous la colonne fixe « Actions » et ses chiffres semblaient absents.
