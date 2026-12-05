@@ -71,6 +71,8 @@ test( '3. Side panel of a site, Content tab', async ( { admin, page } ) => {
 	const dialog = page.getByRole( 'dialog' );
 	await dialog.getByRole( 'tab', { name: 'Content' } ).click();
 	await expect( dialog.getByText( 'Demo events' ) ).toBeVisible();
+	// Le clic a fait défiler la liste jusqu'au site : on la remonte, sans ligne coupée en haut de la capture.
+	await page.evaluate( () => window.scrollTo( 0, 0 ) );
 	await shoot( page, 3 );
 } );
 
