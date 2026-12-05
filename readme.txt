@@ -4,7 +4,7 @@ Tags: multisite, network, audit, inventory, admin
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.0-rc.5
+Stable tag: 2.0.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -114,65 +114,16 @@ Deleting the plugin in Network Admin > Plugins removes its tables, its network o
 
 == Changelog ==
 
-= 2.0.0-rc.5 =
-* Users: with every column shown, the table fits the screen from 1280 px wide; the published content column no longer hides under the Actions column.
-* The analysis counter also counts the sites analysed in the background, and keeps waiting while they progress.
-* Account panel: content published on sites the account is not a member of gets its own line, and the panel total matches the list.
+= 2.0.0 =
+First public release, and a complete rewrite of Network Plugin Utilities 1.x.
 
-= 2.0.0-rc.4 =
-* A "Check for updates" button next to the version badge, on every screen of the plugin, shows the result in place.
-* Users: a capability granted to an account alone is no longer shown as a role.
-
-= 2.0.0-rc.3 =
-* The packages distributed by ADJUVANS update themselves from repo.adjuvans.fr, like any plugin: Network Admin > Updates, one-click and automatic updates, "View details" with the changelog.
-* "Check for updates now" in the settings, and "Check for updates" under the plugin in Network Admin > Plugins.
-
-= 2.0.0-rc.2 =
-* A click anywhere in a table row opens its detail, on every screen; the Alerts screen opens the site panel in place.
-* Bulk actions appear above the table as soon as a row is selected.
-* Plugins and themes sort by state, version and update, with a colour for each state; the state filter stays in view.
-* Users: e-mail (for administrators who can manage users), first and last name, roles, published posts, and an account panel.
-* The network dashboard widget shows its figures as tiles, and each main alert with its severity.
-* The export button is labelled, and pre-release versions are spelled out next to the title.
-
-= 2.0.0-rc.1 =
-* Release candidate of 2.0.0, ready for WordPress.org.
-* The "Network sites" block loads the sites of the network on demand instead of the whole list.
-* Analysing the selected sites again during an analysis now says so, and the Sites table fits a 1440 px screen.
-* Charts: higher contrast, a stroke pattern for each series, round isolated points and a message when no figures exist.
-* Weekly summary: a summary missed by a late WP-Cron goes out on the next days, once, and its week of changes is always kept.
-
-= 2.0.0-beta.6 =
-* History: journal of changes, daily figures and trend charts for the network and for each site.
-* New Reports page, weekly e-mail summary and network dashboard widget.
-* A sixth read-only ability lists the latest changes of the network: sites created or deleted, plugins activated or deactivated, themes switched, alerts raised or resolved, filterable by date, kind and site.
-
-= 2.0.0-beta.5 =
-* WP-CLI: alerts, plugins and themes lists, exports and settings from the command line.
-* Five read-only abilities for the WordPress Abilities API, optionally offered to AI assistants through MCP.
-
-= 2.0.0-beta.4 =
-* Advanced health: disk, database and autoload sizes of each site, overdue scheduled tasks.
-* Eight new alert rules, from missing themes to pending updates and nearly full upload quotas.
-* Every alert rule can be switched off, given another severity and tuned in the settings.
-
-= 2.0.0-beta.3 =
-* New Plugins, Themes and Users pages: what each site uses, unused plugins and themes, available updates, accounts attached to no site.
-* The overview shows unused plugins and themes and available updates.
-* Plugins and themes can be exported as CSV or JSON.
-* Faster pages: the table library is downloaded once for all pages.
-
-= 2.0.0-beta.2 =
-* The interface is available in French, including the table controls.
-* Every plugin page shows the plugin version next to its title, and a footer with the author, the licence and the third-party licences.
-
-= 2.0.0-beta.1 =
-* First beta: network admin screens (Overview, Sites with a side panel, Alerts, Settings), per-user display preferences, CSV and JSON exports.
+* Network screens: an overview, Sites with a detail panel for each site, Plugins, Themes, Users, Alerts, Reports and Settings. A click on a row opens its detail; views, filters and columns are kept for each administrator.
+* Background analysis of every site, in batches and by WP-Cron: content types and the plugin or theme that registers them, users and roles, published content per author, plugins, themes, disk, database and autoload sizes, overdue scheduled tasks.
+* Eleven health alert rules; each one can be switched off, given another severity and tuned.
+* History: journal of changes, daily figures, trend charts, a weekly e-mail summary and a network dashboard widget.
+* CSV and JSON exports, WP-CLI commands and read-only abilities for the WordPress Abilities API, optionally offered to AI assistants through MCP.
 * Optional network sites menu: block, shortcode and navigation menu items, with the 1.x aliases kept for migrated sites.
-* REST: site users, alert list and preferences routes; failed reads now return an error instead of an empty list.
-
-= 2.0.0-alpha.1 =
-* First alpha of the complete rewrite: background collection, alerts, REST API and WP-CLI commands. No admin interface yet.
+* Available in English and French.
 
 == Upgrade Notice ==
 

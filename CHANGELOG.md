@@ -1,5 +1,9 @@
 # Changelog — Multisite Radar
 
+## [2.0.0] - 2026-12-05
+
+Première version publique, destinée à WordPress.org et au dépôt ADJUVANS. Elle reprend la 2.0.0-rc.5 sans changement de code ; seules la version, les captures d'écran et le journal du readme (une seule entrée pour la 2.0.0) changent.
+
 ## [2.0.0-rc.5] - 2026-12-05
 
 ### Corrections de la recette de la rc.4

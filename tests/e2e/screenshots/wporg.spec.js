@@ -14,11 +14,12 @@ async function shoot( page, number, fullPage = false ) {
 	const size = page.viewportSize();
 	// Une vraie erreur ne doit pas être masquée par la règle ci-dessous.
 	await expect( page.locator( '.notice-error' ) ).toHaveCount( 0 );
-	// Les avis de WordPress (mise à jour disponible) et la version du plugin n'ont pas leur place dans les captures :
+	// Les avis de WordPress (mise à jour disponible), la version du plugin et son bouton de mise à jour (absent du
+	// paquet WordPress.org) n'ont pas leur place dans les captures :
 	// elles ne doivent pas vieillir à chaque publication.
 	await page.addStyleTag( {
 		content:
-			'#wpbody-content .notice, #wpbody-content .update-nag, .msradar-version, #footer-upgrade { display: none !important; }',
+			'#wpbody-content .notice, #wpbody-content .update-nag, .msradar-version, .msradar-version-check, #footer-upgrade { display: none !important; }',
 	} );
 	if ( fullPage ) {
 		// Le menu d'administration est fixe : on agrandit la fenêtre à la hauteur du document (fullPage le couperait).
