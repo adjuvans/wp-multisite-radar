@@ -29,7 +29,7 @@ test.describe( 'Visual redesign (2.1 spec)', () => {
 			table.getByText( 'Site vide', { exact: true } ).first()
 		).toBeVisible();
 		await expect(
-			table.getByText( 'Blog RH', { exact: true } )
+			table.getByText( 'Site discret', { exact: true } )
 		).toHaveCount( 0 );
 
 		await button.click();
@@ -39,7 +39,7 @@ test.describe( 'Visual redesign (2.1 spec)', () => {
 			app.getByRole( 'button', { name: /^Remove the filter/ } )
 		).toHaveCount( 0 );
 		await expect(
-			table.getByText( 'Blog RH', { exact: true } ).first()
+			table.getByText( 'Site discret', { exact: true } ).first()
 		).toBeVisible();
 	} );
 
